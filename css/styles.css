@@ -1685,3 +1685,39 @@ html[data-contrast="high"] .card-cta { opacity: 1; }
   .card:hover, .action-btn:hover, .hero-btn:hover,
   .collection-stats .cs-pill:hover { transform: none; }
 }
+
+/* ============================================================
+   v10: ACENTOS DE COLOR POR CATEGORÍA (tarjetas)
+   Cada .card expone --cat = color de su categoría (desde JS).
+   ============================================================ */
+.card { --cat: var(--accent-2); }
+
+/* Barrita de color junto al nombre */
+.card-name {
+  position: relative;
+  padding-left: .6rem;
+}
+.card-name::before {
+  content: "";
+  position: absolute;
+  left: 0; top: .14em; bottom: .14em;
+  width: 5px; border-radius: 3px;
+  background: var(--cat);
+}
+
+/* Botón "VER DETALLE" teñido al color de la categoría */
+.card-cta { background: var(--cat); color: #0a0a0a; }
+[data-theme="dark"] .card-cta {
+  box-shadow: var(--shadow-sm), 0 0 14px color-mix(in srgb, var(--cat) 55%, transparent);
+}
+
+/* Elevación con sombra dura del color de la categoría */
+.card:hover {
+  box-shadow: 10px 12px 0 var(--cat), 0 16px 34px -14px rgba(0,0,0,.45);
+}
+
+/* Aro de foco por categoría */
+.card:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--surface), 0 0 0 8px var(--cat), var(--shadow);
+}

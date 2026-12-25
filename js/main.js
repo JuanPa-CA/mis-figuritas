@@ -803,7 +803,7 @@
     const wishBadge = isWish(fig.id) ? `<span class="card-wish-badge">${ic("heart-fill")}</span>` : "";
     const dupBadge = qn > 1 ? `<span class="card-dup-badge">×${qn}</span>` : "";
     return `
-      <article class="card" data-id="${escapeAttr(fig.id)}" tabindex="0" role="button" aria-label="${escapeAttr(fig.nombre)}" style="animation-delay:${Math.min(i, 12) * 0.03}s">
+      <article class="card" data-id="${escapeAttr(fig.id)}" tabindex="0" role="button" aria-label="${escapeAttr(fig.nombre)}" style="animation-delay:${Math.min(i, 12) * 0.03}s; --cat:${catColor(fig.categoria)}">
         <span class="rarity-ribbon rarity-${r.k}">${r.label}</span>
         <button class="card-fav" data-fav="${escapeAttr(fig.id)}" aria-pressed="${fav}" aria-label="Favorita">${fav ? ic("star-fill") : ic("star-line")}</button>
         <div class="card-media">

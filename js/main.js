@@ -803,7 +803,7 @@
     const wishBadge = isWish(fig.id) ? `<span class="card-wish-badge">${ic("heart-fill")}</span>` : "";
     const dupBadge = qn > 1 ? `<span class="card-dup-badge">×${qn}</span>` : "";
     return `
-      <article class="card" data-id="${escapeAttr(fig.id)}" tabindex="0" role="button" aria-label="${escapeAttr(fig.nombre)}" style="animation-delay:${Math.min(i, 12) * 0.03}s; --cat:${catColor(fig.categoria)}">
+      <article class="card" data-id="${escapeAttr(fig.id)}" tabindex="0" role="button" aria-label="${escapeAttr(fig.nombre)}" style="animation-delay:${Math.min(i, 14) * 0.045}s; --cat:${catColor(fig.categoria)}">
         <span class="rarity-ribbon rarity-${r.k}">${r.label}</span>
         <button class="card-fav" data-fav="${escapeAttr(fig.id)}" aria-pressed="${fav}" aria-label="Favorita">${fav ? ic("star-fill") : ic("star-line")}</button>
         <div class="card-media">
@@ -824,8 +824,11 @@
     document.documentElement.style.setProperty("--theme", c);
   }
 
-  function render() {
+  function render(animate = true) {
     currentList = computeList();
+    // La animación de entrada del grid se omite en renders muy frecuentes
+    // (p. ej. al teclear en el buscador) para que no rebote en cada letra.
+    document.body.classList.toggle("no-grid-anim", !animate);
     const n = currentList.length;
     countPill.textContent = `${n} ${unit(n)}`;
     emptyMsg.hidden = n !== 0;
@@ -1347,7 +1350,7 @@
   });
 
   searchInput.addEventListener("input", (e) => {
-    query = e.target.value; searchClear.hidden = !query; render();
+    query = e.target.value; searchClear.hidden = !query; render(false);
   });
   searchClear.addEventListener("click", () => {
     query = ""; searchInput.value = ""; searchClear.hidden = true; searchInput.focus(); render();

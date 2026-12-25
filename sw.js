@@ -1,5 +1,5 @@
 /* Service Worker — Mis Figuritas (offline) */
-const CACHE = "figuritas-v14";
+const CACHE = "figuritas-v15";
 const CORE = [
   "./",
   "index.html",

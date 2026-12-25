@@ -1721,3 +1721,25 @@ html[data-contrast="high"] .card-cta { opacity: 1; }
   outline: none;
   box-shadow: 0 0 0 4px var(--surface), 0 0 0 8px var(--cat), var(--shadow);
 }
+
+/* ============================================================
+   v11: ANIMACIÓN DE ENTRADA DEL GRID
+   Entrada escalonada con rebote. El retardo por tarjeta viene
+   en línea (animation-delay). Se omite en renders de teclado
+   (body.no-grid-anim) y con prefers-reduced-motion.
+   ============================================================ */
+@keyframes grid-card-in {
+  0%   { opacity: 0; transform: translateY(26px) scale(.9) rotate(-2deg); }
+  60%  { opacity: 1; transform: translateY(-3px) scale(1.01) rotate(.4deg); }
+  100% { opacity: 1; transform: none; }
+}
+/* 'backwards': oculta la tarjeta durante su retardo pero NO congela el
+   transform al terminar, para que el hover (elevación) siga funcionando. */
+.card { animation: grid-card-in .5s var(--bounce, cubic-bezier(.34,1.56,.64,1)) backwards; }
+
+/* Sin animación cuando se teclea en el buscador (evita rebotes por letra) */
+body.no-grid-anim .card { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card { animation: none; }
+}

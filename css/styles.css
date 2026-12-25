@@ -159,7 +159,10 @@ body {
   border-bottom: var(--border-w) solid var(--border);
 }
 .controls-inner,
-.controls .filters { max-width: 1200px; margin-inline: auto; }
+.controls .filters,
+.controls .actions,
+.controls .adv-panel,
+.controls .stats-panel { max-width: 1200px; margin-inline: auto; }
 .controls-inner {
   display: flex;
   gap: 1rem;

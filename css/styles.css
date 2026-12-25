@@ -1575,3 +1575,113 @@ html[data-contrast="high"] .card-cta { opacity: 1; }
 /* --- Reordenar categorías (drag) --- */
 .filter-btn[draggable="true"] { cursor: grab; }
 .filter-btn.dragging { opacity: .45; }
+
+/* ============================================================
+   v9: MÁS AUDAZ Y JUGABLE — capa estética
+   Sube la energía: color de ladrillo, motivos LEGO y rebotes.
+   Todo construido sobre los tokens; respeta claro y oscuro.
+   ============================================================ */
+
+/* Paleta jugable reutilizable */
+:root {
+  --play-1: #ffde59;  /* amarillo */
+  --play-2: #ff5c8a;  /* rosa */
+  --play-3: #2ec4ff;  /* cian */
+  --play-4: #6ee86e;  /* verde */
+  --play-5: #b15cff;  /* morado */
+  --bounce: cubic-bezier(.34, 1.56, .64, 1);
+}
+
+/* --- Bordes de ladrillo multicolor en header y footer --- */
+.site-header {
+  border-bottom: 10px solid;
+  border-image: repeating-linear-gradient(90deg,
+    var(--play-1) 0 26px, var(--play-2) 26px 52px,
+    var(--play-3) 52px 78px, var(--play-4) 78px 104px) 10;
+}
+.site-footer {
+  border-top: 10px solid;
+  border-image: repeating-linear-gradient(90deg,
+    var(--play-4) 0 26px, var(--play-3) 26px 52px,
+    var(--play-2) 52px 78px, var(--play-1) 78px 104px) 10;
+}
+
+/* --- Logo con más carácter --- */
+.logo-text { text-shadow: 3px 3px 0 var(--play-2), 6px 6px 0 rgba(0,0,0,.12); }
+.logo:hover .logo-mark { animation: spin 6s linear infinite, logo-bop .5s var(--bounce); }
+@keyframes logo-bop { 0%,100% { translate: 0 0 } 40% { translate: 0 -6px } }
+
+/* --- Píldoras de resumen: arcoíris --- */
+.collection-stats .cs-pill { border-width: 4px; box-shadow: var(--shadow-sm); transition: transform .14s var(--bounce); }
+.collection-stats .cs-pill:hover { transform: translate(-2px,-2px) rotate(-1.5deg); }
+.collection-stats .cs-pill:nth-child(1) { background: var(--play-1); }
+.collection-stats .cs-pill:nth-child(2) { background: var(--play-2); }
+.collection-stats .cs-pill:nth-child(3) { background: var(--play-3); }
+.collection-stats .cs-pill,
+.collection-stats .cs-pill b { color: #0a0a0a; }
+.collection-stats .cs-pill:nth-child(2) { color: #fff; }
+.collection-stats .cs-pill:nth-child(2) b { color: #fff; }
+
+/* --- Píldora de conteo: degradado vivo --- */
+.stat-pill, #countPill {
+  background: linear-gradient(120deg, var(--play-2), var(--play-5));
+  color: #fff; border-width: 4px; letter-spacing: .3px;
+}
+
+/* --- Barra de progreso: más viva + tope de ladrillo --- */
+.goal-fill {
+  background: linear-gradient(90deg, var(--play-2), var(--play-3));
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.28) 0 7px, transparent 7px 14px),
+    linear-gradient(90deg, var(--play-2), var(--play-3));
+}
+.goal-track { height: 20px; }
+
+/* --- Botones de acción: rebote + resalte amarillo con giro del icono --- */
+.action-btn { transition: transform .14s var(--bounce), box-shadow .12s ease, background-color .12s ease; }
+.actions .action-btn:hover { background: var(--play-1); }
+.action-btn:hover { transform: translate(-2px,-3px) rotate(-1deg); }
+.action-btn:active { transform: translate(1px,2px) rotate(0); }
+.ic { transition: transform .16s var(--bounce); }
+.action-btn:hover .ic { transform: rotate(-10deg) scale(1.12); }
+
+/* --- Tarjetas: elevación con rebote, leve giro y sombra de color --- */
+.card { transition: transform .2s var(--bounce), box-shadow .2s ease; }
+.card:hover {
+  transform: translate(-5px,-6px) rotate(-.7deg);
+  box-shadow: 10px 12px 0 var(--ink), 0 16px 34px -14px rgba(0,0,0,.45);
+}
+.grid--shelf .card:hover { transform: translateZ(26px) translateY(-6px) rotate(0); }
+
+/* La etiqueta de categoría y la cinta de rareza, más vivas */
+.rarity-ribbon { font-weight: 800; letter-spacing: .4px; }
+.card-tag { font-weight: 700; box-shadow: 2px 2px 0 rgba(0,0,0,.25); }
+
+/* --- Hero: título con sombra de color y sticker giratorio --- */
+.hero-name { text-shadow: 4px 4px 0 rgba(0,0,0,.15), 8px 8px 0 rgba(255,92,138,.25); }
+.hero-kicker { background: linear-gradient(120deg, var(--play-5), var(--play-2)); color: #fff; }
+.hero-btn { transition: transform .14s var(--bounce), box-shadow .12s ease; }
+.hero-btn:hover { transform: translate(-2px,-3px) rotate(-1deg); }
+
+/* --- Separador de tachones LEGO entre controles y catálogo --- */
+.catalogo::before {
+  content: "";
+  display: block;
+  height: 16px;
+  margin: 0 auto clamp(1rem,3vw,1.6rem);
+  max-width: 1200px;
+  background-image: radial-gradient(circle at 10px 8px, var(--lego-sh) 0 5px, transparent 6px),
+    radial-gradient(circle at 10px 6px, currentColor 0 4px, transparent 5px);
+  background-size: 22px 16px;
+  color: var(--play-3);
+  opacity: .7;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+}
+
+/* Respetar reducción de movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .logo:hover .logo-mark { animation: spin 6s linear infinite; }
+  .card:hover, .action-btn:hover, .hero-btn:hover,
+  .collection-stats .cs-pill:hover { transform: none; }
+}

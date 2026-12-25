@@ -274,7 +274,6 @@
   try { lang = localStorage.getItem(LANG_KEY) || "es"; } catch (_) {}
   const I18N = {
     es: {
-      tagline: "Mi colección personal de minifiguras — cada una con su historia.",
       search: "Buscar figurita...", sort: "Ordenar:", sortDefault: "Por defecto",
       sortRecent: "Recién añadidas", sortCat: "Categoría",
       favs: "Favoritas", wish: "Deseadas", dups: "Repetidas", advFilters: "Filtros",
@@ -361,7 +360,6 @@
       },
     },
     en: {
-      tagline: "My personal minifigure collection — each one with its story.",
       search: "Search figure...", sort: "Sort:", sortDefault: "Default",
       sortRecent: "Recently added", sortCat: "Category",
       favs: "Favorites", wish: "Wishlist", dups: "Duplicates", advFilters: "Filters",

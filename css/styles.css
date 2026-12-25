@@ -76,7 +76,12 @@ body {
 
 /* ===================== HEADER ===================== */
 .site-header {
-  background: var(--accent);
+  background-color: var(--accent);
+  /* Placa LEGO: tachones en relieve sutiles */
+  background-image:
+    radial-gradient(circle at 50% 43%, rgba(255,255,255,.42) 0 15%, transparent 19%),
+    radial-gradient(circle at 55% 60%, rgba(0,0,0,.08) 0 15%, transparent 20%);
+  background-size: 34px 34px;
   border-bottom: var(--border-w) solid var(--border);
   padding: clamp(1.2rem, 4vw, 2.5rem) 1rem;
 }
@@ -408,8 +413,12 @@ body {
 /* ===================== FOOTER ===================== */
 .site-footer {
   border-top: var(--border-w) solid var(--border);
-  background: var(--accent-3);
-  padding: 1.4rem 1rem;
+  background-color: var(--accent-3);
+  background-image:
+    radial-gradient(circle at 50% 43%, rgba(255,255,255,.4) 0 15%, transparent 19%),
+    radial-gradient(circle at 55% 60%, rgba(0,0,0,.08) 0 15%, transparent 20%);
+  background-size: 34px 34px;
+  padding: 1.8rem 1rem;
   text-align: center;
   font-weight: 700;
   color: var(--ink);
@@ -865,7 +874,7 @@ kbd {
 @keyframes toast-out { to { opacity: 0; transform: translateY(16px) scale(.9); } }
 
 /* --- Hero: figurita destacada --- */
-.hero { max-width: 1200px; margin: clamp(1rem,3vw,1.6rem) auto 0; padding: 0 1rem; }
+.hero { max-width: 1200px; margin: clamp(1.4rem,3.5vw,2rem) auto clamp(1.6rem,4vw,2.4rem); padding: 0 1rem; }
 .hero-inner {
   display: grid; grid-template-columns: minmax(0, 290px) 1fr; gap: 1.4rem; align-items: center;
   background: var(--theme);
@@ -1342,3 +1351,36 @@ body.brick-cursor, body.brick-cursor * {
 .grid--shelf { perspective: 1400px; }
 .grid--shelf .card { transform-style: preserve-3d; }
 .grid--shelf .card:hover { transform: translateZ(26px) translateY(-4px); }
+
+/* ===== v7: barra limpia + desplegables ===== */
+.actions { gap: .55rem; align-items: center; }
+.dropdown { position: relative; display: inline-block; }
+.dd-caret {
+  display: inline-block; font-size: .78em; opacity: .7;
+  margin-left: .15rem; transition: transform .16s ease;
+}
+.dd-toggle[aria-expanded="true"] .dd-caret { transform: rotate(180deg); }
+.dropdown-menu {
+  position: absolute; top: calc(100% + .55rem); z-index: 60;
+  background: var(--surface); color: var(--text);
+  border: var(--border-w) solid var(--border);
+  box-shadow: var(--shadow); border-radius: var(--radius-lg);
+  padding: .8rem; animation: ddpop .15s ease;
+}
+@keyframes ddpop { from { opacity: 0; transform: translateY(-7px); } }
+.cat-menu {
+  left: 0; right: auto;
+  width: min(94vw, 560px); max-width: calc(100vw - 1.4rem);
+}
+.cat-menu .filters {
+  margin: 0 !important; flex-wrap: wrap !important;
+  overflow-x: visible !important; overflow-y: auto;
+  max-height: 54vh; padding: 0;
+}
+.more-menu {
+  right: 0; left: auto;
+  display: flex; flex-direction: column; gap: .4rem;
+  min-width: 230px; max-width: calc(100vw - 1.4rem);
+  max-height: 70vh; overflow-y: auto;
+}
+.more-menu .action-btn { width: 100%; justify-content: flex-start; }

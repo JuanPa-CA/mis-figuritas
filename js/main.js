@@ -17,6 +17,13 @@
   const grid        = $("grid");
   const grouped     = $("grouped");
   const filtersBox  = $("filters");
+  const catDrop     = $("catDrop");
+  const catBtn      = $("catBtn");
+  const catBtnLabel = $("catBtnLabel");
+  const catMenu     = $("catMenu");
+  const moreDrop    = $("moreDrop");
+  const moreBtn     = $("moreBtn");
+  const moreMenu    = $("moreMenu");
   const searchInput = $("searchInput");
   const searchClear = $("searchClear");
   const sortSelect  = $("sortSelect");
@@ -178,6 +185,8 @@
       random: "🎲 Sorpréndeme", group: "🗂️ Agrupar", masonry: "🧩 Mosaico", stats: "📊 Estadísticas",
       add: "➕ Añadir", export: "💾 Exportar", print: "🖨️ Imprimir", density: "🔲 Densidad",
       settings: "⚙️ Ajustes", help: "❓ Ayuda",
+      categories: "Categorías", more: "⋯ Más", catAll: "Todas",
+      catMulti: (n) => `${n} categorías`,
       rarity: "Rareza:", rComun: "Común", rRara: "Rara", rEpica: "Épica",
       origin: "Origen:", allOrigins: "Todos", multiCatHint: "Consejo: puedes seleccionar varias categorías a la vez.",
       statsTitle: "📊 Estadísticas de la colección", heroKicker: "✨ Figurita del día",
@@ -247,6 +256,8 @@
       random: "🎲 Surprise me", group: "🗂️ Group", masonry: "🧩 Mosaic", stats: "📊 Stats",
       add: "➕ Add", export: "💾 Export", print: "🖨️ Print", density: "🔲 Density",
       settings: "⚙️ Settings", help: "❓ Help",
+      categories: "Categories", more: "⋯ More", catAll: "All",
+      catMulti: (n) => `${n} categories`,
       rarity: "Rarity:", rComun: "Common", rRara: "Rare", rEpica: "Epic",
       origin: "Origin:", allOrigins: "All", multiCatHint: "Tip: you can select several categories at once.",
       statsTitle: "📊 Collection stats", heroKicker: "✨ Figure of the day",
@@ -570,6 +581,17 @@
               </button>`;
     }).join("");
   }
+  function updateCatLabel() {
+    if (!catBtnLabel) return;
+    let txt;
+    if (activeCats.size === 0) txt = t("catAll");
+    else if (activeCats.size === 1) {
+      const c = CATEGORIAS.find((x) => x.id === [...activeCats][0]);
+      txt = c ? `${c.emoji || ""} ${c.nombre}`.trim() : t("categories");
+    } else txt = t("catMulti")(activeCats.size);
+    catBtnLabel.textContent = txt;
+    if (catBtn) catBtn.classList.toggle("has-sel", activeCats.size > 0);
+  }
   function renderOrigins() {
     const origins = [...new Set(ALL.map((f) => f.origen).filter(Boolean))].sort((a, b) => a.localeCompare(b, "es"));
     originSelect.innerHTML = `<option value="">${t("allOrigins")}</option>` +
@@ -660,6 +682,7 @@
     if (n === 0) renderEmptyArt();
     renderTagCloud();
     applyCatTheme();
+    updateCatLabel();
     const reorderable = favOnly && !groupView && !masonry && sortMode === "default";
     const extra = (favOnly ? " grid--shelf" : "") + (masonry ? " grid--masonry" : "");
 
@@ -1353,10 +1376,49 @@
     renderHero(dayFeatured()); render();
   });
 
+  /* ================= Desplegables (barra) ================= */
+  const DROPS = [
+    { btn: catBtn, menu: catMenu },
+    { btn: moreBtn, menu: moreMenu },
+  ].filter((d) => d.btn && d.menu);
+
+  function anyDropdownOpen() { return DROPS.some((d) => !d.menu.hidden); }
+  function closeDropdowns(except) {
+    DROPS.forEach((d) => {
+      if (d.menu === except) return;
+      d.menu.hidden = true;
+      d.btn.setAttribute("aria-expanded", "false");
+    });
+  }
+  function toggleDropdown(d) {
+    const willOpen = d.menu.hidden;
+    closeDropdowns(willOpen ? d.menu : null);
+    d.menu.hidden = !willOpen;
+    d.btn.setAttribute("aria-expanded", String(willOpen));
+  }
+  DROPS.forEach((d) => {
+    d.btn.classList.add("dd-toggle");
+    d.btn.setAttribute("aria-haspopup", "true");
+    d.btn.setAttribute("aria-expanded", "false");
+    d.btn.addEventListener("click", (e) => { e.stopPropagation(); toggleDropdown(d); });
+  });
+  // Cerrar "Más" al pulsar una de sus acciones; mantener abierto el de categorías
+  if (moreMenu) moreMenu.addEventListener("click", (e) => {
+    if (e.target.closest("button")) closeDropdowns();
+  });
+  // Fase de captura: se evalúa antes de que renderFilters() reconstruya los
+  // botones (y desconecte el nodo pulsado), para no cerrar al elegir categoría.
+  document.addEventListener("click", (e) => {
+    if (!anyDropdownOpen()) return;
+    if (e.target.closest(".dropdown")) return;
+    closeDropdowns();
+  }, true);
+
   /* ================= Teclado global ================= */
   document.addEventListener("keydown", (e) => {
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement && document.activeElement.tagName);
     if (e.key === "Escape") {
+      if (anyDropdownOpen()) { closeDropdowns(); return; }
       if (!compareModal.hidden) { compareModal.hidden = true; document.body.style.overflow = ""; return; }
       if (!modal.hidden) return closeModal();
       if (!addModal.hidden) return closeAdd();

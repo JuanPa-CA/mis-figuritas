@@ -98,6 +98,32 @@
   const langToggle = $("langToggle");
   const shareCanvas= $("shareCanvas");
 
+  // v6
+  const searchMic   = $("searchMic");
+  const achBtn      = $("achBtn");
+  const achModal    = $("achModal");
+  const achClose    = $("achClose");
+  const achGrid     = $("achGrid");
+  const achProgress = $("achProgress");
+  const compareModal= $("compareModal");
+  const compareClose= $("compareClose");
+  const compareGrid = $("compareGrid");
+  const compareTray = $("compareTray");
+  const compareTrayItems = $("compareTrayItems");
+  const compareGo   = $("compareGo");
+  const compareClear= $("compareClear");
+  const modalCompare= $("modalCompare");
+  const modalPrice  = $("modalPrice");
+  const modalTags   = $("modalTags");
+  const tagInput    = $("tagInput");
+  const tagCloud    = $("tagCloud");
+  const emptyArt    = $("emptyArt");
+  const parallax    = $("parallax");
+  const skinPicker  = $("skinPicker");
+  const autoColorChk= $("autoColorChk");
+  const cursorChk   = $("cursorChk");
+  const shareCollBtn= $("shareCollBtn");
+
   // v3
   const scrollBar  = $("scrollBar");
   const bgGlow     = $("bgGlow");
@@ -129,6 +155,13 @@
   let editingId = null;
   let pendingImg = "";             // dataURL de foto subida en el formulario
   let deferredInstall = null;
+  // v6
+  let flagNoPhoto = false, flagNoted = false;
+  let tagFilter = new Set();
+  let compareList = [];
+  let autoColor = true;
+  const domColorCache = {};
+  const supportsVT = typeof document.startViewTransition === "function";
 
   const catById = Object.fromEntries(CATEGORIAS.map((c) => [c.id, c]));
 
@@ -179,6 +212,32 @@
       cImport: "Esto reemplazará tu colección actual por la del archivo. ¿Continuar?",
       cReset: "Se borrarán tus figuras añadidas, favoritas, deseadas, notas y ajustes. ¿Seguro?",
       goalText: (a, b) => `${a} / ${b} piezas`,
+      // v6
+      achievements: "🏅 Logros", achTitle: "🏅 Logros", compare: "⚖️ Comparar", compareTitle: "⚖️ Comparar",
+      compareTray: "Comparar:", compareGo: "Ver comparación", priceLabel: "💲 Valor:", tagsLabel: "🏷️ Etiquetas",
+      tagPh: "Añadir etiqueta + Enter", extra: "Otros:", noPhoto: "Sin foto", withNote: "Con nota", tags: "Etiquetas:",
+      setTheme: "🎭 Tema", setExtras: "✨ Extras", setAutoColor: "Tematizar por el color de cada foto",
+      setCursor: "Cursor de ladrillo", shareColl: "🔗 Compartir por enlace",
+      skinDefault: "Clásico", skinRetro: "Retro", skinPastel: "Pastel", skinNeon: "Neón", skinMono: "Mono",
+      specValue: "Valor", specTags: "Etiquetas",
+      tShareColl: "🔗 Enlace de tu colección copiado", tCompareAdd: "⚖️ Añadida a comparar", tCompareFull: "Solo puedes comparar 2",
+      tAchUnlocked: "🏅 ¡Logro desbloqueado!", micUnsupported: "Tu navegador no admite búsqueda por voz",
+      cShareImport: "Este enlace contiene una colección. ¿Importarla y reemplazar la tuya?",
+      value1: "Valor estimado", emptyArtHint: "",
+      achList: {
+        firstFav: ["⭐", "Primer paso", "Marca tu primera favorita"],
+        tenFav: ["🌟", "Fan de verdad", "Ten 10 favoritas"],
+        catDone: ["🎉", "Serie completa", "Completa una categoría"],
+        wish1: ["💜", "Lista de deseos", "Añade una figura deseada"],
+        dup1: ["📑", "Repetida", "Marca una figura como repetida"],
+        note1: ["📝", "Coleccionista", "Escribe una nota"],
+        custom1: ["➕", "Creador", "Añade tu propia figura"],
+        tag1: ["🏷️", "Ordenado", "Pon una etiqueta"],
+        p25: ["📦", "Buen arranque", "Llega a 25 piezas"],
+        p50: ["🏆", "Gran colección", "Llega a 50 piezas"],
+        allCat: ["🗂️", "Maestro", "Ten una favorita en cada categoría"],
+        photo: ["📷", "Fotógrafo", "Sube una foto propia"],
+      },
     },
     en: {
       tagline: "My personal minifigure collection — each one with its story.",
@@ -221,6 +280,32 @@
       cImport: "This will replace your current collection with the file's. Continue?",
       cReset: "Your added figures, favorites, wishlist, notes and settings will be cleared. Sure?",
       goalText: (a, b) => `${a} / ${b} pieces`,
+      // v6
+      achievements: "🏅 Achievements", achTitle: "🏅 Achievements", compare: "⚖️ Compare", compareTitle: "⚖️ Compare",
+      compareTray: "Compare:", compareGo: "See comparison", priceLabel: "💲 Value:", tagsLabel: "🏷️ Tags",
+      tagPh: "Add tag + Enter", extra: "Other:", noPhoto: "No photo", withNote: "With note", tags: "Tags:",
+      setTheme: "🎭 Theme", setExtras: "✨ Extras", setAutoColor: "Theme by each photo's color",
+      setCursor: "Brick cursor", shareColl: "🔗 Share via link",
+      skinDefault: "Classic", skinRetro: "Retro", skinPastel: "Pastel", skinNeon: "Neon", skinMono: "Mono",
+      specValue: "Value", specTags: "Tags",
+      tShareColl: "🔗 Collection link copied", tCompareAdd: "⚖️ Added to compare", tCompareFull: "You can only compare 2",
+      tAchUnlocked: "🏅 Achievement unlocked!", micUnsupported: "Your browser doesn't support voice search",
+      cShareImport: "This link contains a collection. Import it and replace yours?",
+      value1: "Estimated value", emptyArtHint: "",
+      achList: {
+        firstFav: ["⭐", "First step", "Mark your first favorite"],
+        tenFav: ["🌟", "True fan", "Have 10 favorites"],
+        catDone: ["🎉", "Full series", "Complete a category"],
+        wish1: ["💜", "Wishlist", "Add a wished figure"],
+        dup1: ["📑", "Duplicate", "Mark a figure as duplicate"],
+        note1: ["📝", "Collector", "Write a note"],
+        custom1: ["➕", "Creator", "Add your own figure"],
+        tag1: ["🏷️", "Tidy", "Add a tag"],
+        p25: ["📦", "Good start", "Reach 25 pieces"],
+        p50: ["🏆", "Big collection", "Reach 50 pieces"],
+        allCat: ["🗂️", "Master", "Have a favorite in every category"],
+        photo: ["📷", "Photographer", "Upload your own photo"],
+      },
     },
   };
   const t = (k) => (I18N[lang] && I18N[lang][k] != null ? I18N[lang][k] : (I18N.es[k] != null ? I18N.es[k] : k));
@@ -279,12 +364,17 @@
     if (m.qty === 1 || m.qty == null) delete m.qty;
     if (!m.wish) delete m.wish;
     if (!m.notes) delete m.notes;
+    if (!m.price) delete m.price;
+    if (!m.tags || !m.tags.length) delete m.tags;
     if (Object.keys(m).length) metaMap[id] = m; else delete metaMap[id];
     saveMeta();
   }
   const qtyOf  = (id) => Math.max(1, getMeta(id).qty || 1);
   const isWish = (id) => !!getMeta(id).wish;
   const notesOf= (id) => getMeta(id).notes || "";
+  const priceOf= (id) => +getMeta(id).price || 0;
+  const tagsOf = (id) => Array.isArray(getMeta(id).tags) ? getMeta(id).tags : [];
+  const allTags = () => { const s = new Set(); ALL.forEach((f) => tagsOf(f.id).forEach((t) => s.add(t))); return [...s].sort((a, b) => a.localeCompare(b, "es")); };
 
   /* ================= Ajustes (acento / meta / vista) ================= */
   const ACCENT_KEY = "fig-accent", GOAL_KEY = "fig-goal", VIEW_KEY = "fig-view", DENSITY_KEY = "fig-density";
@@ -293,6 +383,17 @@
   try { accent = localStorage.getItem(ACCENT_KEY) || "#ff5c8a"; } catch (_) {}
   let goal = 100;
   try { goal = parseInt(localStorage.getItem(GOAL_KEY), 10) || 100; } catch (_) {}
+  const SKIN_KEY = "fig-skin", AUTOCOLOR_KEY = "fig-autocolor", CURSOR_KEY = "fig-cursor", ACH_KEY = "fig-ach";
+  const SKINS = ["default", "retro", "pastel", "neon", "mono"];
+  const SKIN_DOTS = { default: "#ffde59", retro: "#e07a5f", pastel: "#ff8fab", neon: "#ff10f0", mono: "#1a1a1a" };
+  let skin = "default";
+  try { skin = localStorage.getItem(SKIN_KEY) || "default"; } catch (_) {}
+  try { autoColor = localStorage.getItem(AUTOCOLOR_KEY) !== "0"; } catch (_) {}
+  let brickCursor = false;
+  try { brickCursor = localStorage.getItem(CURSOR_KEY) === "1"; } catch (_) {}
+  let achSet;
+  try { achSet = new Set(JSON.parse(localStorage.getItem(ACH_KEY) || "[]")); } catch (_) { achSet = new Set(); }
+  function saveAch() { try { localStorage.setItem(ACH_KEY, JSON.stringify([...achSet])); } catch (_) {} }
 
   /* ================= Helpers ================= */
   const norm = (s) => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -415,6 +516,7 @@
     if (fig && now && !wasCatDone && catComplete(fig.categoria)) {
       confetti(); toast(t("catDone"));
     }
+    checkAch();
     return now;
   }
   function doToggleWish(id, btn) {
@@ -422,6 +524,7 @@
     setMeta(id, { wish: now });
     if (btn) { btn.setAttribute("aria-pressed", String(now)); btn.textContent = now ? "💜" : "🤍"; }
     toast(now ? t("tWish") : t("tUnwish"));
+    checkAch();
     return now;
   }
 
@@ -488,12 +591,17 @@
       const okDup = !dupOnly || qtyOf(f.id) > 1;
       const okRar = rarityFilter.size === 0 || rarityFilter.has(rarityOf(f).k);
       const okOri = !originFilter || f.origen === originFilter;
+      const okNoPhoto = !flagNoPhoto || !f.img;
+      const okNoted = !flagNoted || !!notesOf(f.id);
+      const ft = tagsOf(f.id);
+      const okTags = tagFilter.size === 0 || [...tagFilter].every((tg) => ft.includes(tg));
       const okQ = !q ||
         norm(f.nombre).includes(q) ||
         norm(catLabel(f.categoria)).includes(q) ||
         norm(f.origen || "").includes(q) ||
-        norm(f.desc || "").includes(q);
-      return okCat && okFav && okWish && okDup && okRar && okOri && okQ;
+        norm(f.desc || "").includes(q) ||
+        tagsOf(f.id).some((tg) => norm(tg).includes(q));
+      return okCat && okFav && okWish && okDup && okRar && okOri && okNoPhoto && okNoted && okTags && okQ;
     });
     if (sortMode === "az") list.sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
     else if (sortMode === "za") list.sort((a, b) => b.nombre.localeCompare(a.nombre, "es"));
@@ -549,6 +657,8 @@
     const n = currentList.length;
     countPill.textContent = `${n} ${unit(n)}`;
     emptyMsg.hidden = n !== 0;
+    if (n === 0) renderEmptyArt();
+    renderTagCloud();
     applyCatTheme();
     const reorderable = favOnly && !groupView && !masonry && sortMode === "default";
     const extra = (favOnly ? " grid--shelf" : "") + (masonry ? " grid--masonry" : "");
@@ -606,11 +716,13 @@
     const used = CATEGORIAS.filter((c) => c.id !== "todas" && ALL.some((f) => f.categoria === c.id));
     const counts = used.map((c) => ({ c, n: ALL.filter((f) => f.categoria === c.id).length }));
     const max = Math.max(1, ...counts.map((x) => x.n));
+    const totalValue = ALL.reduce((s, f) => s + priceOf(f.id) * qtyOf(f.id), 0);
     statsSummary.innerHTML =
       `<span class="stat-chip">🧩 <b data-n="${total}">0</b> ${lang === "es" ? "en total" : "total"}</span>` +
       `<span class="stat-chip">⭐ <b data-n="${favs}">0</b> ${t("specFav").toLowerCase()}s (${Math.round(favs / total * 100)}%)</span>` +
-      `<span class="stat-chip">🗂️ <b data-n="${used.length}">0</b> ${lang === "es" ? "categorías" : "categories"}</span>`;
-    statsSummary.querySelectorAll("b").forEach((b) => animateCount(b, +b.dataset.n));
+      `<span class="stat-chip">🗂️ <b data-n="${used.length}">0</b> ${lang === "es" ? "categorías" : "categories"}</span>` +
+      (totalValue > 0 ? `<span class="stat-chip">💲 <b>${totalValue.toLocaleString(lang)}</b> ${t("value1")}</span>` : "");
+    statsSummary.querySelectorAll("b[data-n]").forEach((b) => animateCount(b, +b.dataset.n));
     statsBars.innerHTML = counts
       .sort((a, b) => b.n - a.n)
       .map(({ c, n }) => `
@@ -656,6 +768,8 @@
     qtyVal.textContent = q;
     qtyDup.hidden = q <= 1;
     modalNotes.value = notesOf(fig.id);
+    modalPrice.value = priceOf(fig.id) || "";
+    renderModalTags(fig);
 
     const specs = [];
     specs.push([t("specCat"), catLabel(fig.categoria)]);
@@ -663,8 +777,16 @@
     specs.push([t("specFav"), isFav(fig.id) ? t("siFav") : t("no")]);
     specs.push([t("specWish"), isWish(fig.id) ? t("siWish") : t("no")]);
     specs.push([t("specQty"), String(q)]);
+    if (priceOf(fig.id)) specs.push([t("specValue"), priceOf(fig.id).toLocaleString(lang) + (priceOf(fig.id) ? " × " + q : "")]);
+    if (tagsOf(fig.id).length) specs.push([t("specTags"), tagsOf(fig.id).join(", ")]);
     if (fig.custom) specs.push([t("specTipo"), t("tipoMia")]);
     modalSpecs.innerHTML = specs.map(([k, v]) => `<dt>${escapeAttr(k)}</dt><dd>${escapeAttr(v)}</dd>`).join("");
+    // Color automático por foto + view transition name
+    const mimg = modalMedia.querySelector("img");
+    if (mimg) {
+      if (autoColor) tintFromImage(fig, mimg);
+      else { mimg.style.background = "#fff"; modalCard.style.removeProperty("--theme"); }
+    }
 
     modalPos.textContent = `${currentIdx + 1} / ${currentList.length}`;
     const fav = isFav(fig.id);
@@ -680,12 +802,12 @@
     modalShare.textContent = t("copyLink");
     try { history.replaceState(null, "", "#" + encodeURIComponent(fig.id)); } catch (_) {}
   }
-  function openModal(fig, originEl) {
+  function reveal(fig, originEl, animate) {
     currentIdx = currentList.findIndex((f) => f.id === fig.id);
     if (currentIdx < 0) { currentList = [fig]; currentIdx = 0; }
     showFig(fig);
     modalCard.classList.remove("zooming", "unfold");
-    if (!reduceMotion) {
+    if (animate && !reduceMotion) {
       if (originEl) {
         const r = originEl.getBoundingClientRect();
         modalCard.style.setProperty("--fromX", (r.left + r.width / 2 - window.innerWidth / 2) + "px");
@@ -702,6 +824,24 @@
     modal.hidden = false;
     document.body.style.overflow = "hidden";
     modalClose.focus();
+  }
+  function openModal(fig, originEl) {
+    const originImg = (originEl && originEl.querySelector) ? originEl.querySelector("img") : null;
+    if (supportsVT && originImg && !reduceMotion) {
+      originImg.style.viewTransitionName = "fig-media";
+      const vt = document.startViewTransition(() => {
+        originImg.style.viewTransitionName = "";
+        reveal(fig, originEl, false);     // la View Transition hace el morph
+        const mimg = modalMedia.querySelector("img");
+        if (mimg) mimg.style.viewTransitionName = "fig-media";
+      });
+      vt.finished.finally(() => {
+        const mimg = modalMedia.querySelector("img");
+        if (mimg) mimg.style.viewTransitionName = "";
+      });
+    } else {
+      reveal(fig, originEl, true);
+    }
   }
   function closeModal() {
     modal.hidden = true;
@@ -855,6 +995,7 @@
     toast(wasEditing ? t("tEdit") : t("tAdd"));
     // meta alcanzada al añadir
     if (!wasEditing && ALL.length === goal) { confetti(); toast(t("goalDone")); }
+    checkAch();
     closeAdd();
   });
 
@@ -895,9 +1036,10 @@
   }
   function exportJson() {
     const data = {
-      app: "MisFiguritas", version: 4, exportedAt: new Date().toISOString(),
-      custom: customFigs, favs: [...favSet], favOrder, meta: metaMap,
-      settings: { accent, goal, lang, density: document.body.classList.contains("compact") ? "compact" : "comfy",
+      app: "MisFiguritas", version: 6, exportedAt: new Date().toISOString(),
+      custom: customFigs, favs: [...favSet], favOrder, meta: metaMap, ach: [...achSet],
+      settings: { accent, goal, lang, skin, autocolor: autoColor, cursor: brickCursor,
+        density: document.body.classList.contains("compact") ? "compact" : "comfy",
         view: masonry ? "masonry" : "grid", theme: document.documentElement.getAttribute("data-theme") || "light" },
     };
     downloadBlob(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }), "misfiguritas-backup.json");
@@ -914,10 +1056,12 @@
       favSet = new Set(Array.isArray(data.favs) ? data.favs : []);
       favOrder = Array.isArray(data.favOrder) ? data.favOrder : [...favSet];
       metaMap = (data.meta && typeof data.meta === "object") ? data.meta : {};
+      if (Array.isArray(data.ach)) { achSet = new Set(data.ach); saveAch(); }
       const s = data.settings || {};
       if (s.accent) accent = s.accent;
       if (s.goal) goal = parseInt(s.goal, 10) || goal;
       if (s.lang === "es" || s.lang === "en") lang = s.lang;
+      if (s.skin) skin = s.skin;
       saveCustom(); saveFavs(); saveFavOrder(); saveMeta();
       try {
         localStorage.setItem(ACCENT_KEY, accent);
@@ -930,7 +1074,8 @@
       applyTheme(s.theme || document.documentElement.getAttribute("data-theme") || "light");
       applyDensity((s.density || "comfy") === "compact");
       masonry = (s.view === "masonry"); viewToggle.setAttribute("aria-pressed", String(masonry));
-      applyAccent(accent); applyLang(); buildAccentSwatches(); goalInput.value = goal;
+      applyAccent(accent); applySkin(skin); if (s.autocolor != null) applyAutoColor(s.autocolor); if (s.cursor != null) applyCursor(s.cursor);
+      applyLang(); buildAccentSwatches(); buildSkinPicker(); goalInput.value = goal;
       renderFilters(); renderOrigins(); updateCollectionStats(true); renderHero(dayFeatured()); render();
       toast(t("tImport"));
     };
@@ -938,7 +1083,8 @@
   }
   function resetAll() {
     if (!confirm(t("cReset"))) return;
-    ["fig-custom", "fig-favs", "fig-favorder", "fig-meta", "fig-accent", "fig-goal", "fig-view", "fig-density"].forEach((k) => {
+    ["fig-custom", "fig-favs", "fig-favorder", "fig-meta", "fig-accent", "fig-goal", "fig-view", "fig-density",
+     "fig-skin", "fig-autocolor", "fig-cursor", "fig-ach"].forEach((k) => {
       try { localStorage.removeItem(k); } catch (_) {}
     });
     location.reload();
@@ -1028,11 +1174,27 @@
     advPanel.hidden = !advPanel.hidden; advBtn.setAttribute("aria-pressed", String(!advPanel.hidden));
   });
   advPanel.addEventListener("click", (e) => {
-    const chip = e.target.closest(".adv-chip"); if (!chip) return;
-    const r = chip.dataset.rarity;
-    rarityFilter.has(r) ? rarityFilter.delete(r) : rarityFilter.add(r);
-    chip.setAttribute("aria-pressed", String(rarityFilter.has(r)));
-    render();
+    const rChip = e.target.closest(".adv-chip[data-rarity]");
+    if (rChip) {
+      const r = rChip.dataset.rarity;
+      rarityFilter.has(r) ? rarityFilter.delete(r) : rarityFilter.add(r);
+      rChip.setAttribute("aria-pressed", String(rarityFilter.has(r)));
+      render(); return;
+    }
+    const fChip = e.target.closest(".adv-chip[data-flag]");
+    if (fChip) {
+      const f = fChip.dataset.flag;
+      if (f === "nophoto") flagNoPhoto = !flagNoPhoto, fChip.setAttribute("aria-pressed", String(flagNoPhoto));
+      if (f === "noted") flagNoted = !flagNoted, fChip.setAttribute("aria-pressed", String(flagNoted));
+      render(); return;
+    }
+    const tChip = e.target.closest(".tag-chip");
+    if (tChip) {
+      const tg = tChip.dataset.tag;
+      tagFilter.has(tg) ? tagFilter.delete(tg) : tagFilter.add(tg);
+      tChip.setAttribute("aria-pressed", String(tagFilter.has(tg)));
+      render(); return;
+    }
   });
   originSelect.addEventListener("change", () => { originFilter = originSelect.value; render(); });
 
@@ -1113,12 +1275,13 @@
     setMeta(fig.id, { qty: n });
     qtyVal.textContent = n; qtyDup.hidden = n <= 1;
     refreshCardMeta(fig.id);
-    showFig(fig);
+    showFig(fig); checkAch();
     if (dupOnly && n <= 1) removeCardFromView(fig.id);
   }
   modalNotes.addEventListener("input", () => {
     const fig = curFig(); if (!fig) return;
     setMeta(fig.id, { notes: modalNotes.value });
+    checkAch();
   });
   modalShare.addEventListener("click", async () => {
     const url = location.origin + location.pathname + "#" + encodeURIComponent(curFig().id);
@@ -1143,7 +1306,11 @@
   helpClose.addEventListener("click", closeHelp);
   helpModal.addEventListener("click", (e) => { if (e.target === helpModal) closeHelp(); });
 
-  function openSettings() { goalInput.value = goal; buildAccentSwatches(); settingsModal.hidden = false; document.body.style.overflow = "hidden"; settingsClose.focus(); }
+  function openSettings() {
+    goalInput.value = goal; buildAccentSwatches(); buildSkinPicker();
+    autoColorChk.checked = autoColor; cursorChk.checked = brickCursor;
+    settingsModal.hidden = false; document.body.style.overflow = "hidden"; settingsClose.focus();
+  }
   function closeSettings() { settingsModal.hidden = true; document.body.style.overflow = ""; }
   settingsBtn.addEventListener("click", openSettings);
   settingsClose.addEventListener("click", closeSettings);
@@ -1181,7 +1348,7 @@
   langToggle.addEventListener("click", () => {
     lang = lang === "es" ? "en" : "es";
     try { localStorage.setItem(LANG_KEY, lang); } catch (_) {}
-    applyLang(); renderFilters(); renderOrigins();
+    applyLang(); renderFilters(); renderOrigins(); buildSkinPicker();
     updateCollectionStats(); if (!statsPanel.hidden) renderStats();
     renderHero(dayFeatured()); render();
   });
@@ -1190,9 +1357,11 @@
   document.addEventListener("keydown", (e) => {
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement && document.activeElement.tagName);
     if (e.key === "Escape") {
+      if (!compareModal.hidden) { compareModal.hidden = true; document.body.style.overflow = ""; return; }
       if (!modal.hidden) return closeModal();
       if (!addModal.hidden) return closeAdd();
       if (!settingsModal.hidden) return closeSettings();
+      if (!achModal.hidden) return closeAch();
       if (!helpModal.hidden) return closeHelp();
     }
     if (!modal.hidden) {
@@ -1234,7 +1403,7 @@
     const p = h > 0 ? (window.scrollY / h) * 100 : 0;
     scrollBar.style.width = p + "%";
   }
-  window.addEventListener("scroll", () => { toTop.hidden = window.scrollY < 400; updateScrollBar(); }, { passive: true });
+  window.addEventListener("scroll", () => { toTop.hidden = window.scrollY < 400; updateScrollBar(); updateParallax(); }, { passive: true });
   window.addEventListener("resize", updateScrollBar, { passive: true });
   toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
@@ -1272,6 +1441,318 @@
   });
   window.addEventListener("appinstalled", () => { installSection.hidden = true; });
 
+  /* ================= v6: Temas / skins ================= */
+  function applySkin(s) {
+    skin = SKINS.includes(s) ? s : "default";
+    if (skin === "default") document.documentElement.removeAttribute("data-skin");
+    else document.documentElement.setAttribute("data-skin", skin);
+    try { localStorage.setItem(SKIN_KEY, skin); } catch (_) {}
+    if (skinPicker) skinPicker.querySelectorAll(".skin-btn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.skin === skin)));
+  }
+  function buildSkinPicker() {
+    if (!skinPicker) return;
+    const names = { default: t("skinDefault"), retro: t("skinRetro"), pastel: t("skinPastel"), neon: t("skinNeon"), mono: t("skinMono") };
+    skinPicker.innerHTML = SKINS.map((s) =>
+      `<button class="skin-btn" data-skin="${s}" aria-pressed="${s === skin}"><span class="skin-dot" style="background:${SKIN_DOTS[s]}"></span>${names[s]}</button>`).join("");
+  }
+
+  /* ================= v6: Color dominante de la foto ================= */
+  let domCanvas;
+  function dominantColor(img) {
+    try {
+      if (!domCanvas) domCanvas = document.createElement("canvas");
+      const w = 20, h = 20; domCanvas.width = w; domCanvas.height = h;
+      const ctx = domCanvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, w, h);
+      const d = ctx.getImageData(0, 0, w, h).data;
+      let r = 0, g = 0, b = 0, n = 0;
+      for (let i = 0; i < d.length; i += 4) {
+        const al = d[i + 3]; if (al < 125) continue;
+        const rr = d[i], gg = d[i + 1], bb = d[i + 2];
+        const mx = Math.max(rr, gg, bb), mn = Math.min(rr, gg, bb);
+        if (mx > 238 && mn > 238) continue;   // ignora blanco
+        if (mx < 18) continue;                 // ignora negro puro
+        const sat = mx - mn;                   // pondera píxeles con color
+        const wgt = 1 + sat / 64;
+        r += rr * wgt; g += gg * wgt; b += bb * wgt; n += wgt;
+      }
+      if (!n) return null;
+      return `rgb(${Math.round(r / n)}, ${Math.round(g / n)}, ${Math.round(b / n)})`;
+    } catch (_) { return null; }
+  }
+  function tintFromImage(fig, imgEl) {
+    const apply = (col) => {
+      if (!col) { imgEl.style.background = "#fff"; modalCard.style.removeProperty("--theme"); return; }
+      imgEl.style.background = col;
+      modalCard.style.setProperty("--theme", col);
+    };
+    if (domColorCache[fig.id] !== undefined) return apply(domColorCache[fig.id]);
+    const compute = () => { const c = dominantColor(imgEl); domColorCache[fig.id] = c; apply(c); };
+    if (imgEl.complete && imgEl.naturalWidth) compute();
+    else imgEl.addEventListener("load", compute, { once: true });
+  }
+  function applyAutoColor(on) {
+    autoColor = !!on;
+    if (autoColorChk) autoColorChk.checked = autoColor;
+    try { localStorage.setItem(AUTOCOLOR_KEY, autoColor ? "1" : "0"); } catch (_) {}
+  }
+  function applyCursor(on) {
+    document.body.classList.toggle("brick-cursor", !!on);
+    if (cursorChk) cursorChk.checked = !!on;
+    try { localStorage.setItem(CURSOR_KEY, on ? "1" : "0"); } catch (_) {}
+  }
+
+  /* ================= v6: Estado vacío ilustrado ================= */
+  function renderEmptyArt() {
+    if (!emptyArt) return;
+    let col = accent;
+    if (activeCats.size === 1) col = catColor([...activeCats][0]);
+    emptyArt.innerHTML = `
+      <svg viewBox="0 0 120 120" role="img">
+        <rect x="24" y="40" width="72" height="54" rx="8" fill="${col}" stroke="#0a0a0a" stroke-width="5"/>
+        <circle cx="42" cy="34" r="11" fill="${col}" stroke="#0a0a0a" stroke-width="5"/>
+        <circle cx="78" cy="34" r="11" fill="${col}" stroke="#0a0a0a" stroke-width="5"/>
+        <circle cx="46" cy="64" r="6" fill="#0a0a0a"/><circle cx="74" cy="64" r="6" fill="#0a0a0a"/>
+        <path d="M46 82 Q60 72 74 82" fill="none" stroke="#0a0a0a" stroke-width="5" stroke-linecap="round"/>
+      </svg>`;
+  }
+
+  /* ================= v6: Parallax de piezas ================= */
+  const pbricks = [];
+  function buildParallax() {
+    if (!parallax || reduceMotion) return;
+    const cols = ["var(--accent)", "var(--accent-2)", "var(--accent-3)", "var(--accent-4)"];
+    const defs = [[8, 12, 54], [82, 20, 40], [15, 70, 44], [70, 78, 60], [45, 30, 34], [90, 55, 46]];
+    parallax.innerHTML = defs.map((d, i) =>
+      `<div class="pbrick" style="left:${d[0]}vw;top:${d[1]}vh;width:${d[2]}px" data-rate="${0.1 + (i % 3) * 0.08}">
+        <svg viewBox="0 0 48 40"><rect x="4" y="12" width="40" height="26" rx="3" fill="${cols[i % 4]}" stroke="#0a0a0a" stroke-width="3"/>
+        <circle cx="16" cy="9" r="6" fill="${cols[i % 4]}" stroke="#0a0a0a" stroke-width="3"/><circle cx="32" cy="9" r="6" fill="${cols[i % 4]}" stroke="#0a0a0a" stroke-width="3"/></svg>
+      </div>`).join("");
+    parallax.querySelectorAll(".pbrick").forEach((el) => pbricks.push(el));
+  }
+  function updateParallax() {
+    const y = window.scrollY;
+    pbricks.forEach((el) => { const rate = +el.dataset.rate || 0.12; el.style.transform = `translateY(${-y * rate}px) rotate(${y * rate * 0.3}deg)`; });
+  }
+
+  /* ================= v6: Etiquetas ================= */
+  function renderTagCloud() {
+    if (!tagCloud) return;
+    const tags = allTags();
+    if (!tags.length) { tagCloud.hidden = true; return; }
+    tagCloud.hidden = false;
+    const label = `<span class="adv-label">${t("tags")}</span>`;
+    tagCloud.innerHTML = label + tags.map((tg) =>
+      `<button class="tag-chip" data-tag="${escapeAttr(tg)}" aria-pressed="${tagFilter.has(tg)}">#${escapeAttr(tg)}</button>`).join("");
+  }
+  function renderModalTags(fig) {
+    if (!modalTags) return;
+    const tags = tagsOf(fig.id);
+    modalTags.innerHTML = tags.map((tg) =>
+      `<span class="tag">#${escapeAttr(tg)} <button data-del="${escapeAttr(tg)}" aria-label="Quitar">✕</button></span>`).join("");
+  }
+  function addTag(fig, raw) {
+    const tg = raw.trim().replace(/^#/, "").slice(0, 20);
+    if (!tg) return;
+    const tags = tagsOf(fig.id);
+    if (tags.map((x) => x.toLowerCase()).includes(tg.toLowerCase())) return;
+    setMeta(fig.id, { tags: tags.concat(tg) });
+    renderModalTags(fig); renderTagCloud(); checkAch();
+  }
+  function removeTag(fig, tg) {
+    setMeta(fig.id, { tags: tagsOf(fig.id).filter((x) => x !== tg) });
+    renderModalTags(fig); renderTagCloud(); render();
+  }
+
+  /* ================= v6: Comparar ================= */
+  function addCompare(fig) {
+    if (compareList.includes(fig.id)) return;
+    if (compareList.length >= 2) { toast(t("tCompareFull")); return; }
+    compareList.push(fig.id);
+    renderCompareTray(); toast(t("tCompareAdd"));
+    if (compareList.length === 2) openCompare();
+  }
+  function renderCompareTray() {
+    if (!compareTray) return;
+    compareTray.hidden = compareList.length === 0;
+    compareTrayItems.innerHTML = compareList.map((id) => {
+      const f = byId(id); if (!f) return "";
+      return f.img ? `<img class="compare-thumb" src="${escapeAttr(f.img)}" alt="${escapeAttr(f.nombre)}" />`
+                   : `<span class="compare-thumb" style="display:grid;place-items:center;font-size:1.3rem">${f.emoji || "📦"}</span>`;
+    }).join("");
+    compareGo.disabled = compareList.length < 2;
+  }
+  function openCompare() {
+    const figs = compareList.map(byId).filter(Boolean);
+    if (figs.length < 2) return;
+    compareGrid.innerHTML = figs.map((f) => `
+      <div class="compare-col">
+        <div class="cc-media">${mediaHTML(f)}</div>
+        <div class="cc-body">
+          <h3>${escapeAttr(f.nombre)}</h3>
+          <dl>
+            <dt>${t("specCat")}</dt><dd>${catEmoji(f.categoria)} ${escapeAttr(catLabel(f.categoria))}</dd>
+            <dt>${t("rarity").replace(":", "")}</dt><dd>${rarityOf(f).label}</dd>
+            <dt>${t("specFav")}</dt><dd>${isFav(f.id) ? t("siFav") : t("no")}</dd>
+            <dt>${t("specQty")}</dt><dd>${qtyOf(f.id)}</dd>
+            ${priceOf(f.id) ? `<dt>${t("specValue")}</dt><dd>${priceOf(f.id).toLocaleString(lang)}</dd>` : ""}
+            ${tagsOf(f.id).length ? `<dt>${t("specTags")}</dt><dd>${escapeAttr(tagsOf(f.id).join(", "))}</dd>` : ""}
+          </dl>
+        </div>
+      </div>`).join("");
+    wireImages(compareGrid);
+    compareModal.hidden = false; document.body.style.overflow = "hidden";
+  }
+  function clearCompare() { compareList = []; renderCompareTray(); }
+
+  /* ================= v6: Logros ================= */
+  const ACH = [
+    ["firstFav", () => favSet.size >= 1],
+    ["tenFav", () => favSet.size >= 10],
+    ["catDone", () => CATEGORIAS.some((c) => c.id !== "todas" && catComplete(c.id))],
+    ["wish1", () => ALL.some((f) => isWish(f.id))],
+    ["dup1", () => ALL.some((f) => qtyOf(f.id) > 1)],
+    ["note1", () => ALL.some((f) => notesOf(f.id))],
+    ["custom1", () => customFigs.length >= 1],
+    ["tag1", () => ALL.some((f) => tagsOf(f.id).length)],
+    ["p25", () => ALL.length >= 25],
+    ["p50", () => ALL.length >= 50],
+    ["allCat", () => CATEGORIAS.filter((c) => c.id !== "todas").every((c) => ALL.some((f) => f.categoria === c.id && isFav(f.id)))],
+    ["photo", () => customFigs.some((f) => /^data:/.test(f.img || ""))],
+  ];
+  function checkAch(silent) {
+    ACH.forEach(([id, test]) => {
+      if (!achSet.has(id) && test()) {
+        achSet.add(id); saveAch();
+        if (!silent) { toast(t("tAchUnlocked")); confetti(); }
+      }
+    });
+  }
+  function renderAchievements() {
+    const dict = I18N[lang].achList || I18N.es.achList;
+    achProgress.textContent = `${achSet.size} / ${ACH.length}`;
+    achGrid.innerHTML = ACH.map(([id]) => {
+      const [ico, name, desc] = dict[id] || ["🏅", id, ""];
+      const un = achSet.has(id);
+      return `<div class="ach-badge ${un ? "unlocked" : "locked"}">
+        <div class="ach-ico">${un ? ico : "🔒"}</div>
+        <div class="ach-name">${escapeAttr(name)}</div>
+        <div class="ach-desc">${escapeAttr(desc)}</div>
+      </div>`;
+    }).join("");
+  }
+  function openAch() { renderAchievements(); achModal.hidden = false; document.body.style.overflow = "hidden"; achClose.focus(); }
+  function closeAch() { achModal.hidden = true; document.body.style.overflow = ""; }
+
+  /* ================= v6: Compartir colección por enlace ================= */
+  function buildShareLink() {
+    const payload = { c: customFigs, f: [...favSet], o: favOrder, m: metaMap, s: { skin, accent, goal } };
+    let enc;
+    try { enc = btoa(unescape(encodeURIComponent(JSON.stringify(payload)))); }
+    catch (_) { enc = btoa(JSON.stringify(payload)); }
+    return location.origin + location.pathname + "#share=" + enc;
+  }
+  async function shareCollection() {
+    const url = buildShareLink();
+    try { await navigator.clipboard.writeText(url); } catch (_) {}
+    if (navigator.share) { try { await navigator.share({ title: "MisFiguritas", url }); } catch (_) {} }
+    toast(t("tShareColl"));
+  }
+  function detectShareImport() {
+    const m = (location.hash || "").match(/^#share=(.+)$/);
+    if (!m) return false;
+    let data;
+    try { data = JSON.parse(decodeURIComponent(escape(atob(m[1])))); }
+    catch (_) { try { data = JSON.parse(atob(m[1])); } catch (e) { return false; } }
+    if (!data) return false;
+    if (!confirm(t("cShareImport"))) { history.replaceState(null, "", location.pathname + location.search); return false; }
+    customFigs = Array.isArray(data.c) ? data.c : [];
+    favSet = new Set(Array.isArray(data.f) ? data.f : []);
+    favOrder = Array.isArray(data.o) ? data.o : [...favSet];
+    metaMap = (data.m && typeof data.m === "object") ? data.m : {};
+    const s = data.s || {};
+    if (s.skin) skin = s.skin;
+    if (s.accent) accent = s.accent;
+    if (s.goal) goal = parseInt(s.goal, 10) || goal;
+    saveCustom(); saveFavs(); saveFavOrder(); saveMeta();
+    try { localStorage.setItem(SKIN_KEY, skin); localStorage.setItem(ACCENT_KEY, accent); localStorage.setItem(GOAL_KEY, String(goal)); } catch (_) {}
+    history.replaceState(null, "", location.pathname + location.search);
+    return true;
+  }
+  function handleLaunchParams() {
+    const p = new URLSearchParams(location.search);
+    const act = p.get("action"), view = p.get("view");
+    const shText = p.get("shtext") || p.get("shtitle") || p.get("shurl");
+    if (act === "add" || shText) {
+      openAdd(null);
+      if (shText) {
+        const url = (p.get("shurl") || "").match(/https?:\/\/\S+/);
+        if (url) $("fImg").value = url[0];
+        const nm = p.get("shtitle"); if (nm) $("fNombre").value = nm.slice(0, 40);
+        const ds = p.get("shtext"); if (ds) $("fDesc").value = ds.slice(0, 200);
+      }
+    } else if (act === "random") { randomBtn.click(); }
+    else if (view === "favs") { favOnly = true; favFilter.setAttribute("aria-pressed", "true"); render(); }
+    if (act || view || shText) history.replaceState(null, "", location.pathname);
+  }
+
+  /* ================= v6: eventos ================= */
+  // Búsqueda por voz
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SR && searchMic) {
+    searchMic.hidden = false;
+    let rec = null, listening = false;
+    searchMic.addEventListener("click", () => {
+      if (!rec) {
+        rec = new SR();
+        rec.continuous = false; rec.interimResults = false;
+        rec.onresult = (e) => { query = e.results[0][0].transcript; searchInput.value = query; searchClear.hidden = !query; render(); };
+        rec.onend = () => { listening = false; searchMic.classList.remove("listening"); };
+        rec.onerror = () => { listening = false; searchMic.classList.remove("listening"); };
+      }
+      rec.lang = lang === "es" ? "es-ES" : "en-US";
+      if (listening) { rec.stop(); return; }
+      try { rec.start(); listening = true; searchMic.classList.add("listening"); } catch (_) {}
+    });
+  }
+
+  // Precio / valor
+  modalPrice.addEventListener("input", () => {
+    const fig = curFig(); if (!fig) return;
+    setMeta(fig.id, { price: Math.max(0, +modalPrice.value || 0) });
+    if (!statsPanel.hidden) renderStats();
+  });
+
+  // Etiquetas
+  tagInput.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter") return;
+    e.preventDefault();
+    const fig = curFig(); if (!fig) return;
+    addTag(fig, tagInput.value); tagInput.value = "";
+  });
+  modalTags.addEventListener("click", (e) => {
+    const del = e.target.closest("[data-del]"); if (!del) return;
+    const fig = curFig(); if (fig) removeTag(fig, del.dataset.del);
+  });
+
+  // Comparar
+  modalCompare.addEventListener("click", () => { const f = curFig(); if (f) addCompare(f); });
+  compareGo.addEventListener("click", openCompare);
+  compareClear.addEventListener("click", clearCompare);
+  compareClose.addEventListener("click", () => { compareModal.hidden = true; document.body.style.overflow = ""; });
+  compareModal.addEventListener("click", (e) => { if (e.target === compareModal) { compareModal.hidden = true; document.body.style.overflow = ""; } });
+
+  // Logros
+  achBtn.addEventListener("click", openAch);
+  achClose.addEventListener("click", closeAch);
+  achModal.addEventListener("click", (e) => { if (e.target === achModal) closeAch(); });
+
+  // Ajustes v6
+  skinPicker.addEventListener("click", (e) => { const b = e.target.closest(".skin-btn"); if (b) applySkin(b.dataset.skin); });
+  autoColorChk.addEventListener("change", () => applyAutoColor(autoColorChk.checked));
+  cursorChk.addEventListener("change", () => applyCursor(cursorChk.checked));
+  shareCollBtn.addEventListener("click", shareCollection);
+
   /* ================= Init ================= */
   let savedTheme = "light";
   try { savedTheme = localStorage.getItem("fig-theme") || "light"; } catch (_) {}
@@ -1285,6 +1766,15 @@
   applyLang();
   goalInput.value = goal;
 
+  // v6: temas, extras, parallax, importación por enlace
+  detectShareImport();           // puede reemplazar datos antes de pintar
+  applySkin(skin);
+  applyAutoColor(autoColor);
+  applyCursor(brickCursor);
+  buildSkinPicker();
+  buildParallax();
+  checkAch(true);                // sella los logros ya cumplidos sin avisar
+
   $("year").textContent = new Date().getFullYear();
   fillCategorySelect();
   renderFilters();
@@ -1292,8 +1782,12 @@
   updateCollectionStats(true);
   renderHero(dayFeatured());
   render();
+  renderCompareTray();
   updateScrollBar();
+  updateParallax();
+
+  handleLaunchParams();          // atajos PWA + share target
 
   const hashId = decodeURIComponent((location.hash || "").replace(/^#/, ""));
-  if (hashId) { const f = byId(hashId); if (f) openModal(f); }
+  if (hashId && !/^share=/.test(hashId)) { const f = byId(hashId); if (f) openModal(f); }
 })();

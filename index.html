@@ -30,6 +30,8 @@
   <div class="bg-glow" id="bgGlow" aria-hidden="true"></div>
   <!-- Contenedor de avisos (toasts) -->
   <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+  <!-- Piezas LEGO flotando (parallax decorativo) -->
+  <div class="parallax" id="parallax" aria-hidden="true"></div>
 
   <!-- ===== HEADER ===== -->
   <header class="site-header">
@@ -94,6 +96,7 @@
         <span class="search-icon">🔍</span>
         <input type="search" id="searchInput" placeholder="Buscar figurita..." data-i18n-ph="search" aria-label="Buscar figurita" />
         <button class="search-clear" id="searchClear" aria-label="Limpiar búsqueda" hidden>✕</button>
+        <button class="search-mic" id="searchMic" aria-label="Buscar por voz" title="Buscar por voz" hidden>🎤</button>
       </div>
       <label class="sort-box">
         <span class="sort-label" data-i18n="sort">Ordenar:</span>
@@ -117,6 +120,7 @@
       <button class="action-btn" id="groupToggle" aria-pressed="false" title="Agrupar por categoría" data-i18n="group">🗂️ Agrupar</button>
       <button class="action-btn" id="viewToggle" aria-pressed="false" title="Vista mosaico" data-i18n="masonry">🧩 Mosaico</button>
       <button class="action-btn" id="statsToggle" aria-pressed="false" title="Ver estadísticas" data-i18n="stats">📊 Estadísticas</button>
+      <button class="action-btn" id="achBtn" title="Logros y medallas" data-i18n="achievements">🏅 Logros</button>
       <button class="action-btn" id="addBtn" title="Añadir figurita" data-i18n="add">➕ Añadir</button>
       <button class="action-btn" id="exportBtn" title="Exportar lista (TXT)" data-i18n="export">💾 Exportar</button>
       <button class="action-btn" id="printBtn" title="Imprimir / guardar PDF" data-i18n="print">🖨️ Imprimir</button>
@@ -137,6 +141,14 @@
         <span class="adv-label" data-i18n="origin">Origen:</span>
         <select id="originSelect"></select>
       </label>
+      <div class="adv-group">
+        <span class="adv-label" data-i18n="extra">Otros:</span>
+        <button class="adv-chip" data-flag="nophoto" aria-pressed="false" data-i18n="noPhoto">Sin foto</button>
+        <button class="adv-chip" data-flag="noted" aria-pressed="false" data-i18n="withNote">Con nota</button>
+      </div>
+      <div class="adv-group adv-tags" id="tagCloud" hidden>
+        <span class="adv-label" data-i18n="tags">Etiquetas:</span>
+      </div>
       <p class="adv-hint" data-i18n="multiCatHint">Consejo: puedes seleccionar varias categorías a la vez.</p>
     </div>
 
@@ -154,10 +166,10 @@
   <main class="catalogo">
     <div class="grid" id="grid"></div>
     <div class="grouped" id="grouped" hidden></div>
-    <p class="empty-msg" id="emptyMsg" hidden>
-      <span class="empty-emoji">😶‍🌫️</span>
+    <div class="empty-msg" id="emptyMsg" hidden>
+      <div class="empty-art" id="emptyArt" aria-hidden="true"></div>
       <span data-i18n="empty">No hay figuritas que coincidan</span>
-    </p>
+    </div>
   </main>
 
   <!-- ===== MODAL DETALLE ===== -->
@@ -183,6 +195,10 @@
             <button class="qty-btn" id="qtyPlus" aria-label="Más">+</button>
           </div>
           <span class="qty-dup" id="qtyDup" hidden data-i18n="dupBadge">📑 Repetida</span>
+          <span class="price-field">
+            <span class="qty-label" data-i18n="priceLabel">💲 Valor:</span>
+            <input type="number" id="modalPrice" min="0" step="0.5" placeholder="0" aria-label="Valor estimado" />
+          </span>
         </div>
 
         <label class="notes-wrap">
@@ -190,10 +206,17 @@
           <textarea id="modalNotes" rows="2" maxlength="300" placeholder="Dónde la conseguí, estado, anécdota..." data-i18n-ph="notesPh"></textarea>
         </label>
 
+        <div class="tags-wrap">
+          <span class="notes-label" data-i18n="tagsLabel">🏷️ Etiquetas</span>
+          <div class="tags-list" id="modalTags"></div>
+          <input type="text" id="tagInput" class="tag-input" maxlength="20" placeholder="Añadir etiqueta + Enter" data-i18n-ph="tagPh" />
+        </div>
+
         <dl class="modal-specs" id="modalSpecs"></dl>
         <div class="modal-actions">
           <button class="modal-share" id="modalShare">🔗 Copiar enlace</button>
           <button class="action-btn" id="modalImage" title="Compartir como imagen" data-i18n="shareImg">🖼️ Imagen</button>
+          <button class="action-btn" id="modalCompare" title="Añadir a comparación" data-i18n="compare">⚖️ Comparar</button>
           <button class="modal-edit action-btn" id="modalEdit" hidden data-i18n="edit">✏️ Editar</button>
           <button class="modal-delete action-btn" id="modalDelete" hidden data-i18n="delete">🗑️ Eliminar</button>
         </div>
@@ -238,8 +261,19 @@
         <h2 class="modal-name" id="settingsTitle" data-i18n="settingsTitle">⚙️ Ajustes</h2>
 
         <section class="set-section">
+          <h3 class="set-h" data-i18n="setTheme">🎭 Tema</h3>
+          <div class="skin-picker" id="skinPicker"></div>
+        </section>
+
+        <section class="set-section">
           <h3 class="set-h" data-i18n="setAccent">🎨 Color de acento</h3>
           <div class="accent-swatches" id="accentSwatches"></div>
+        </section>
+
+        <section class="set-section">
+          <h3 class="set-h" data-i18n="setExtras">✨ Extras</h3>
+          <label class="set-toggle"><input type="checkbox" id="autoColorChk" /> <span data-i18n="setAutoColor">Tematizar por el color de cada foto</span></label>
+          <label class="set-toggle"><input type="checkbox" id="cursorChk" /> <span data-i18n="setCursor">Cursor de ladrillo</span></label>
         </section>
 
         <section class="set-section">
@@ -257,6 +291,7 @@
           <div class="set-btns">
             <button class="action-btn" id="exportJsonBtn" data-i18n="exportJson">⬇️ Exportar JSON</button>
             <button class="action-btn" id="importJsonBtn" data-i18n="importJson">⬆️ Importar JSON</button>
+            <button class="action-btn" id="shareCollBtn" data-i18n="shareColl">🔗 Compartir por enlace</button>
             <input type="file" id="importFile" accept="application/json,.json" hidden />
           </div>
         </section>
@@ -273,6 +308,37 @@
         </section>
       </div>
     </div>
+  </div>
+
+  <!-- ===== MODAL LOGROS ===== -->
+  <div class="modal-overlay" id="achModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="achTitle">
+      <button class="modal-close" id="achClose" aria-label="Cerrar">✕</button>
+      <div class="modal-body">
+        <h2 class="modal-name" id="achTitle" data-i18n="achTitle">🏅 Logros</h2>
+        <p class="set-desc" id="achProgress"></p>
+        <div class="ach-grid" id="achGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL COMPARAR ===== -->
+  <div class="modal-overlay" id="compareModal" hidden>
+    <div class="modal-card compare-card" role="dialog" aria-modal="true" aria-labelledby="compareTitle">
+      <button class="modal-close" id="compareClose" aria-label="Cerrar">✕</button>
+      <div class="modal-body">
+        <h2 class="modal-name" id="compareTitle" data-i18n="compareTitle">⚖️ Comparar</h2>
+        <div class="compare-grid" id="compareGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bandeja de comparación -->
+  <div class="compare-tray" id="compareTray" hidden>
+    <span class="compare-tray-label" data-i18n="compareTray">Comparar:</span>
+    <div class="compare-tray-items" id="compareTrayItems"></div>
+    <button class="action-btn" id="compareGo" disabled data-i18n="compareGo">Ver comparación</button>
+    <button class="compare-tray-clear" id="compareClear" aria-label="Vaciar">✕</button>
   </div>
 
   <!-- ===== MODAL AYUDA ===== -->

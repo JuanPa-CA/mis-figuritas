@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pruebas de integración — MisFiguritas</title>
+  <style>
+    :root { font-family: system-ui, sans-serif; }
+    body { margin: 0; padding: 1.5rem; background: #faf7ef; color: #0a0a0a; }
+    h1 { font-size: 1.3rem; margin: 0 0 .3rem; }
+    #summary { font-weight: 700; margin: .6rem 0 1rem; padding: .6rem .9rem;
+      border: 3px solid #0a0a0a; border-radius: 10px; display: inline-block; }
+    #summary.ok { background: #5bd46e; }
+    #summary.bad { background: #ff6b6b; }
+    ul { list-style: none; padding: 0; margin: 0; max-width: 820px; }
+    li { padding: .45rem .7rem; border: 2px solid #0a0a0a; border-radius: 8px;
+      margin-bottom: .4rem; background: #fff; font-size: .9rem; }
+    li.pass { border-left: 10px solid #2fb851; }
+    li.fail { border-left: 10px solid #e23b3b; background: #fff3f3; }
+    .tag { font-weight: 700; margin-right: .5rem; }
+    .pass .tag { color: #2fb851; } .fail .tag { color: #e23b3b; }
+    .err { display: block; color: #b00; font-family: monospace; font-size: .8rem; margin-top: .25rem; }
+    iframe { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <h1>Pruebas de integración — lógica de la app</h1>
+  <p>Carga la app real en un iframe y comprueba la superficie <code>window.__fig</code>.
+     Ábrela servida por el servidor local (p. ej. <code>/tests/browser.html</code>).</p>
+  <div id="summary">Ejecutando…</div>
+  <ul id="results"></ul>
+  <iframe id="app" src="../index.html"></iframe>
+
+  <script>
+    const results = [];
+    function check(name, fn) {
+      try { fn(); results.push({ name, ok: true }); }
+      catch (e) { results.push({ name, ok: false, err: e && e.message || String(e) }); }
+    }
+    const eq = (a, b, m) => { if (a !== b) throw new Error((m || "") + ` esperado ${JSON.stringify(b)}, obtenido ${JSON.stringify(a)}`); };
+    const ok = (c, m) => { if (!c) throw new Error(m || "condición falsa"); };
+
+    function run(F) {
+      // --- norm ---
+      check("norm minúsculas", () => eq(F.norm("ABC"), "abc"));
+
+      // --- parseQuery ---
+      check("parseQuery operadores combinados", () => {
+        const p = F.parseQuery("fav:si cat:marvel hola");
+        ok(p.ops.some(o => o.k === "fav" && o.v === true), "falta fav:true");
+        ok(p.ops.some(o => o.k === "cat" && o.v === "marvel"), "falta cat:marvel");
+        ok(p.text.includes("hola"), "falta texto libre");
+      });
+      check("parseQuery valor>N", () => {
+        const o = F.parseQuery("valor>10").ops[0];
+        eq(o.k, "valor"); eq(o.op, ">"); eq(o.v, 10);
+      });
+      check("parseQuery valor:N equivale a >=", () => {
+        const o = F.parseQuery("valor:5").ops[0];
+        eq(o.op, ">="); eq(o.v, 5);
+      });
+      check("parseQuery color:", () => eq(F.parseQuery("color:azul").ops[0].v, "azul"));
+      check("parseQuery vacío no genera ops", () => {
+        const p = F.parseQuery("");
+        eq(p.ops.length, 0); eq(p.text, "");
+      });
+      check("parseQuery operador sin valor cae a texto (no rompe)", () => {
+        const p = F.parseQuery("fav:");
+        eq(p.ops.length, 0, "no debe crear op");
+      });
+
+      // --- hexToRgb ---
+      check("hexToRgb válido", () => {
+        const c = F.hexToRgb("#ff8800");
+        ok(Array.isArray(c) && c[0] === 255 && c[1] === 136 && c[2] === 0, "rgb incorrecto");
+      });
+      check("hexToRgb inválido -> null", () => eq(F.hexToRgb("nope"), null));
+
+      // --- colorBucket ---
+      check("colorBucket rojo/verde/azul", () => {
+        eq(F.colorBucket("#ff0000"), "rojo");
+        eq(F.colorBucket("#00ff00"), "verde");
+        eq(F.colorBucket("#0000ff"), "azul");
+      });
+      check("colorBucket neutros (blanco/negro/gris)", () => {
+        eq(F.colorBucket("#ffffff"), "neutro");
+        eq(F.colorBucket("#000000"), "neutro");
+        eq(F.colorBucket("#808080"), "neutro");
+      });
+      check("COLOR_BUCKETS: 8 familias esperadas", () => {
+        const ids = F.COLOR_BUCKETS.map(b => b.id).join(",");
+        eq(ids, "rojo,naranja,amarillo,verde,azul,morado,rosa,neutro");
+      });
+
+      // --- matchOps sobre una figura real ---
+      check("matchOps: cat correcta coincide, bogus no", () => {
+        const f = F.ALL[0]; ok(f, "no hay figuras");
+        ok(F.matchOps(f, F.parseQuery("cat:" + F.norm(f.categoria)).ops), "debería coincidir su categoría");
+        ok(!F.matchOps(f, F.parseQuery("cat:zzzzznope").ops), "no debería coincidir categoría inexistente");
+      });
+
+      // --- compartir: ida y vuelta ---
+      check("buildShareLink + decodeShareLink ida y vuelta", () => {
+        const link = F.buildShareLink();
+        ok(link.includes("#share="), "falta #share=");
+        const data = F.decodeShareLink(link);
+        ok(data && typeof data === "object", "no decodificó");
+        ok(Array.isArray(data.c), "c debe ser array");
+        ok(Array.isArray(data.f), "f debe ser array");
+      });
+      check("decodeShareLink enlace inválido -> null", () => {
+        eq(F.decodeShareLink("http://x/no-hash"), null);
+      });
+
+      render();
+    }
+
+    function render() {
+      const pass = results.filter(r => r.ok).length;
+      const fail = results.length - pass;
+      const s = document.getElementById("summary");
+      s.textContent = `${pass}/${results.length} pruebas superadas` + (fail ? ` · ${fail} fallidas` : " · todo correcto ✓");
+      s.className = fail ? "bad" : "ok";
+      const ul = document.getElementById("results");
+      ul.innerHTML = results.map(r =>
+        `<li class="${r.ok ? "pass" : "fail"}"><span class="tag">${r.ok ? "PASS" : "FALLÓ"}</span>${r.name}` +
+        (r.ok ? "" : `<span class="err">${r.err}</span>`) + `</li>`).join("");
+    }
+
+    const frame = document.getElementById("app");
+    frame.addEventListener("load", () => {
+      setTimeout(() => {
+        const F = frame.contentWindow && frame.contentWindow.__fig;
+        if (!F) {
+          results.push({ name: "window.__fig disponible", ok: false, err: "la app no expuso __fig (¿servida por http? ¿main.js cargó?)" });
+          render(); return;
+        }
+        run(F);
+      }, 200);
+    });
+  </script>
+</body>
+</html>

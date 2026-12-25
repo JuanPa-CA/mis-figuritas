@@ -2275,4 +2275,27 @@
 
   const hashId = decodeURIComponent((location.hash || "").replace(/^#/, ""));
   if (hashId && !/^share=/.test(hashId)) { const f = byId(hashId); if (f) openModal(f); }
+
+  /* ================= Superficie de pruebas (solo lectura) ================= */
+  // Expone utilidades puras para el runner de pruebas del navegador (tests/).
+  // No muta estado; decodeShareLink refleja detectShareImport sin efectos.
+  window.__fig = {
+    norm,
+    parseQuery,
+    matchOps,
+    colorBucket,
+    hexToRgb,
+    buildShareLink,
+    COLOR_BUCKETS,
+    byId,
+    get ALL() { return ALL; },
+    CATEGORIAS,
+    FIGURITAS,
+    decodeShareLink: function (link) {
+      const m = String(link || "").match(/#share=(.+)$/);
+      if (!m) return null;
+      try { return JSON.parse(decodeURIComponent(escape(atob(m[1])))); }
+      catch (_) { try { return JSON.parse(atob(m[1])); } catch (e) { return null; } }
+    }
+  };
 })();

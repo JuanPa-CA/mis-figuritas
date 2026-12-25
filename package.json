@@ -1,0 +1,10 @@
+{
+  "name": "mis-figuritas",
+  "version": "1.0.0",
+  "description": "Catálogo personal de minifiguras (PWA sin dependencias).",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/"
+  }
+}

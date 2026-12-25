@@ -25,7 +25,9 @@
     return poly;
   }
   function rsEncode(data, ecLen) {
-    var gen = rsGenPoly(ecLen);
+    // rsGenPoly entrega los coeficientes de menor a mayor grado; la división
+    // sintética de abajo necesita el coeficiente líder (monómico, =1) primero.
+    var gen = rsGenPoly(ecLen).reverse();
     var res = data.concat(new Array(ecLen).fill(0));
     for (var i = 0; i < data.length; i++) {
       var coef = res[i];

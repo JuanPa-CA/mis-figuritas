@@ -943,7 +943,12 @@
   function renderHero(fig) {
     if (!hero || !fig) return;
     heroFig = fig;
-    heroMedia.innerHTML = mediaHTML(fig);
+    heroMedia.innerHTML =
+      `<span class="portal-ring" aria-hidden="true"></span>` +
+      `<span class="portal-glow" aria-hidden="true"></span>` +
+      `<div class="portal-frame">${mediaHTML(fig)}` +
+      `<span class="portal-sheen" aria-hidden="true"></span></div>`;
+    heroMedia.style.setProperty("--portal", catColor(fig.categoria));
     wireImages(heroMedia);
     heroName.textContent = fig.nombre;
     heroCat.innerHTML = `${catEmoji(fig.categoria)} ${escapeAttr(catLabel(fig.categoria))}`;
@@ -1668,6 +1673,28 @@
     else if (e.key.toLowerCase() === "m") viewToggle.click();
     else if (e.key.toLowerCase() === "r") randomBtn.click();
   });
+
+  /* ===== Inclinación 3D "portal" de la figurita del día ===== */
+  if (heroMedia && canHover && !reduceMotion) {
+    const MAX = 15; // grados máximos de inclinación
+    heroMedia.addEventListener("pointermove", (e) => {
+      const f = heroMedia.querySelector(".portal-frame");
+      if (!f) return;
+      const r = heroMedia.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      f.style.setProperty("--ry", (px * MAX).toFixed(2) + "deg");
+      f.style.setProperty("--rx", (-py * MAX).toFixed(2) + "deg");
+      f.style.setProperty("--gx", ((px + 0.5) * 100).toFixed(1) + "%");
+      f.style.setProperty("--gy", ((py + 0.5) * 100).toFixed(1) + "%");
+      heroMedia.classList.add("portal-active");
+    });
+    heroMedia.addEventListener("pointerleave", () => {
+      const f = heroMedia.querySelector(".portal-frame");
+      if (f) { f.style.removeProperty("--rx"); f.style.removeProperty("--ry"); }
+      heroMedia.classList.remove("portal-active");
+    });
+  }
 
   /* ================= Scroll / glow ================= */
   if (heroView) heroView.addEventListener("click", () => { if (heroFig) openModal(heroFig, heroMedia); });

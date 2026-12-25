@@ -1883,3 +1883,108 @@ body.no-grid-anim .card { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   .card:hover .card-cta::after { transform: none; }
 }
+
+/* ============================================================
+   v14: EFECTO PORTAL 3D — figurita del día
+   La foto vive dentro de un aro de energía giratorio (portal) y
+   se inclina en 3D siguiendo el cursor (JS fija --rx/--ry/--gx/--gy).
+   ============================================================ */
+
+/* El contenedor deja de ser la caja con borde: ahora da perspectiva
+   y aloja el aro + el marco 3D. */
+.hero-media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border: none;
+  background: none;
+  overflow: visible;
+  box-shadow: none;
+  border-radius: 0;
+  perspective: 820px;
+  display: grid;
+  place-items: center;
+}
+/* Que el halo del portal pueda desbordar la tarjeta del hero. */
+.hero-inner { overflow: visible; }
+
+/* Aro de energía giratorio alrededor de la foto. */
+.hero-media .portal-ring {
+  position: absolute;
+  inset: -14px;
+  z-index: 0;
+  border-radius: 28px;
+  pointer-events: none;
+  /* Energía fija y vívida para que destaque sobre cualquier color de hero. */
+  background: conic-gradient(from 0deg,
+    #35c4ff, #ffffff, #ff2d9b, #ffd23f, #6ee86e, #b15cff, #35c4ff);
+  filter: blur(8px) saturate(1.5) brightness(1.08);
+  opacity: .98;
+  animation: portal-spin 4.5s linear infinite;
+}
+/* Núcleo nítido del aro, justo en el borde del marco. */
+.hero-media .portal-ring::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 20px;
+  background: inherit;
+  filter: blur(1.5px) saturate(1.6);
+}
+/* Halo difuso exterior que late. */
+.hero-media .portal-glow {
+  position: absolute;
+  inset: -14px;
+  z-index: 0;
+  border-radius: 32px;
+  pointer-events: none;
+  background: radial-gradient(closest-side,
+    color-mix(in srgb, var(--portal, #35c4ff) 70%, transparent), transparent 75%);
+  filter: blur(13px);
+  opacity: .5;
+  animation: portal-pulse 3s ease-in-out infinite;
+}
+@keyframes portal-spin { to { transform: rotate(360deg); } }
+@keyframes portal-pulse {
+  0%, 100% { opacity: .35; transform: scale(.98); }
+  50%      { opacity: .62; transform: scale(1.04); }
+}
+
+/* Marco con la foto: se inclina en 3D (perspectiva del contenedor). */
+.hero-media .portal-frame {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border: var(--border-w) solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: var(--shadow),
+    0 0 0 3px color-mix(in srgb, var(--portal, #35c4ff) 60%, transparent);
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .18s ease, box-shadow .25s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Brillo especular que sigue al cursor (sensación de cristal/3D). */
+.hero-media .portal-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: 18px;
+  background: radial-gradient(120% 120% at var(--gx, 50%) var(--gy, 50%),
+    rgba(255,255,255,.4), rgba(255,255,255,0) 45%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+.hero-media.portal-active .portal-frame .portal-sheen { opacity: 1; }
+
+/* Accesibilidad: sin giro ni inclinación con movimiento reducido. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-media .portal-ring,
+  .hero-media .portal-glow { animation: none; }
+  .hero-media .portal-frame { transform: none; }
+}

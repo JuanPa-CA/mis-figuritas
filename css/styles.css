@@ -1743,3 +1743,56 @@ body.no-grid-anim .card { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   .card { animation: none; }
 }
+
+/* ============================================================
+   v12: BRILLO HOLOGRÁFICO AL PASAR EL CURSOR
+   Capa foil iridiscente que sigue al puntero (--mx/--my los
+   fija wireTilt en JS). Tres capas: arcoíris + destello + foil.
+   ============================================================ */
+.card-shine {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity .3s ease;
+  /* Banda iridiscente desplazada por la posición del cursor */
+  background: repeating-linear-gradient(115deg,
+    #ff2d9b 0%, #ff9a3d 14%, #ffe24a 28%, #4dff8f 42%,
+    #35c4ff 56%, #b15cff 70%, #ff2d9b 84%);
+  background-size: 230% 230%;
+  background-position: var(--mx, 50%) var(--my, 50%);
+  mix-blend-mode: color-dodge;
+  filter: saturate(1.6) brightness(.9);
+}
+/* Destello brillante que sigue al cursor */
+.card-shine::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(130% 95% at var(--mx, 50%) var(--my, 50%),
+    rgba(255,255,255,.6) 0%, rgba(255,255,255,0) 48%);
+  mix-blend-mode: color-dodge;
+}
+/* Micro-destellos tipo lámina (foil) */
+.card-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: radial-gradient(rgba(255,255,255,.75) 1px, transparent 1.7px);
+  background-size: 7px 7px;
+  mix-blend-mode: color-dodge;
+  opacity: .22;
+}
+.card:hover .card-shine { opacity: .7; }
+
+/* Sin holograma con movimiento reducido o en pantallas táctiles */
+@media (prefers-reduced-motion: reduce) {
+  .card-shine { display: none; }
+}
+@media (hover: none) {
+  .card-shine { display: none; }
+}

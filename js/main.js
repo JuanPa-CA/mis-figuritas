@@ -815,6 +815,7 @@
           <h3 class="card-name">${name}</h3>
           <span class="card-cta">${t("heroView")}</span>
         </div>
+        <span class="card-shine" aria-hidden="true"></span>
       </article>`;
   }
 
@@ -1294,17 +1295,20 @@
   function wireTilt(container) {
     if (!canHover || reduceMotion) return;
     container.addEventListener("mousemove", (e) => {
-      if (masonry) return;
       const card = e.target.closest(".card");
       if (!card || card.draggable) return;
       const r = card.getBoundingClientRect();
       const px = (e.clientX - r.left) / r.width - 0.5;
       const py = (e.clientY - r.top) / r.height - 0.5;
+      // Posición del cursor para el brillo holográfico (sigue al puntero)
+      card.style.setProperty("--mx", ((px + 0.5) * 100).toFixed(1) + "%");
+      card.style.setProperty("--my", ((py + 0.5) * 100).toFixed(1) + "%");
+      if (masonry) return;
       card.style.transform = `translate(-4px,-4px) perspective(700px) rotateX(${(-py * 6).toFixed(2)}deg) rotateY(${(px * 6).toFixed(2)}deg)`;
     });
     container.addEventListener("mouseout", (e) => {
       const card = e.target.closest(".card");
-      if (card) card.style.transform = "";
+      if (card) { card.style.transform = ""; card.style.removeProperty("--mx"); card.style.removeProperty("--my"); }
     });
   }
 

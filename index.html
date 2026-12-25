@@ -77,13 +77,13 @@
     <div class="hero-inner">
       <div class="hero-media" id="heroMedia"></div>
       <div class="hero-text">
-        <span class="hero-kicker" data-i18n="heroKicker">✨ Figurita del día</span>
+        <span class="hero-kicker"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg><span data-i18n="heroKicker">Figurita del día</span></span>
         <h2 class="hero-name" id="heroName"></h2>
         <span class="hero-cat" id="heroCat"></span>
         <p class="hero-desc" id="heroDesc"></p>
         <div class="hero-actions">
           <button class="hero-btn" id="heroView" data-i18n="heroView">Ver detalle</button>
-          <button class="hero-btn ghost" id="heroShuffle" data-i18n="heroShuffle">🔀 Otra</button>
+          <button class="hero-btn ghost" id="heroShuffle"><svg class="ic" aria-hidden="true"><use href="#i-shuffle"/></svg><span data-i18n="heroShuffle">Otra</span></button>
         </div>
       </div>
     </div>
@@ -93,18 +93,18 @@
   <section class="controls">
     <div class="controls-inner">
       <div class="search-box">
-        <span class="search-icon">🔍</span>
+        <span class="search-icon"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span>
         <input type="search" id="searchInput" placeholder="Buscar figurita..." data-i18n-ph="search" aria-label="Buscar figurita" />
-        <button class="search-clear" id="searchClear" aria-label="Limpiar búsqueda" hidden>✕</button>
-        <button class="search-mic" id="searchMic" aria-label="Buscar por voz" title="Buscar por voz" hidden>🎤</button>
+        <button class="search-clear" id="searchClear" aria-label="Limpiar búsqueda" hidden><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+        <button class="search-mic" id="searchMic" aria-label="Buscar por voz" title="Buscar por voz" hidden><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></button>
       </div>
       <label class="sort-box">
         <span class="sort-label" data-i18n="sort">Ordenar:</span>
         <select id="sortSelect" aria-label="Ordenar figuritas">
           <option value="default" data-i18n="sortDefault">Por defecto</option>
           <option value="recent" data-i18n="sortRecent">Recién añadidas</option>
-          <option value="az">Nombre A → Z</option>
-          <option value="za">Nombre Z → A</option>
+          <option value="az">Nombre A-Z</option>
+          <option value="za">Nombre Z-A</option>
           <option value="cat" data-i18n="sortCat">Categoría</option>
         </select>
       </label>
@@ -116,35 +116,38 @@
       <!-- Categorías: lista desplegable -->
       <div class="dropdown" id="catDrop">
         <button class="action-btn dd-toggle" id="catBtn" aria-expanded="false" aria-haspopup="true" title="Categorías">
-          🗃️ <span id="catBtnLabel" data-i18n="categories">Categorías</span> <span class="dd-caret" aria-hidden="true">▾</span>
+          <span id="catBtnIco" aria-hidden="true"><svg class="ic"><use href="#i-cat-todas"/></svg></span>
+          <span id="catBtnLabel" data-i18n="categories">Categorías</span>
+          <span class="dd-caret" aria-hidden="true"><svg class="ic"><use href="#i-caret-down"/></svg></span>
         </button>
         <div class="dropdown-menu cat-menu" id="catMenu" hidden>
           <div class="filters" id="filters" role="tablist" aria-label="Filtrar por categoría"></div>
         </div>
       </div>
 
-      <button class="action-btn fav-filter" id="favFilter" aria-pressed="false" title="Ver solo favoritas"><span data-i18n="favs">⭐ Favoritas</span> <span id="favCount">(0)</span></button>
-      <button class="action-btn" id="advBtn" aria-pressed="false" title="Filtros avanzados" data-i18n="advFilters">🎛️ Filtros</button>
-      <button class="action-btn" id="randomBtn" title="Abrir una figurita al azar" data-i18n="random">🎲 Sorpréndeme</button>
-      <button class="action-btn" id="addBtn" title="Añadir figurita" data-i18n="add">➕ Añadir</button>
+      <button class="action-btn fav-filter" id="favFilter" aria-pressed="false" title="Ver solo favoritas"><svg class="ic" aria-hidden="true"><use href="#i-star-fill"/></svg><span data-i18n="favs">Favoritas</span> <span id="favCount">(0)</span></button>
+      <button class="action-btn" id="advBtn" aria-pressed="false" title="Filtros avanzados"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg><span data-i18n="advFilters">Filtros</span></button>
+      <button class="action-btn" id="randomBtn" title="Abrir una figurita al azar"><svg class="ic" aria-hidden="true"><use href="#i-dice"/></svg><span data-i18n="random">Sorpréndeme</span></button>
+      <button class="action-btn" id="addBtn" title="Añadir figurita"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="add">Añadir</span></button>
 
       <!-- Más acciones: menú -->
       <div class="dropdown" id="moreDrop">
         <button class="action-btn dd-toggle" id="moreBtn" aria-expanded="false" aria-haspopup="true" title="Más acciones">
-          <span data-i18n="more">⋯ Más</span> <span class="dd-caret" aria-hidden="true">▾</span>
+          <svg class="ic" aria-hidden="true"><use href="#i-more"/></svg><span data-i18n="more">Más</span>
+          <span class="dd-caret" aria-hidden="true"><svg class="ic"><use href="#i-caret-down"/></svg></span>
         </button>
         <div class="dropdown-menu more-menu" id="moreMenu" hidden>
-          <button class="action-btn" id="wishFilter" aria-pressed="false" title="Ver solo deseadas"><span data-i18n="wish">💜 Deseadas</span> <span id="wishCount">(0)</span></button>
-          <button class="action-btn" id="dupFilter" aria-pressed="false" title="Ver solo repetidas" data-i18n="dups">📑 Repetidas</button>
-          <button class="action-btn" id="groupToggle" aria-pressed="false" title="Agrupar por categoría" data-i18n="group">🗂️ Agrupar</button>
-          <button class="action-btn" id="viewToggle" aria-pressed="false" title="Vista mosaico" data-i18n="masonry">🧩 Mosaico</button>
-          <button class="action-btn" id="statsToggle" aria-pressed="false" title="Ver estadísticas" data-i18n="stats">📊 Estadísticas</button>
-          <button class="action-btn" id="achBtn" title="Logros y medallas" data-i18n="achievements">🏅 Logros</button>
-          <button class="action-btn" id="exportBtn" title="Exportar lista (TXT)" data-i18n="export">💾 Exportar</button>
-          <button class="action-btn" id="printBtn" title="Imprimir / guardar PDF" data-i18n="print">🖨️ Imprimir</button>
-          <button class="action-btn" id="densityBtn" title="Cambiar densidad de la cuadrícula" data-i18n="density">🔲 Densidad</button>
-          <button class="action-btn" id="settingsBtn" title="Ajustes, copia de seguridad e instalar" data-i18n="settings">⚙️ Ajustes</button>
-          <button class="action-btn" id="helpBtn" title="Atajos de teclado" data-i18n="help">❓ Ayuda</button>
+          <button class="action-btn" id="wishFilter" aria-pressed="false" title="Ver solo deseadas"><svg class="ic" aria-hidden="true"><use href="#i-heart-fill"/></svg><span data-i18n="wish">Deseadas</span> <span id="wishCount">(0)</span></button>
+          <button class="action-btn" id="dupFilter" aria-pressed="false" title="Ver solo repetidas"><svg class="ic" aria-hidden="true"><use href="#i-copies"/></svg><span data-i18n="dups">Repetidas</span></button>
+          <button class="action-btn" id="groupToggle" aria-pressed="false" title="Agrupar por categoría"><svg class="ic" aria-hidden="true"><use href="#i-drawers"/></svg><span data-i18n="group">Agrupar</span></button>
+          <button class="action-btn" id="viewToggle" aria-pressed="false" title="Vista mosaico"><svg class="ic" aria-hidden="true"><use href="#i-puzzle"/></svg><span data-i18n="masonry">Mosaico</span></button>
+          <button class="action-btn" id="statsToggle" aria-pressed="false" title="Ver estadísticas"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><span data-i18n="stats">Estadísticas</span></button>
+          <button class="action-btn" id="achBtn" title="Logros y medallas"><svg class="ic" aria-hidden="true"><use href="#i-medal"/></svg><span data-i18n="achievements">Logros</span></button>
+          <button class="action-btn" id="exportBtn" title="Exportar lista (TXT)"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg><span data-i18n="export">Exportar</span></button>
+          <button class="action-btn" id="printBtn" title="Imprimir / guardar PDF"><svg class="ic" aria-hidden="true"><use href="#i-printer"/></svg><span data-i18n="print">Imprimir</span></button>
+          <button class="action-btn" id="densityBtn" title="Cambiar densidad de la cuadrícula"><svg class="ic" aria-hidden="true"><use href="#i-density"/></svg><span data-i18n="density">Densidad</span></button>
+          <button class="action-btn" id="settingsBtn" title="Ajustes, copia de seguridad e instalar"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg><span data-i18n="settings">Ajustes</span></button>
+          <button class="action-btn" id="helpBtn" title="Atajos de teclado"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg><span data-i18n="help">Ayuda</span></button>
         </div>
       </div>
     </div>
@@ -174,7 +177,7 @@
 
     <!-- Panel de estadísticas / leyenda -->
     <div class="stats-panel" id="statsPanel" hidden>
-      <h2 class="panel-title" data-i18n="statsTitle">📊 Estadísticas de la colección</h2>
+      <h2 class="panel-title"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><span data-i18n="statsTitle">Estadísticas de la colección</span></h2>
       <div class="stats-summary" id="statsSummary"></div>
       <div class="stats-bars" id="statsBars"></div>
     </div>
@@ -193,12 +196,12 @@
   <!-- ===== MODAL DETALLE ===== -->
   <div class="modal-overlay" id="modal" hidden>
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalName">
-      <button class="modal-close" id="modalClose" aria-label="Cerrar">✕</button>
+      <button class="modal-close" id="modalClose" aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
       <div class="modal-media" id="modalMedia">
         <button class="modal-nav prev" id="modalPrev" aria-label="Figurita anterior">‹</button>
         <button class="modal-nav next" id="modalNext" aria-label="Figurita siguiente">›</button>
-        <button class="modal-wish" id="modalWish" aria-pressed="false" aria-label="Añadir a la lista de deseos">🤍</button>
-        <button class="modal-fav" id="modalFav" aria-pressed="false" aria-label="Marcar como favorita">☆</button>
+        <button class="modal-wish" id="modalWish" aria-pressed="false" aria-label="Añadir a la lista de deseos"><svg class="ic" aria-hidden="true"><use href="#i-heart-line"/></svg></button>
+        <button class="modal-fav" id="modalFav" aria-pressed="false" aria-label="Marcar como favorita"><svg class="ic" aria-hidden="true"><use href="#i-star-line"/></svg></button>
       </div>
       <div class="modal-body">
         <span class="modal-cat" id="modalCat"></span>
@@ -212,31 +215,31 @@
             <b class="qty-val" id="qtyVal">1</b>
             <button class="qty-btn" id="qtyPlus" aria-label="Más">+</button>
           </div>
-          <span class="qty-dup" id="qtyDup" hidden data-i18n="dupBadge">📑 Repetida</span>
+          <span class="qty-dup" id="qtyDup" hidden><svg class="ic" aria-hidden="true"><use href="#i-copies"/></svg><span data-i18n="dupBadge">Repetida</span></span>
           <span class="price-field">
-            <span class="qty-label" data-i18n="priceLabel">💲 Valor:</span>
+            <span class="qty-label"><svg class="ic" aria-hidden="true"><use href="#i-dollar"/></svg><span data-i18n="priceLabel">Valor:</span></span>
             <input type="number" id="modalPrice" min="0" step="0.5" placeholder="0" aria-label="Valor estimado" />
           </span>
         </div>
 
         <label class="notes-wrap">
-          <span class="notes-label" data-i18n="notesLabel">📝 Mis notas</span>
+          <span class="notes-label"><svg class="ic" aria-hidden="true"><use href="#i-note"/></svg><span data-i18n="notesLabel">Mis notas</span></span>
           <textarea id="modalNotes" rows="2" maxlength="300" placeholder="Dónde la conseguí, estado, anécdota..." data-i18n-ph="notesPh"></textarea>
         </label>
 
         <div class="tags-wrap">
-          <span class="notes-label" data-i18n="tagsLabel">🏷️ Etiquetas</span>
+          <span class="notes-label"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg><span data-i18n="tagsLabel">Etiquetas</span></span>
           <div class="tags-list" id="modalTags"></div>
           <input type="text" id="tagInput" class="tag-input" maxlength="20" placeholder="Añadir etiqueta + Enter" data-i18n-ph="tagPh" />
         </div>
 
         <dl class="modal-specs" id="modalSpecs"></dl>
         <div class="modal-actions">
-          <button class="modal-share" id="modalShare">🔗 Copiar enlace</button>
-          <button class="action-btn" id="modalImage" title="Compartir como imagen" data-i18n="shareImg">🖼️ Imagen</button>
-          <button class="action-btn" id="modalCompare" title="Añadir a comparación" data-i18n="compare">⚖️ Comparar</button>
-          <button class="modal-edit action-btn" id="modalEdit" hidden data-i18n="edit">✏️ Editar</button>
-          <button class="modal-delete action-btn" id="modalDelete" hidden data-i18n="delete">🗑️ Eliminar</button>
+          <button class="modal-share" id="modalShare"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><span data-i18n="copyLink">Copiar enlace</span></button>
+          <button class="action-btn" id="modalImage" title="Compartir como imagen"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg><span data-i18n="shareImg">Imagen</span></button>
+          <button class="action-btn" id="modalCompare" title="Añadir a comparación"><svg class="ic" aria-hidden="true"><use href="#i-scales"/></svg><span data-i18n="compare">Comparar</span></button>
+          <button class="modal-edit action-btn" id="modalEdit" hidden><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg><span data-i18n="edit">Editar</span></button>
+          <button class="modal-delete action-btn" id="modalDelete" hidden><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg><span data-i18n="delete">Eliminar</span></button>
         </div>
         <p class="modal-pos" id="modalPos"></p>
       </div>
@@ -246,15 +249,14 @@
   <!-- ===== MODAL AÑADIR / EDITAR ===== -->
   <div class="modal-overlay" id="addModal" hidden>
     <div class="modal-card form-card" role="dialog" aria-modal="true" aria-labelledby="addTitle">
-      <button class="modal-close" id="addClose" aria-label="Cerrar">✕</button>
+      <button class="modal-close" id="addClose" aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
       <div class="modal-body">
-        <h2 class="modal-name" id="addTitle">➕ Añadir figurita</h2>
+        <h2 class="modal-name" id="addTitle"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Añadir figurita</h2>
         <form id="addForm" class="add-form">
           <label><span data-i18n="fName">Nombre</span> <input type="text" id="fNombre" required maxlength="40" /></label>
           <label><span data-i18n="fCat">Categoría</span>
             <select id="fCategoria" required></select>
           </label>
-          <label><span data-i18n="fEmoji">Emoji</span> <input type="text" id="fEmoji" maxlength="4" placeholder="📦" /></label>
           <label><span data-i18n="fColor">Color</span> <input type="color" id="fColor" value="#ffde59" /></label>
           <label><span data-i18n="fPhoto">Foto desde tu dispositivo</span>
             <input type="file" id="fFile" accept="image/*" />
@@ -274,28 +276,28 @@
   <!-- ===== MODAL AJUSTES ===== -->
   <div class="modal-overlay" id="settingsModal" hidden>
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
-      <button class="modal-close" id="settingsClose" aria-label="Cerrar">✕</button>
+      <button class="modal-close" id="settingsClose" aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
       <div class="modal-body">
-        <h2 class="modal-name" id="settingsTitle" data-i18n="settingsTitle">⚙️ Ajustes</h2>
+        <h2 class="modal-name" id="settingsTitle"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg><span data-i18n="settingsTitle">Ajustes</span></h2>
 
         <section class="set-section">
-          <h3 class="set-h" data-i18n="setTheme">🎭 Tema</h3>
+          <h3 class="set-h"><svg class="ic" aria-hidden="true"><use href="#i-theatre"/></svg><span data-i18n="setTheme">Tema</span></h3>
           <div class="skin-picker" id="skinPicker"></div>
         </section>
 
         <section class="set-section">
-          <h3 class="set-h" data-i18n="setAccent">🎨 Color de acento</h3>
+          <h3 class="set-h"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg><span data-i18n="setAccent">Color de acento</span></h3>
           <div class="accent-swatches" id="accentSwatches"></div>
         </section>
 
         <section class="set-section">
-          <h3 class="set-h" data-i18n="setExtras">✨ Extras</h3>
+          <h3 class="set-h"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg><span data-i18n="setExtras">Extras</span></h3>
           <label class="set-toggle"><input type="checkbox" id="autoColorChk" /> <span data-i18n="setAutoColor">Tematizar por el color de cada foto</span></label>
           <label class="set-toggle"><input type="checkbox" id="cursorChk" /> <span data-i18n="setCursor">Cursor de ladrillo</span></label>
         </section>
 
         <section class="set-section">
-          <h3 class="set-h" data-i18n="setGoal">🎯 Meta de colección</h3>
+          <h3 class="set-h"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg><span data-i18n="setGoal">Meta de colección</span></h3>
           <label class="set-row">
             <span data-i18n="setGoalLabel">Quiero llegar a</span>
             <input type="number" id="goalInput" min="1" max="9999" step="1" />
@@ -304,25 +306,25 @@
         </section>
 
         <section class="set-section">
-          <h3 class="set-h" data-i18n="setBackup">💾 Copia de seguridad</h3>
+          <h3 class="set-h"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg><span data-i18n="setBackup">Copia de seguridad</span></h3>
           <p class="set-desc" data-i18n="setBackupDesc">Guarda o restaura toda tu colección (figuras, favoritas, deseadas, notas y cantidades).</p>
           <div class="set-btns">
-            <button class="action-btn" id="exportJsonBtn" data-i18n="exportJson">⬇️ Exportar JSON</button>
-            <button class="action-btn" id="importJsonBtn" data-i18n="importJson">⬆️ Importar JSON</button>
-            <button class="action-btn" id="shareCollBtn" data-i18n="shareColl">🔗 Compartir por enlace</button>
+            <button class="action-btn" id="exportJsonBtn"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="exportJson">Exportar JSON</span></button>
+            <button class="action-btn" id="importJsonBtn"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg><span data-i18n="importJson">Importar JSON</span></button>
+            <button class="action-btn" id="shareCollBtn"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><span data-i18n="shareColl">Compartir por enlace</span></button>
             <input type="file" id="importFile" accept="application/json,.json" hidden />
           </div>
         </section>
 
         <section class="set-section" id="installSection" hidden>
-          <h3 class="set-h" data-i18n="setInstall">📲 Instalar app</h3>
+          <h3 class="set-h"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="setInstall">Instalar app</span></h3>
           <p class="set-desc" data-i18n="setInstallDesc">Instala MisFiguritas en tu dispositivo para abrirla como una app y usarla sin conexión.</p>
-          <button class="action-btn" id="installBtn" data-i18n="install">📲 Instalar</button>
+          <button class="action-btn" id="installBtn"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="install">Instalar</span></button>
         </section>
 
         <section class="set-section">
-          <h3 class="set-h" data-i18n="setDanger">⚠️ Restablecer</h3>
-          <button class="action-btn" id="resetBtn" data-i18n="reset">♻️ Borrar mis datos</button>
+          <h3 class="set-h"><svg class="ic" aria-hidden="true"><use href="#i-warning"/></svg><span data-i18n="setDanger">Restablecer</span></h3>
+          <button class="action-btn" id="resetBtn"><svg class="ic" aria-hidden="true"><use href="#i-reset"/></svg><span data-i18n="reset">Borrar mis datos</span></button>
         </section>
       </div>
     </div>
@@ -331,9 +333,9 @@
   <!-- ===== MODAL LOGROS ===== -->
   <div class="modal-overlay" id="achModal" hidden>
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="achTitle">
-      <button class="modal-close" id="achClose" aria-label="Cerrar">✕</button>
+      <button class="modal-close" id="achClose" aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
       <div class="modal-body">
-        <h2 class="modal-name" id="achTitle" data-i18n="achTitle">🏅 Logros</h2>
+        <h2 class="modal-name" id="achTitle"><svg class="ic" aria-hidden="true"><use href="#i-medal"/></svg><span data-i18n="achTitle">Logros</span></h2>
         <p class="set-desc" id="achProgress"></p>
         <div class="ach-grid" id="achGrid"></div>
       </div>
@@ -343,9 +345,9 @@
   <!-- ===== MODAL COMPARAR ===== -->
   <div class="modal-overlay" id="compareModal" hidden>
     <div class="modal-card compare-card" role="dialog" aria-modal="true" aria-labelledby="compareTitle">
-      <button class="modal-close" id="compareClose" aria-label="Cerrar">✕</button>
+      <button class="modal-close" id="compareClose" aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
       <div class="modal-body">
-        <h2 class="modal-name" id="compareTitle" data-i18n="compareTitle">⚖️ Comparar</h2>
+        <h2 class="modal-name" id="compareTitle"><svg class="ic" aria-hidden="true"><use href="#i-scales"/></svg><span data-i18n="compareTitle">Comparar</span></h2>
         <div class="compare-grid" id="compareGrid"></div>
       </div>
     </div>
@@ -356,15 +358,15 @@
     <span class="compare-tray-label" data-i18n="compareTray">Comparar:</span>
     <div class="compare-tray-items" id="compareTrayItems"></div>
     <button class="action-btn" id="compareGo" disabled data-i18n="compareGo">Ver comparación</button>
-    <button class="compare-tray-clear" id="compareClear" aria-label="Vaciar">✕</button>
+    <button class="compare-tray-clear" id="compareClear" aria-label="Vaciar"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
   </div>
 
   <!-- ===== MODAL AYUDA ===== -->
   <div class="modal-overlay" id="helpModal" hidden>
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
-      <button class="modal-close" id="helpClose" aria-label="Cerrar">✕</button>
+      <button class="modal-close" id="helpClose" aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
       <div class="modal-body">
-        <h2 class="modal-name" id="helpTitle" data-i18n="helpTitle">⌨️ Atajos de teclado</h2>
+        <h2 class="modal-name" id="helpTitle"><svg class="ic" aria-hidden="true"><use href="#i-keyboard"/></svg><span data-i18n="helpTitle">Atajos de teclado</span></h2>
         <ul class="help-list">
           <li><kbd>/</kbd> <span data-i18n="kbSearch">Enfocar el buscador</span></li>
           <li><kbd>F</kbd> <span data-i18n="kbFav">Ver solo favoritas</span></li>
@@ -372,7 +374,7 @@
           <li><kbd>G</kbd> <span data-i18n="kbGroup">Agrupar por categoría</span></li>
           <li><kbd>M</kbd> <span data-i18n="kbMasonry">Vista mosaico</span></li>
           <li><kbd>R</kbd> <span data-i18n="kbRandom">Figurita al azar</span></li>
-          <li><kbd>←</kbd> <kbd>→</kbd> <span data-i18n="kbNav">Navegar en el detalle</span></li>
+          <li><kbd><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg></kbd> <kbd><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></kbd> <span data-i18n="kbNav">Navegar en el detalle</span></li>
           <li><kbd>Esc</kbd> <span data-i18n="kbEsc">Cerrar ventanas</span></li>
           <li><kbd>?</kbd> <span data-i18n="kbHelp">Mostrar esta ayuda</span></li>
         </ul>
@@ -381,7 +383,7 @@
   </div>
 
   <!-- ===== VOLVER ARRIBA ===== -->
-  <button class="to-top" id="toTop" aria-label="Volver arriba" hidden>↑</button>
+  <button class="to-top" id="toTop" aria-label="Volver arriba" hidden><svg class="ic" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
 
   <!-- ===== FOOTER ===== -->
   <footer class="site-footer">
@@ -399,6 +401,7 @@
   <!-- Lienzo oculto para compartir figuras como imagen -->
   <canvas id="shareCanvas" width="1080" height="1350" hidden></canvas>
 
+  <script src="js/icons.js"></script>
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
 </body>

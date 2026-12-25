@@ -1384,3 +1384,66 @@ body.brick-cursor, body.brick-cursor * {
   max-height: 70vh; overflow-y: auto;
 }
 .more-menu .action-btn { width: 100%; justify-content: flex-start; }
+
+/* ===== v8: sistema de iconos SVG (reemplazo de emojis) ===== */
+.ic {
+  width: 1.15em; height: 1.15em;
+  display: inline-block; vertical-align: -0.18em;
+  flex: 0 0 auto; pointer-events: none;
+}
+/* Controles con icono + texto: alinear y separar */
+.action-btn, .modal-share, .hero-btn, .form-save, .form-cancel,
+.set-h, .panel-title, .modal-name, .qty-dup, .notes-label,
+.hero-kicker, .card-cta, .compare-tray-label {
+  display: inline-flex; align-items: center; gap: .45em;
+}
+.panel-title, .modal-name, .set-h { gap: .5em; }
+.action-btn > span, .modal-share > span, .hero-btn > span { display: inline-flex; align-items: center; gap: .3em; }
+
+/* Insignias de categoría (tarjeta, hero, modal) */
+.card-tag, .hero-cat, .modal-cat, .bar-label { display: inline-flex; align-items: center; gap: .4em; }
+.card-tag .ic, .hero-cat .ic, .modal-cat .ic, .bar-label .ic { width: 1.05em; height: 1.05em; vertical-align: -0.15em; }
+
+/* Placeholder de figura sin foto: icono grande de su categoría */
+.placeholder { display: grid; place-items: center; }
+.placeholder .ic { width: 42%; height: 42%; opacity: .9; }
+
+/* Buscador */
+.search-icon .ic { width: 1.25rem; height: 1.25rem; }
+.search-mic .ic, .search-clear .ic { width: 1.1rem; height: 1.1rem; }
+
+/* Botones de cierre / navegación de modales */
+.modal-close .ic { width: 1.4rem; height: 1.4rem; }
+.compare-tray-clear .ic { width: 1.1rem; height: 1.1rem; }
+
+/* Estrella favorita y corazón de deseos */
+.card-fav .ic, .modal-fav .ic { width: 1.3rem; height: 1.3rem; }
+.modal-fav .ic { width: 1.7rem; height: 1.7rem; }
+.modal-wish .ic { width: 1.5rem; height: 1.5rem; }
+.card-fav { color: var(--ink); }
+.card-fav[aria-pressed="true"], .modal-fav[aria-pressed="true"] { color: #ffb400; }
+.modal-wish[aria-pressed="true"] { color: #8b5cf6; }
+.card-wish-badge .ic { width: 1em; height: 1em; }
+.card-wish-badge { color: #8b5cf6; }
+
+/* Logros */
+.ach-badge-ic { width: 2.1rem; height: 2.1rem; display: grid; place-items: center; }
+.ach-badge-ic .ic { width: 100%; height: 100%; }
+
+/* Lang / tema ya usan SVG propio; mantener tamaño de caret */
+.dd-caret .ic { width: .9em; height: .9em; vertical-align: 0; }
+
+/* v8: contenedores con icono SVG + texto */
+.stat-chip, .cs-pill, .filter-btn, .group-header, .qty-label, .price-field,
+.set-btns .action-btn, .ach-ico {
+  display: inline-flex; align-items: center; gap: .4em;
+}
+.price-field { gap: .5em; }
+.filter-btn .ic, .group-header .ic, .stat-chip .ic, .cs-pill .ic { width: 1.05em; height: 1.05em; }
+.ach-ico { justify-content: center; }
+.ach-badge-ic { color: var(--ink); }
+.ach-badge.locked .ach-badge-ic { opacity: .5; }
+.star-particle .ic { width: 1em; height: 1em; }
+/* Modal fav/wish y cerrar: centrar el svg */
+.modal-close, .modal-fav, .modal-wish, .search-mic, .search-clear, .to-top,
+.card-fav, .compare-tray-clear, .modal-nav { display: inline-flex; align-items: center; justify-content: center; }

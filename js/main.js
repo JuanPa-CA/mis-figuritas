@@ -181,141 +181,141 @@
       tagline: "Mi colección personal de minifiguras — cada una con su historia.",
       search: "Buscar figurita...", sort: "Ordenar:", sortDefault: "Por defecto",
       sortRecent: "Recién añadidas", sortCat: "Categoría",
-      favs: "⭐ Favoritas", wish: "💜 Deseadas", dups: "📑 Repetidas", advFilters: "🎛️ Filtros",
-      random: "🎲 Sorpréndeme", group: "🗂️ Agrupar", masonry: "🧩 Mosaico", stats: "📊 Estadísticas",
-      add: "➕ Añadir", export: "💾 Exportar", print: "🖨️ Imprimir", density: "🔲 Densidad",
-      settings: "⚙️ Ajustes", help: "❓ Ayuda",
-      categories: "Categorías", more: "⋯ Más", catAll: "Todas",
+      favs: "Favoritas", wish: "Deseadas", dups: "Repetidas", advFilters: "Filtros",
+      random: "Sorpréndeme", group: "Agrupar", masonry: "Mosaico", stats: "Estadísticas",
+      add: "Añadir", export: "Exportar", print: "Imprimir", density: "Densidad",
+      settings: "Ajustes", help: "Ayuda",
+      categories: "Categorías", more: "Más", catAll: "Todas",
       catMulti: (n) => `${n} categorías`,
       rarity: "Rareza:", rComun: "Común", rRara: "Rara", rEpica: "Épica",
       origin: "Origen:", allOrigins: "Todos", multiCatHint: "Consejo: puedes seleccionar varias categorías a la vez.",
-      statsTitle: "📊 Estadísticas de la colección", heroKicker: "✨ Figurita del día",
-      heroView: "Ver detalle", heroShuffle: "🔀 Otra", empty: "No hay figuritas que coincidan",
-      qtyLabel: "Cantidad que tengo:", dupBadge: "📑 Repetida", notesLabel: "📝 Mis notas",
-      notesPh: "Dónde la conseguí, estado, anécdota...", shareImg: "🖼️ Imagen", edit: "✏️ Editar", delete: "🗑️ Eliminar",
+      statsTitle: "Estadísticas de la colección", heroKicker: "Figurita del día",
+      heroView: "Ver detalle", heroShuffle: "Otra", empty: "No hay figuritas que coincidan",
+      qtyLabel: "Cantidad que tengo:", dupBadge: "Repetida", notesLabel: "Mis notas",
+      notesPh: "Dónde la conseguí, estado, anécdota...", shareImg: "Imagen", edit: "Editar", delete: "Eliminar",
       fName: "Nombre", fCat: "Categoría", fEmoji: "Emoji", fColor: "Color",
       fPhoto: "Foto desde tu dispositivo", fImg: "Imagen (URL opcional)", fDesc: "Descripción",
       save: "Guardar", cancel: "Cancelar",
-      settingsTitle: "⚙️ Ajustes", setAccent: "🎨 Color de acento", setGoal: "🎯 Meta de colección",
-      setGoalLabel: "Quiero llegar a", pieces: "piezas", setBackup: "💾 Copia de seguridad",
+      settingsTitle: "Ajustes", setAccent: "Color de acento", setGoal: "Meta de colección",
+      setGoalLabel: "Quiero llegar a", pieces: "piezas", setBackup: "Copia de seguridad",
       setBackupDesc: "Guarda o restaura toda tu colección (figuras, favoritas, deseadas, notas y cantidades).",
-      exportJson: "⬇️ Exportar JSON", importJson: "⬆️ Importar JSON",
-      setInstall: "📲 Instalar app", setInstallDesc: "Instala MisFiguritas en tu dispositivo para abrirla como una app y usarla sin conexión.",
-      install: "📲 Instalar", setDanger: "⚠️ Restablecer", reset: "♻️ Borrar mis datos",
-      helpTitle: "⌨️ Atajos de teclado", kbSearch: "Enfocar el buscador", kbFav: "Ver solo favoritas",
+      exportJson: "Exportar JSON", importJson: "Importar JSON",
+      setInstall: "Instalar app", setInstallDesc: "Instala MisFiguritas en tu dispositivo para abrirla como una app y usarla sin conexión.",
+      install: "Instalar", setDanger: "Restablecer", reset: "Borrar mis datos",
+      helpTitle: "Atajos de teclado", kbSearch: "Enfocar el buscador", kbFav: "Ver solo favoritas",
       kbWish: "Ver solo deseadas", kbGroup: "Agrupar por categoría", kbMasonry: "Vista mosaico",
       kbRandom: "Figurita al azar", kbNav: "Navegar en el detalle", kbEsc: "Cerrar ventanas", kbHelp: "Mostrar esta ayuda",
       footer: "Mi colección de figuritas, pieza por pieza",
       // dinámicos
       unit1: "figurita", unitN: "figuritas", specCat: "Categoría", specOrigen: "Origen",
       specFav: "Favorita", specWish: "Deseada", specQty: "Cantidad", specTipo: "Tipo",
-      tipoMia: "Añadida por mí ✏️", si: "Sí", no: "No", siFav: "Sí ⭐", siWish: "Sí 💜",
-      copyLink: "🔗 Copiar enlace", copied: "✅ ¡Enlace copiado!",
-      tFav: "⭐ Añadida a favoritas", tUnfav: "☆ Quitada de favoritas",
-      tWish: "💜 Añadida a deseadas", tUnwish: "🤍 Quitada de deseadas",
-      tLink: "🔗 Enlace copiado", tExport: "💾 Lista exportada", tExportJson: "💾 Copia de seguridad guardada",
-      tImport: "✅ Colección importada", tAdd: "➕ Figurita añadida", tEdit: "✏️ Figurita actualizada",
-      tImg: "🖼️ Imagen generada", tImgShare: "🖼️ Imagen lista para compartir",
-      catDone: "🎉 ¡Categoría completa!", goalDone: "🏆 ¡Meta alcanzada!",
+      tipoMia: "Añadida por mí", si: "Sí", no: "No", siFav: "Sí", siWish: "Sí",
+      copyLink: "Copiar enlace", copied: "¡Enlace copiado!",
+      tFav: "Añadida a favoritas", tUnfav: "Quitada de favoritas",
+      tWish: "Añadida a deseadas", tUnwish: "Quitada de deseadas",
+      tLink: "Enlace copiado", tExport: "Lista exportada", tExportJson: "Copia de seguridad guardada",
+      tImport: "Colección importada", tAdd: "Figurita añadida", tEdit: "Figurita actualizada",
+      tImg: "Imagen generada", tImgShare: "Imagen lista para compartir",
+      catDone: "¡Categoría completa!", goalDone: "¡Meta alcanzada!",
       cDelete: "¿Eliminar esta figurita de tu colección?",
       cImport: "Esto reemplazará tu colección actual por la del archivo. ¿Continuar?",
       cReset: "Se borrarán tus figuras añadidas, favoritas, deseadas, notas y ajustes. ¿Seguro?",
       goalText: (a, b) => `${a} / ${b} piezas`,
       // v6
-      achievements: "🏅 Logros", achTitle: "🏅 Logros", compare: "⚖️ Comparar", compareTitle: "⚖️ Comparar",
-      compareTray: "Comparar:", compareGo: "Ver comparación", priceLabel: "💲 Valor:", tagsLabel: "🏷️ Etiquetas",
+      achievements: "Logros", achTitle: "Logros", compare: "Comparar", compareTitle: "Comparar",
+      compareTray: "Comparar:", compareGo: "Ver comparación", priceLabel: "Valor:", tagsLabel: "Etiquetas",
       tagPh: "Añadir etiqueta + Enter", extra: "Otros:", noPhoto: "Sin foto", withNote: "Con nota", tags: "Etiquetas:",
-      setTheme: "🎭 Tema", setExtras: "✨ Extras", setAutoColor: "Tematizar por el color de cada foto",
-      setCursor: "Cursor de ladrillo", shareColl: "🔗 Compartir por enlace",
+      setTheme: "Tema", setExtras: "Extras", setAutoColor: "Tematizar por el color de cada foto",
+      setCursor: "Cursor de ladrillo", shareColl: "Compartir por enlace",
       skinDefault: "Clásico", skinRetro: "Retro", skinPastel: "Pastel", skinNeon: "Neón", skinMono: "Mono",
       specValue: "Valor", specTags: "Etiquetas",
-      tShareColl: "🔗 Enlace de tu colección copiado", tCompareAdd: "⚖️ Añadida a comparar", tCompareFull: "Solo puedes comparar 2",
-      tAchUnlocked: "🏅 ¡Logro desbloqueado!", micUnsupported: "Tu navegador no admite búsqueda por voz",
+      tShareColl: "Enlace de tu colección copiado", tCompareAdd: "Añadida a comparar", tCompareFull: "Solo puedes comparar 2",
+      tAchUnlocked: "¡Logro desbloqueado!", micUnsupported: "Tu navegador no admite búsqueda por voz",
       cShareImport: "Este enlace contiene una colección. ¿Importarla y reemplazar la tuya?",
       value1: "Valor estimado", emptyArtHint: "",
       achList: {
-        firstFav: ["⭐", "Primer paso", "Marca tu primera favorita"],
-        tenFav: ["🌟", "Fan de verdad", "Ten 10 favoritas"],
-        catDone: ["🎉", "Serie completa", "Completa una categoría"],
-        wish1: ["💜", "Lista de deseos", "Añade una figura deseada"],
-        dup1: ["📑", "Repetida", "Marca una figura como repetida"],
-        note1: ["📝", "Coleccionista", "Escribe una nota"],
-        custom1: ["➕", "Creador", "Añade tu propia figura"],
-        tag1: ["🏷️", "Ordenado", "Pon una etiqueta"],
-        p25: ["📦", "Buen arranque", "Llega a 25 piezas"],
-        p50: ["🏆", "Gran colección", "Llega a 50 piezas"],
-        allCat: ["🗂️", "Maestro", "Ten una favorita en cada categoría"],
-        photo: ["📷", "Fotógrafo", "Sube una foto propia"],
+        firstFav: ["", "Primer paso", "Marca tu primera favorita"],
+        tenFav: ["", "Fan de verdad", "Ten 10 favoritas"],
+        catDone: ["", "Serie completa", "Completa una categoría"],
+        wish1: ["", "Lista de deseos", "Añade una figura deseada"],
+        dup1: ["", "Repetida", "Marca una figura como repetida"],
+        note1: ["", "Coleccionista", "Escribe una nota"],
+        custom1: ["", "Creador", "Añade tu propia figura"],
+        tag1: ["", "Ordenado", "Pon una etiqueta"],
+        p25: ["", "Buen arranque", "Llega a 25 piezas"],
+        p50: ["", "Gran colección", "Llega a 50 piezas"],
+        allCat: ["", "Maestro", "Ten una favorita en cada categoría"],
+        photo: ["", "Fotógrafo", "Sube una foto propia"],
       },
     },
     en: {
       tagline: "My personal minifigure collection — each one with its story.",
       search: "Search figure...", sort: "Sort:", sortDefault: "Default",
       sortRecent: "Recently added", sortCat: "Category",
-      favs: "⭐ Favorites", wish: "💜 Wishlist", dups: "📑 Duplicates", advFilters: "🎛️ Filters",
-      random: "🎲 Surprise me", group: "🗂️ Group", masonry: "🧩 Mosaic", stats: "📊 Stats",
-      add: "➕ Add", export: "💾 Export", print: "🖨️ Print", density: "🔲 Density",
-      settings: "⚙️ Settings", help: "❓ Help",
-      categories: "Categories", more: "⋯ More", catAll: "All",
+      favs: "Favorites", wish: "Wishlist", dups: "Duplicates", advFilters: "Filters",
+      random: "Surprise me", group: "Group", masonry: "Mosaic", stats: "Stats",
+      add: "Add", export: "Export", print: "Print", density: "Density",
+      settings: "Settings", help: "Help",
+      categories: "Categories", more: "More", catAll: "All",
       catMulti: (n) => `${n} categories`,
       rarity: "Rarity:", rComun: "Common", rRara: "Rare", rEpica: "Epic",
       origin: "Origin:", allOrigins: "All", multiCatHint: "Tip: you can select several categories at once.",
-      statsTitle: "📊 Collection stats", heroKicker: "✨ Figure of the day",
-      heroView: "View detail", heroShuffle: "🔀 Another", empty: "No figures match",
-      qtyLabel: "How many I own:", dupBadge: "📑 Duplicate", notesLabel: "📝 My notes",
-      notesPh: "Where I got it, condition, story...", shareImg: "🖼️ Image", edit: "✏️ Edit", delete: "🗑️ Delete",
+      statsTitle: "Collection stats", heroKicker: "Figure of the day",
+      heroView: "View detail", heroShuffle: "Another", empty: "No figures match",
+      qtyLabel: "How many I own:", dupBadge: "Duplicate", notesLabel: "My notes",
+      notesPh: "Where I got it, condition, story...", shareImg: "Image", edit: "Edit", delete: "Delete",
       fName: "Name", fCat: "Category", fEmoji: "Emoji", fColor: "Color",
       fPhoto: "Photo from your device", fImg: "Image (optional URL)", fDesc: "Description",
       save: "Save", cancel: "Cancel",
-      settingsTitle: "⚙️ Settings", setAccent: "🎨 Accent color", setGoal: "🎯 Collection goal",
-      setGoalLabel: "I want to reach", pieces: "pieces", setBackup: "💾 Backup",
+      settingsTitle: "Settings", setAccent: "Accent color", setGoal: "Collection goal",
+      setGoalLabel: "I want to reach", pieces: "pieces", setBackup: "Backup",
       setBackupDesc: "Save or restore your whole collection (figures, favorites, wishlist, notes and quantities).",
-      exportJson: "⬇️ Export JSON", importJson: "⬆️ Import JSON",
-      setInstall: "📲 Install app", setInstallDesc: "Install MisFiguritas on your device to open it like an app and use it offline.",
-      install: "📲 Install", setDanger: "⚠️ Reset", reset: "♻️ Clear my data",
-      helpTitle: "⌨️ Keyboard shortcuts", kbSearch: "Focus the search box", kbFav: "Show only favorites",
+      exportJson: "Export JSON", importJson: "Import JSON",
+      setInstall: "Install app", setInstallDesc: "Install MisFiguritas on your device to open it like an app and use it offline.",
+      install: "Install", setDanger: "Reset", reset: "Clear my data",
+      helpTitle: "Keyboard shortcuts", kbSearch: "Focus the search box", kbFav: "Show only favorites",
       kbWish: "Show only wishlist", kbGroup: "Group by category", kbMasonry: "Mosaic view",
       kbRandom: "Random figure", kbNav: "Navigate in detail", kbEsc: "Close dialogs", kbHelp: "Show this help",
       footer: "My figure collection, piece by piece",
       unit1: "figure", unitN: "figures", specCat: "Category", specOrigen: "Origin",
       specFav: "Favorite", specWish: "Wishlist", specQty: "Quantity", specTipo: "Type",
-      tipoMia: "Added by me ✏️", si: "Yes", no: "No", siFav: "Yes ⭐", siWish: "Yes 💜",
-      copyLink: "🔗 Copy link", copied: "✅ Link copied!",
-      tFav: "⭐ Added to favorites", tUnfav: "☆ Removed from favorites",
-      tWish: "💜 Added to wishlist", tUnwish: "🤍 Removed from wishlist",
-      tLink: "🔗 Link copied", tExport: "💾 List exported", tExportJson: "💾 Backup saved",
-      tImport: "✅ Collection imported", tAdd: "➕ Figure added", tEdit: "✏️ Figure updated",
-      tImg: "🖼️ Image generated", tImgShare: "🖼️ Image ready to share",
-      catDone: "🎉 Category complete!", goalDone: "🏆 Goal reached!",
+      tipoMia: "Added by me", si: "Yes", no: "No", siFav: "Yes", siWish: "Yes",
+      copyLink: "Copy link", copied: "Link copied!",
+      tFav: "Added to favorites", tUnfav: "Removed from favorites",
+      tWish: "Added to wishlist", tUnwish: "Removed from wishlist",
+      tLink: "Link copied", tExport: "List exported", tExportJson: "Backup saved",
+      tImport: "Collection imported", tAdd: "Figure added", tEdit: "Figure updated",
+      tImg: "Image generated", tImgShare: "Image ready to share",
+      catDone: "Category complete!", goalDone: "Goal reached!",
       cDelete: "Delete this figure from your collection?",
       cImport: "This will replace your current collection with the file's. Continue?",
       cReset: "Your added figures, favorites, wishlist, notes and settings will be cleared. Sure?",
       goalText: (a, b) => `${a} / ${b} pieces`,
       // v6
-      achievements: "🏅 Achievements", achTitle: "🏅 Achievements", compare: "⚖️ Compare", compareTitle: "⚖️ Compare",
-      compareTray: "Compare:", compareGo: "See comparison", priceLabel: "💲 Value:", tagsLabel: "🏷️ Tags",
+      achievements: "Achievements", achTitle: "Achievements", compare: "Compare", compareTitle: "Compare",
+      compareTray: "Compare:", compareGo: "See comparison", priceLabel: "Value:", tagsLabel: "Tags",
       tagPh: "Add tag + Enter", extra: "Other:", noPhoto: "No photo", withNote: "With note", tags: "Tags:",
-      setTheme: "🎭 Theme", setExtras: "✨ Extras", setAutoColor: "Theme by each photo's color",
-      setCursor: "Brick cursor", shareColl: "🔗 Share via link",
+      setTheme: "Theme", setExtras: "Extras", setAutoColor: "Theme by each photo's color",
+      setCursor: "Brick cursor", shareColl: "Share via link",
       skinDefault: "Classic", skinRetro: "Retro", skinPastel: "Pastel", skinNeon: "Neon", skinMono: "Mono",
       specValue: "Value", specTags: "Tags",
-      tShareColl: "🔗 Collection link copied", tCompareAdd: "⚖️ Added to compare", tCompareFull: "You can only compare 2",
-      tAchUnlocked: "🏅 Achievement unlocked!", micUnsupported: "Your browser doesn't support voice search",
+      tShareColl: "Collection link copied", tCompareAdd: "Added to compare", tCompareFull: "You can only compare 2",
+      tAchUnlocked: "Achievement unlocked!", micUnsupported: "Your browser doesn't support voice search",
       cShareImport: "This link contains a collection. Import it and replace yours?",
       value1: "Estimated value", emptyArtHint: "",
       achList: {
-        firstFav: ["⭐", "First step", "Mark your first favorite"],
-        tenFav: ["🌟", "True fan", "Have 10 favorites"],
-        catDone: ["🎉", "Full series", "Complete a category"],
-        wish1: ["💜", "Wishlist", "Add a wished figure"],
-        dup1: ["📑", "Duplicate", "Mark a figure as duplicate"],
-        note1: ["📝", "Collector", "Write a note"],
-        custom1: ["➕", "Creator", "Add your own figure"],
-        tag1: ["🏷️", "Tidy", "Add a tag"],
-        p25: ["📦", "Good start", "Reach 25 pieces"],
-        p50: ["🏆", "Big collection", "Reach 50 pieces"],
-        allCat: ["🗂️", "Master", "Have a favorite in every category"],
-        photo: ["📷", "Photographer", "Upload your own photo"],
+        firstFav: ["", "First step", "Mark your first favorite"],
+        tenFav: ["", "True fan", "Have 10 favorites"],
+        catDone: ["", "Full series", "Complete a category"],
+        wish1: ["", "Wishlist", "Add a wished figure"],
+        dup1: ["", "Duplicate", "Mark a figure as duplicate"],
+        note1: ["", "Collector", "Write a note"],
+        custom1: ["", "Creator", "Add your own figure"],
+        tag1: ["", "Tidy", "Add a tag"],
+        p25: ["", "Good start", "Reach 25 pieces"],
+        p50: ["", "Big collection", "Reach 50 pieces"],
+        allCat: ["", "Master", "Have a favorite in every category"],
+        photo: ["", "Photographer", "Upload your own photo"],
       },
     },
   };
@@ -413,11 +413,11 @@
   }
   const catLabel = (id) => (catById[id] && catById[id].nombre) || id;
   const catColor = (id) => (catById[id] && catById[id].color) || "#ddd";
-  const catEmoji = (id) => (catById[id] && catById[id].emoji) || "📦";
+  const catEmoji = (id) => ic(catIcon(id));
   const unit = (n) => (n === 1 ? t("unit1") : t("unitN"));
 
   function placeholderHTML(fig) {
-    return `<div class="placeholder" style="background:${escapeAttr(fig.color || "#ddd")}">${fig.emoji || "📦"}</div>`;
+    return `<div class="placeholder" style="background:${escapeAttr(fig.color || "#ddd")}">${ic(catIcon(fig.categoria))}</div>`;
   }
   function mediaHTML(fig) {
     if (fig.img) return `<img src="${escapeAttr(fig.img)}" alt="${escapeAttr(fig.nombre)}" loading="lazy" data-fallback="${escapeAttr(fig.id)}" />`;
@@ -448,11 +448,12 @@
     const burst = document.createElement("div");
     burst.className = "star-burst";
     burst.style.left = x + "px"; burst.style.top = y + "px";
-    const glyphs = ["⭐", "✨", "🌟"];
+    const glyphs = ["star-fill", "sparkles", "star-fill"];
     for (let i = 0; i < 14; i++) {
       const s = document.createElement("span");
       s.className = "star-particle";
-      s.textContent = glyphs[i % glyphs.length];
+      s.innerHTML = ic(glyphs[i % glyphs.length]);
+      s.style.color = ["#ffb400", "#ff7ac0", "#8b5cf6"][i % 3];
       const ang = (Math.PI * 2 * i) / 14 + Math.random() * 0.6;
       const dist = 45 + Math.random() * 55;
       s.style.setProperty("--dx", Math.cos(ang) * dist + "px");
@@ -533,7 +534,7 @@
   function doToggleWish(id, btn) {
     const now = !isWish(id);
     setMeta(id, { wish: now });
-    if (btn) { btn.setAttribute("aria-pressed", String(now)); btn.textContent = now ? "💜" : "🤍"; }
+    if (btn) { btn.setAttribute("aria-pressed", String(now)); btn.innerHTML = ic(now ? "heart-fill" : "heart-line"); }
     toast(now ? t("tWish") : t("tUnwish"));
     checkAch();
     return now;
@@ -544,7 +545,7 @@
     const fav = isFav(id);
     document.querySelectorAll(`.card-fav[data-fav="${CSS.escape(id)}"]`).forEach((b) => {
       b.setAttribute("aria-pressed", String(fav));
-      b.textContent = fav ? "⭐" : "☆";
+      b.innerHTML = ic(fav ? "star-fill" : "star-line");
     });
     updateCollectionStats();
     if (!statsPanel.hidden) renderStats();
@@ -555,7 +556,7 @@
       card.querySelector(".card-dup-badge")?.remove();
       const media = card.querySelector(".card-media");
       if (!media) return;
-      if (isWish(id)) media.insertAdjacentHTML("beforeend", `<span class="card-wish-badge">💜</span>`);
+      if (isWish(id)) media.insertAdjacentHTML("beforeend", `<span class="card-wish-badge">${ic("heart-fill")}</span>`);
       const q = qtyOf(id);
       if (q > 1) media.insertAdjacentHTML("beforeend", `<span class="card-dup-badge">×${q}</span>`);
     });
@@ -577,19 +578,23 @@
       const count = c.id === "todas" ? ALL.length : ALL.filter((f) => f.categoria === c.id).length;
       return `<button class="filter-btn" role="tab" data-cat="${c.id}" aria-selected="${selected}"
                 style="background:${selected ? c.color : "var(--surface)"}">
-                ${c.emoji || ""} ${c.nombre} <span style="opacity:.6">(${count})</span>
+                ${catEmoji(c.id)} ${c.nombre} <span style="opacity:.6">(${count})</span>
               </button>`;
     }).join("");
   }
   function updateCatLabel() {
     if (!catBtnLabel) return;
-    let txt;
+    let txt, icoName = "cat-todas";
     if (activeCats.size === 0) txt = t("catAll");
     else if (activeCats.size === 1) {
-      const c = CATEGORIAS.find((x) => x.id === [...activeCats][0]);
-      txt = c ? `${c.emoji || ""} ${c.nombre}`.trim() : t("categories");
+      const id = [...activeCats][0];
+      const c = CATEGORIAS.find((x) => x.id === id);
+      txt = c ? c.nombre : t("categories");
+      icoName = catIcon(id);
     } else txt = t("catMulti")(activeCats.size);
     catBtnLabel.textContent = txt;
+    const catBtnIco = $("catBtnIco");
+    if (catBtnIco) catBtnIco.innerHTML = ic(icoName);
     if (catBtn) catBtn.classList.toggle("has-sel", activeCats.size > 0);
   }
   function renderOrigins() {
@@ -650,12 +655,12 @@
     const r = rarityOf(fig);
     const desc = fig.desc ? `<div class="card-hover">${escapeAttr(fig.desc)}</div>` : "";
     const qn = qtyOf(fig.id);
-    const wishBadge = isWish(fig.id) ? `<span class="card-wish-badge">💜</span>` : "";
+    const wishBadge = isWish(fig.id) ? `<span class="card-wish-badge">${ic("heart-fill")}</span>` : "";
     const dupBadge = qn > 1 ? `<span class="card-dup-badge">×${qn}</span>` : "";
     return `
       <article class="card" data-id="${escapeAttr(fig.id)}" tabindex="0" role="button" aria-label="${escapeAttr(fig.nombre)}" style="animation-delay:${Math.min(i, 12) * 0.03}s">
         <span class="rarity-ribbon rarity-${r.k}">${r.label}</span>
-        <button class="card-fav" data-fav="${escapeAttr(fig.id)}" aria-pressed="${fav}" title="${fav ? "★" : "☆"}">${fav ? "⭐" : "☆"}</button>
+        <button class="card-fav" data-fav="${escapeAttr(fig.id)}" aria-pressed="${fav}" aria-label="Favorita">${fav ? ic("star-fill") : ic("star-line")}</button>
         <div class="card-media">
           ${mediaHTML(fig)}
           <span class="card-tag" style="background:${catColor(fig.categoria)}">${catEmoji(fig.categoria)} ${catLabel(fig.categoria)}</span>
@@ -693,7 +698,7 @@
         const items = currentList.filter((f) => f.categoria === c.id);
         return `<section class="group-section">
           <div class="group-header" style="background:${c.color}">
-            ${c.emoji || ""} ${c.nombre} <span class="gh-count">(${items.length})</span>
+            ${catEmoji(c.id)} ${c.nombre} <span class="gh-count">(${items.length})</span>
           </div>
           <div class="grid${masonry ? " grid--masonry" : ""}">${items.map((f, i) => cardHTML(f, i)).join("")}</div>
         </section>`;
@@ -715,9 +720,9 @@
     const wishes = ALL.filter((f) => isWish(f.id)).length;
     const cats = new Set(ALL.map((f) => f.categoria)).size;
     collStats.innerHTML =
-      `<span class="cs-pill">🧩 <b data-n="${total}">0</b> ${t("unitN")}</span>` +
-      `<span class="cs-pill">⭐ <b data-n="${favs}">0</b> ${t("specFav").toLowerCase()}s</span>` +
-      `<span class="cs-pill">💜 <b data-n="${wishes}">0</b> ${lang === "es" ? "deseadas" : "wished"}</span>`;
+      `<span class="cs-pill">${ic("puzzle")} <b data-n="${total}">0</b> ${t("unitN")}</span>` +
+      `<span class="cs-pill">${ic("star-fill")} <b data-n="${favs}">0</b> ${t("specFav").toLowerCase()}s</span>` +
+      `<span class="cs-pill">${ic("heart-fill")} <b data-n="${wishes}">0</b> ${lang === "es" ? "deseadas" : "wished"}</span>`;
     collStats.querySelectorAll("b").forEach((b) => {
       const nn = +b.dataset.n;
       if (animate) animateCount(b, nn); else b.textContent = nn;
@@ -741,16 +746,16 @@
     const max = Math.max(1, ...counts.map((x) => x.n));
     const totalValue = ALL.reduce((s, f) => s + priceOf(f.id) * qtyOf(f.id), 0);
     statsSummary.innerHTML =
-      `<span class="stat-chip">🧩 <b data-n="${total}">0</b> ${lang === "es" ? "en total" : "total"}</span>` +
-      `<span class="stat-chip">⭐ <b data-n="${favs}">0</b> ${t("specFav").toLowerCase()}s (${Math.round(favs / total * 100)}%)</span>` +
-      `<span class="stat-chip">🗂️ <b data-n="${used.length}">0</b> ${lang === "es" ? "categorías" : "categories"}</span>` +
-      (totalValue > 0 ? `<span class="stat-chip">💲 <b>${totalValue.toLocaleString(lang)}</b> ${t("value1")}</span>` : "");
+      `<span class="stat-chip">${ic("puzzle")} <b data-n="${total}">0</b> ${lang === "es" ? "en total" : "total"}</span>` +
+      `<span class="stat-chip">${ic("star-fill")} <b data-n="${favs}">0</b> ${t("specFav").toLowerCase()}s (${Math.round(favs / total * 100)}%)</span>` +
+      `<span class="stat-chip">${ic("cat-todas")} <b data-n="${used.length}">0</b> ${lang === "es" ? "categorías" : "categories"}</span>` +
+      (totalValue > 0 ? `<span class="stat-chip">${ic("dollar")} <b>${totalValue.toLocaleString(lang)}</b> ${t("value1")}</span>` : "");
     statsSummary.querySelectorAll("b[data-n]").forEach((b) => animateCount(b, +b.dataset.n));
     statsBars.innerHTML = counts
       .sort((a, b) => b.n - a.n)
       .map(({ c, n }) => `
         <div class="bar-row">
-          <span class="bar-label">${c.emoji || ""} ${c.nombre}</span>
+          <span class="bar-label">${catEmoji(c.id)} ${c.nombre}</span>
           <span class="bar-track"><span class="bar-fill" style="width:0;background:${c.color}" data-w="${(n / max * 100).toFixed(1)}"></span></span>
           <span class="bar-val">${n}</span>
         </div>`).join("");
@@ -770,7 +775,7 @@
     heroMedia.innerHTML = mediaHTML(fig);
     wireImages(heroMedia);
     heroName.textContent = fig.nombre;
-    heroCat.textContent = `${catEmoji(fig.categoria)} ${catLabel(fig.categoria)}`;
+    heroCat.innerHTML = `${catEmoji(fig.categoria)} ${escapeAttr(catLabel(fig.categoria))}`;
     heroCat.style.background = catColor(fig.categoria);
     heroDesc.textContent = fig.desc || "";
     hero.style.setProperty("--theme", catColor(fig.categoria));
@@ -782,7 +787,7 @@
     modalMedia.querySelectorAll("img, .placeholder").forEach((el) => el.remove());
     modalMedia.insertAdjacentHTML("afterbegin", mediaHTML(fig));
     wireImages(modalMedia);
-    modalCat.textContent = `${catEmoji(fig.categoria)} ${catLabel(fig.categoria)}`;
+    modalCat.innerHTML = `${catEmoji(fig.categoria)} ${escapeAttr(catLabel(fig.categoria))}`;
     modalCat.style.background = catColor(fig.categoria);
     modalName.textContent = fig.nombre;
     modalDesc.textContent = fig.desc || "";
@@ -813,16 +818,16 @@
 
     modalPos.textContent = `${currentIdx + 1} / ${currentList.length}`;
     const fav = isFav(fig.id);
-    modalFav.textContent = fav ? "⭐" : "☆";
+    modalFav.innerHTML = ic(fav ? "star-fill" : "star-line");
     modalFav.setAttribute("aria-pressed", String(fav));
     const wish = isWish(fig.id);
-    modalWish.textContent = wish ? "💜" : "🤍";
+    modalWish.innerHTML = ic(wish ? "heart-fill" : "heart-line");
     modalWish.setAttribute("aria-pressed", String(wish));
     const many = currentList.length > 1;
     modalPrev.hidden = !many; modalNext.hidden = !many;
     modalEdit.hidden = !fig.custom;
     modalDelete.hidden = !fig.custom;
-    modalShare.textContent = t("copyLink");
+    modalShare.innerHTML = ic("link") + `<span>${escapeAttr(t("copyLink"))}</span>`;
     try { history.replaceState(null, "", "#" + encodeURIComponent(fig.id)); } catch (_) {}
   }
   function reveal(fig, originEl, animate) {
@@ -920,12 +925,12 @@
         if (ar > br) dh = box.w / ar; else dw = box.h * ar;
         ctx.drawImage(im, box.x + (box.w - dw) / 2, box.y + (box.h - dh) / 2, dw, dh);
       } else {
-        ctx.font = "320px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.fillText(fig.emoji || "📦", W / 2, box.y + box.h / 2);
+        ctx.font = "bold 300px 'Archivo Black', system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillStyle = "#0a0a0a"; ctx.fillText((fig.nombre || "?").slice(0, 1).toUpperCase(), W / 2, box.y + box.h / 2);
       }
     } catch (_) {
-      ctx.font = "320px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText(fig.emoji || "📦", W / 2, box.y + box.h / 2);
+      ctx.font = "bold 300px 'Archivo Black', system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillStyle = "#0a0a0a"; ctx.fillText((fig.nombre || "?").slice(0, 1).toUpperCase(), W / 2, box.y + box.h / 2);
     }
     // nombre
     ctx.fillStyle = "#0a0a0a"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
@@ -959,7 +964,7 @@
   function fillCategorySelect() {
     const sel = $("fCategoria");
     sel.innerHTML = CATEGORIAS.filter((c) => c.id !== "todas")
-      .map((c) => `<option value="${c.id}">${c.emoji || ""} ${c.nombre}</option>`).join("");
+      .map((c) => `<option value="${c.id}">${c.nombre}</option>`).join("");
   }
   function setPreview(src) {
     if (src) { imgPreview.hidden = false; imgPreview.innerHTML = `<img src="${escapeAttr(src)}" alt="" />`; }
@@ -968,10 +973,9 @@
   function openAdd(fig) {
     editingId = fig ? fig.id : null;
     pendingImg = fig ? (fig.img || "") : "";
-    addTitle.textContent = fig ? t("edit") + (lang === "es" ? " figurita" : " figure") : t("add") + (lang === "es" ? " figurita" : " figure");
+    addTitle.innerHTML = ic(fig ? "pencil" : "plus") + `<span>${escapeAttr((fig ? t("edit") : t("add")) + (lang === "es" ? " figurita" : " figure"))}</span>`;
     $("fNombre").value = fig ? fig.nombre : "";
     $("fCategoria").value = fig ? fig.categoria : "minecraft";
-    $("fEmoji").value = fig ? (fig.emoji || "") : "";
     $("fColor").value = fig && /^#[0-9a-f]{6}$/i.test(fig.color || "") ? fig.color : "#ffde59";
     $("fImg").value = fig && !/^data:/.test(fig.img || "") ? (fig.img || "") : "";
     $("fDesc").value = fig ? (fig.desc || "") : "";
@@ -998,7 +1002,6 @@
     const data = {
       nombre: $("fNombre").value.trim() || "Sin nombre",
       categoria: $("fCategoria").value,
-      emoji: $("fEmoji").value.trim() || "📦",
       color: $("fColor").value,
       img: img,
       desc: $("fDesc").value.trim(),
@@ -1050,7 +1053,7 @@
     CATEGORIAS.forEach((c) => {
       if (c.id === "todas" || !byCat[c.id]) return;
       lines.push(`${c.nombre} (${byCat[c.id].length})`);
-      byCat[c.id].forEach((f) => lines.push(`  • ${f.nombre}${isFav(f.id) ? " ⭐" : ""}${qtyOf(f.id) > 1 ? " ×" + qtyOf(f.id) : ""}`));
+      byCat[c.id].forEach((f) => lines.push(`  • ${f.nombre}${isFav(f.id) ? " *" : ""}${qtyOf(f.id) > 1 ? " ×" + qtyOf(f.id) : ""}`));
       lines.push("");
     });
     lines.push(`Total: ${list.length} ${t("unitN")} — ${new Date().toLocaleDateString(lang)}`);
@@ -1278,7 +1281,7 @@
     const fig = curFig(); if (!fig) return;
     const r = modalFav.getBoundingClientRect();
     const now = doToggleFav(fig.id, e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2, modalFav);
-    modalFav.textContent = now ? "⭐" : "☆";
+    modalFav.innerHTML = ic(now ? "star-fill" : "star-line");
     modalFav.setAttribute("aria-pressed", String(now));
     refreshFavButton(fig.id);
     showFig(fig);
@@ -1308,9 +1311,9 @@
   });
   modalShare.addEventListener("click", async () => {
     const url = location.origin + location.pathname + "#" + encodeURIComponent(curFig().id);
-    try { await navigator.clipboard.writeText(url); modalShare.textContent = t("copied"); toast(t("tLink")); }
+    try { await navigator.clipboard.writeText(url); modalShare.innerHTML = ic("check") + `<span>${escapeAttr(t("copied"))}</span>`; toast(t("tLink")); }
     catch (_) { modalShare.textContent = url; }
-    setTimeout(() => { modalShare.textContent = t("copyLink"); }, 1800);
+    setTimeout(() => { modalShare.innerHTML = ic("link") + `<span>${escapeAttr(t("copyLink"))}</span>`; }, 1800);
   });
   modalImage.addEventListener("click", shareAsImage);
   modalEdit.addEventListener("click", () => { const f = curFig(); if (f) { closeModal(); openAdd(f); } });
@@ -1611,7 +1614,7 @@
     if (!modalTags) return;
     const tags = tagsOf(fig.id);
     modalTags.innerHTML = tags.map((tg) =>
-      `<span class="tag">#${escapeAttr(tg)} <button data-del="${escapeAttr(tg)}" aria-label="Quitar">✕</button></span>`).join("");
+      `<span class="tag">#${escapeAttr(tg)} <button data-del="${escapeAttr(tg)}" aria-label="Quitar">${ic("close")}</button></span>`).join("");
   }
   function addTag(fig, raw) {
     const tg = raw.trim().replace(/^#/, "").slice(0, 20);
@@ -1640,7 +1643,7 @@
     compareTrayItems.innerHTML = compareList.map((id) => {
       const f = byId(id); if (!f) return "";
       return f.img ? `<img class="compare-thumb" src="${escapeAttr(f.img)}" alt="${escapeAttr(f.nombre)}" />`
-                   : `<span class="compare-thumb" style="display:grid;place-items:center;font-size:1.3rem">${f.emoji || "📦"}</span>`;
+                   : `<span class="compare-thumb" style="display:grid;place-items:center;background:${catColor(f.categoria)}">${ic(catIcon(f.categoria))}</span>`;
     }).join("");
     compareGo.disabled = compareList.length < 2;
   }
@@ -1690,14 +1693,20 @@
       }
     });
   }
+  const ACH_ICON = {
+    firstFav: "star-fill", tenFav: "sparkles", catDone: "party", wish1: "heart-fill",
+    dup1: "copies", note1: "note", custom1: "plus", tag1: "tag",
+    p25: "box", p50: "trophy", allCat: "medal", photo: "camera",
+  };
   function renderAchievements() {
     const dict = I18N[lang].achList || I18N.es.achList;
     achProgress.textContent = `${achSet.size} / ${ACH.length}`;
     achGrid.innerHTML = ACH.map(([id]) => {
-      const [ico, name, desc] = dict[id] || ["🏅", id, ""];
+      const row = dict[id] || [null, id, ""];
+      const name = row[1], desc = row[2];
       const un = achSet.has(id);
       return `<div class="ach-badge ${un ? "unlocked" : "locked"}">
-        <div class="ach-ico">${un ? ico : "🔒"}</div>
+        <div class="ach-ico"><span class="ach-badge-ic">${ic(un ? (ACH_ICON[id] || "medal") : "lock")}</span></div>
         <div class="ach-name">${escapeAttr(name)}</div>
         <div class="ach-desc">${escapeAttr(desc)}</div>
       </div>`;

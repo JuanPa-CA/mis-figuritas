@@ -31,6 +31,11 @@
   --lego-stud: #f3eee1;
   --lego-hi: rgba(255,255,255,.65);
   --lego-sh: rgba(0,0,0,.10);
+  /* Aurora de color de marca tras la placa (intensidad por tema) */
+  --aura-1: rgba(255,92,138,.22);
+  --aura-2: rgba(53,196,255,.20);
+  --aura-3: rgba(177,92,255,.20);
+  --aura-4: rgba(110,232,110,.18);
 }
 
 [data-theme="dark"] {
@@ -49,6 +54,11 @@
   --lego-stud: #20202a;
   --lego-hi: rgba(255,255,255,.05);
   --lego-sh: rgba(0,0,0,.5);
+  /* Sobre la placa casi negra, la aurora necesita más fuerza para notarse */
+  --aura-1: rgba(255,92,138,.40);
+  --aura-2: rgba(53,196,255,.36);
+  --aura-3: rgba(177,92,255,.38);
+  --aura-4: rgba(110,232,110,.30);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -62,13 +72,20 @@ body {
   font-family: var(--font-body);
   color: var(--ink);
   min-height: 100vh;
-  /* Fondo: plato de LEGO con tachones (studs) en relieve */
+  /* Fondo: placa de LEGO con tachones (studs) sobre una aurora de color */
   background-color: var(--lego-base);
   background-image:
+    /* tachones (se tilean) */
     radial-gradient(circle at 38% 38%, var(--lego-hi) 0 15%, transparent 22%),
     radial-gradient(circle at 63% 64%, var(--lego-sh) 0 17%, transparent 24%),
-    radial-gradient(circle at 50% 50%, var(--lego-stud) 0 30%, transparent 33%);
-  background-size: 48px 48px;
+    radial-gradient(circle at 50% 50%, var(--lego-stud) 0 30%, transparent 33%),
+    /* aurora de color de marca (fija, cubre la pantalla) */
+    radial-gradient(60vw 55vw at 8% -5%,  var(--aura-1), transparent 60%),
+    radial-gradient(55vw 55vw at 98% 8%,  var(--aura-2), transparent 60%),
+    radial-gradient(62vw 60vw at 88% 102%, var(--aura-3), transparent 62%),
+    radial-gradient(60vw 55vw at 2% 98%,  var(--aura-4), transparent 60%);
+  background-size: 48px 48px, 48px 48px, 48px 48px, cover, cover, cover, cover;
+  background-repeat: repeat, repeat, repeat, no-repeat, no-repeat, no-repeat, no-repeat;
   background-position: 0 0;
   background-attachment: fixed;
   transition: background-color .2s ease, color .2s ease;

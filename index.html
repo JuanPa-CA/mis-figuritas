@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Mi colección personal de figuritas y minifiguras — catálogo con diseño neobrutalista." />
+  <meta name="theme-color" content="#ffde59" />
+  <title>MIS FIGURITAS // Colección</title>
+
+  <!-- Open Graph / redes -->
+  <meta property="og:title" content="MIS FIGURITAS // Colección" />
+  <meta property="og:description" content="Mi colección personal de figuritas y minifiguras, pieza por pieza." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="icons/icon-512.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Barra de progreso de scroll -->
+  <div class="scroll-bar" id="scrollBar" aria-hidden="true"></div>
+  <!-- Capa de brillo del fondo LEGO (sigue el mouse) -->
+  <div class="bg-glow" id="bgGlow" aria-hidden="true"></div>
+  <!-- Contenedor de avisos (toasts) -->
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="100%" height="100%" role="img" aria-label="Ladrillo LEGO 2x2">
+            <rect x="4" y="4" width="40" height="40" rx="4" fill="var(--accent-2)" stroke="#0a0a0a" stroke-width="4"/>
+            <circle cx="16.5" cy="16.5" r="6.3" fill="#ffffff" fill-opacity=".3" stroke="#0a0a0a" stroke-width="3.5"/>
+            <circle cx="31.5" cy="16.5" r="6.3" fill="#ffffff" fill-opacity=".3" stroke="#0a0a0a" stroke-width="3.5"/>
+            <circle cx="16.5" cy="31.5" r="6.3" fill="#ffffff" fill-opacity=".3" stroke="#0a0a0a" stroke-width="3.5"/>
+            <circle cx="31.5" cy="31.5" r="6.3" fill="#ffffff" fill-opacity=".3" stroke="#0a0a0a" stroke-width="3.5"/>
+          </svg>
+        </span>
+        <h1 class="logo-text">MIS<br />FIGURITAS</h1>
+      </div>
+      <p class="tagline">Mi colección personal de minifiguras — cada una con su historia.</p>
+      <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"
+             fill="var(--accent)" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round">
+          <path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z"/>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"
+             fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4.5" fill="var(--accent)"/>
+          <line x1="12" y1="1.8" x2="12" y2="4.2"/><line x1="12" y1="19.8" x2="12" y2="22.2"/>
+          <line x1="1.8" y1="12" x2="4.2" y2="12"/><line x1="19.8" y1="12" x2="22.2" y2="12"/>
+          <line x1="4.6" y1="4.6" x2="6.3" y2="6.3"/><line x1="17.7" y1="17.7" x2="19.4" y2="19.4"/>
+          <line x1="4.6" y1="19.4" x2="6.3" y2="17.7"/><line x1="17.7" y1="6.3" x2="19.4" y2="4.6"/>
+        </svg>
+      </button>
+      <div class="collection-stats" id="collectionStats" aria-label="Resumen de la colección"></div>
+    </div>
+  </header>
+
+  <!-- ===== HERO: FIGURITA DESTACADA ===== -->
+  <section class="hero" id="hero" hidden>
+    <div class="hero-inner">
+      <div class="hero-media" id="heroMedia"></div>
+      <div class="hero-text">
+        <span class="hero-kicker">✨ Figurita del día</span>
+        <h2 class="hero-name" id="heroName"></h2>
+        <span class="hero-cat" id="heroCat"></span>
+        <p class="hero-desc" id="heroDesc"></p>
+        <div class="hero-actions">
+          <button class="hero-btn" id="heroView">Ver detalle</button>
+          <button class="hero-btn ghost" id="heroShuffle">🔀 Otra</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BARRA DE CONTROLES ===== -->
+  <section class="controls">
+    <div class="controls-inner">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="search" id="searchInput" placeholder="Buscar figurita..." aria-label="Buscar figurita" />
+        <button class="search-clear" id="searchClear" aria-label="Limpiar búsqueda" hidden>✕</button>
+      </div>
+      <label class="sort-box">
+        <span class="sort-label">Ordenar:</span>
+        <select id="sortSelect" aria-label="Ordenar figuritas">
+          <option value="default">Por defecto</option>
+          <option value="az">Nombre A → Z</option>
+          <option value="za">Nombre Z → A</option>
+          <option value="cat">Categoría</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="actions" role="toolbar" aria-label="Acciones">
+      <span class="stat-pill" id="countPill">0 figuritas</span>
+      <button class="action-btn fav-filter" id="favFilter" aria-pressed="false" title="Ver solo favoritas">⭐ Favoritas <span id="favCount">(0)</span></button>
+      <button class="action-btn" id="randomBtn" title="Abrir una figurita al azar">🎲 Sorpréndeme</button>
+      <button class="action-btn" id="groupToggle" aria-pressed="false" title="Agrupar por categoría">🗂️ Agrupar</button>
+      <button class="action-btn" id="statsToggle" aria-pressed="false" title="Ver estadísticas">📊 Estadísticas</button>
+      <button class="action-btn" id="addBtn" title="Añadir figurita">➕ Añadir</button>
+      <button class="action-btn" id="exportBtn" title="Exportar la colección">💾 Exportar</button>
+      <button class="action-btn" id="printBtn" title="Imprimir / guardar PDF">🖨️ Imprimir</button>
+      <button class="action-btn" id="densityBtn" title="Cambiar densidad de la cuadrícula">🔲 Densidad</button>
+      <button class="action-btn" id="helpBtn" title="Atajos de teclado">❓ Ayuda</button>
+    </div>
+
+    <!-- Panel de estadísticas / leyenda -->
+    <div class="stats-panel" id="statsPanel" hidden>
+      <h2 class="panel-title">📊 Estadísticas de la colección</h2>
+      <div class="stats-summary" id="statsSummary"></div>
+      <div class="stats-bars" id="statsBars"></div>
+    </div>
+
+    <div class="filters" id="filters" role="tablist" aria-label="Filtrar por categoría"></div>
+  </section>
+
+  <!-- ===== CATÁLOGO ===== -->
+  <main class="catalogo">
+    <div class="grid" id="grid"></div>
+    <div class="grouped" id="grouped" hidden></div>
+    <p class="empty-msg" id="emptyMsg" hidden>
+      <span class="empty-emoji">😶‍🌫️</span>
+      <span>No hay figuritas que coincidan</span>
+    </p>
+  </main>
+
+  <!-- ===== MODAL DETALLE ===== -->
+  <div class="modal-overlay" id="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalName">
+      <button class="modal-close" id="modalClose" aria-label="Cerrar">✕</button>
+      <div class="modal-media" id="modalMedia">
+        <button class="modal-nav prev" id="modalPrev" aria-label="Figurita anterior">‹</button>
+        <button class="modal-nav next" id="modalNext" aria-label="Figurita siguiente">›</button>
+        <button class="modal-fav" id="modalFav" aria-pressed="false" aria-label="Marcar como favorita">☆</button>
+      </div>
+      <div class="modal-body">
+        <span class="modal-cat" id="modalCat"></span>
+        <h2 class="modal-name" id="modalName"></h2>
+        <p class="modal-desc" id="modalDesc"></p>
+        <dl class="modal-specs" id="modalSpecs"></dl>
+        <div class="modal-actions">
+          <button class="modal-share" id="modalShare">🔗 Copiar enlace</button>
+          <button class="modal-edit" id="modalEdit" hidden>✏️ Editar</button>
+          <button class="modal-delete" id="modalDelete" hidden>🗑️ Eliminar</button>
+        </div>
+        <p class="modal-pos" id="modalPos"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL AÑADIR / EDITAR ===== -->
+  <div class="modal-overlay" id="addModal" hidden>
+    <div class="modal-card form-card" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+      <button class="modal-close" id="addClose" aria-label="Cerrar">✕</button>
+      <div class="modal-body">
+        <h2 class="modal-name" id="addTitle">➕ Añadir figurita</h2>
+        <form id="addForm" class="add-form">
+          <label>Nombre <input type="text" id="fNombre" required maxlength="40" /></label>
+          <label>Categoría
+            <select id="fCategoria" required></select>
+          </label>
+          <label>Emoji <input type="text" id="fEmoji" maxlength="4" placeholder="📦" /></label>
+          <label>Color <input type="color" id="fColor" value="#ffde59" /></label>
+          <label>Imagen (URL opcional) <input type="url" id="fImg" placeholder="https://..." /></label>
+          <label>Descripción <textarea id="fDesc" rows="3" maxlength="200"></textarea></label>
+          <div class="form-actions">
+            <button type="submit" class="form-save">Guardar</button>
+            <button type="button" class="form-cancel" id="addCancel">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL AYUDA ===== -->
+  <div class="modal-overlay" id="helpModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <button class="modal-close" id="helpClose" aria-label="Cerrar">✕</button>
+      <div class="modal-body">
+        <h2 class="modal-name" id="helpTitle">⌨️ Atajos de teclado</h2>
+        <ul class="help-list">
+          <li><kbd>/</kbd> Enfocar el buscador</li>
+          <li><kbd>F</kbd> Ver solo favoritas</li>
+          <li><kbd>G</kbd> Agrupar por categoría</li>
+          <li><kbd>R</kbd> Figurita al azar</li>
+          <li><kbd>←</kbd> <kbd>→</kbd> Navegar en el detalle</li>
+          <li><kbd>Esc</kbd> Cerrar ventanas</li>
+          <li><kbd>?</kbd> Mostrar esta ayuda</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== VOLVER ARRIBA ===== -->
+  <button class="to-top" id="toTop" aria-label="Volver arriba" hidden>↑</button>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <p>
+      <svg class="brick-inline" viewBox="0 0 48 48" role="img" aria-label="ladrillo LEGO 2x2">
+        <rect x="4" y="4" width="40" height="40" rx="4" fill="var(--accent)" stroke="#0a0a0a" stroke-width="4"/>
+        <circle cx="16.5" cy="16.5" r="6.3" fill="#ffffff" fill-opacity=".3" stroke="#0a0a0a" stroke-width="3.5"/>
+        <circle cx="31.5" cy="16.5" r="6.3" fill="#ffffff" fill-opacity=".3" stroke="#0a0a0a" stroke-width="3.5"/>
+        <circle cx="16.5" cy="31.5" r="6.3" fill="#ffffff" fill-opacity=".3" stroke="#0a0a0a" stroke-width="3.5"/>
+        <circle cx="31.5" cy="31.5" r="6.3" fill="#ffffff" fill-opacity=".3" stroke="#0a0a0a" stroke-width="3.5"/>
+      </svg>
+      Mi colección de figuritas, pieza por pieza — <span id="year"></span></p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

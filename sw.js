@@ -1,10 +1,11 @@
 /* Service Worker — Mis Figuritas (offline) */
-const CACHE = "figuritas-v8";
+const CACHE = "figuritas-v9";
 const CORE = [
   "./",
   "index.html",
   "css/styles.css",
   "js/icons.js",
+  "js/qr.js",
   "js/data.js",
   "js/main.js",
   "manifest.webmanifest",

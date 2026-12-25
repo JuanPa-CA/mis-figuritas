@@ -49,7 +49,6 @@
         <h1 class="logo-text">MIS<br />FIGURITAS</h1>
       </div>
       <p class="tagline" data-i18n="tagline">Mi colección personal de minifiguras — cada una con su historia.</p>
-      <button class="lang-toggle" id="langToggle" title="Español / English" aria-label="Cambiar idioma">ES</button>
       <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
         <svg class="icon-moon" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"
              fill="var(--accent)" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round">
@@ -143,6 +142,9 @@
           <button class="action-btn" id="viewToggle" aria-pressed="false" title="Vista mosaico"><svg class="ic" aria-hidden="true"><use href="#i-puzzle"/></svg><span data-i18n="masonry">Mosaico</span></button>
           <button class="action-btn" id="statsToggle" aria-pressed="false" title="Ver estadísticas"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><span data-i18n="stats">Estadísticas</span></button>
           <button class="action-btn" id="achBtn" title="Logros y medallas"><svg class="ic" aria-hidden="true"><use href="#i-medal"/></svg><span data-i18n="achievements">Logros</span></button>
+          <button class="action-btn" id="slideshowBtn" title="Modo presentación"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><span data-i18n="present">Presentación</span></button>
+          <button class="action-btn" id="tradeBtn" title="Repes para cambiar"><svg class="ic" aria-hidden="true"><use href="#i-swap"/></svg><span data-i18n="trade">Para cambiar</span></button>
+          <button class="action-btn" id="timelineBtn" title="Línea de tiempo"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span data-i18n="timeline">Línea de tiempo</span></button>
           <button class="action-btn" id="exportBtn" title="Exportar lista (TXT)"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg><span data-i18n="export">Exportar</span></button>
           <button class="action-btn" id="printBtn" title="Imprimir / guardar PDF"><svg class="ic" aria-hidden="true"><use href="#i-printer"/></svg><span data-i18n="print">Imprimir</span></button>
           <button class="action-btn" id="densityBtn" title="Cambiar densidad de la cuadrícula"><svg class="ic" aria-hidden="true"><use href="#i-density"/></svg><span data-i18n="density">Densidad</span></button>
@@ -169,10 +171,14 @@
         <button class="adv-chip" data-flag="nophoto" aria-pressed="false" data-i18n="noPhoto">Sin foto</button>
         <button class="adv-chip" data-flag="noted" aria-pressed="false" data-i18n="withNote">Con nota</button>
       </div>
+      <div class="adv-group adv-colors" id="colorGroup">
+        <span class="adv-label"><svg class="ic" aria-hidden="true"><use href="#i-droplet"/></svg><span data-i18n="colorLabel">Color:</span></span>
+      </div>
       <div class="adv-group adv-tags" id="tagCloud" hidden>
         <span class="adv-label" data-i18n="tags">Etiquetas:</span>
       </div>
       <p class="adv-hint" data-i18n="multiCatHint">Consejo: puedes seleccionar varias categorías a la vez.</p>
+      <p class="adv-hint" data-i18n="searchHint">En el buscador puedes usar: fav:si · wish:si · dup:si · cat:marvel · tag:regalo · color:azul · valor&gt;10</p>
     </div>
 
     <!-- Panel de estadísticas / leyenda -->
@@ -180,6 +186,9 @@
       <h2 class="panel-title"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><span data-i18n="statsTitle">Estadísticas de la colección</span></h2>
       <div class="stats-summary" id="statsSummary"></div>
       <div class="stats-bars" id="statsBars"></div>
+      <h3 class="stats-subtitle"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg><span data-i18n="ringsTitle">Progreso por categoría</span></h3>
+      <p class="stats-hint" data-i18n="ringsHint">Lo que tienes frente a lo que te falta (tus deseadas).</p>
+      <div class="stats-rings" id="statsRings"></div>
     </div>
   </section>
 
@@ -281,6 +290,14 @@
         <h2 class="modal-name" id="settingsTitle"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg><span data-i18n="settingsTitle">Ajustes</span></h2>
 
         <section class="set-section">
+          <h3 class="set-h"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span data-i18n="setLang">Idioma</span></h3>
+          <div class="set-row">
+            <span class="set-row-label" data-i18n="setLangLabel">Idioma de la interfaz</span>
+            <button class="lang-toggle" id="langToggle" title="Español / English" aria-label="Cambiar idioma">ES</button>
+          </div>
+        </section>
+
+        <section class="set-section">
           <h3 class="set-h"><svg class="ic" aria-hidden="true"><use href="#i-theatre"/></svg><span data-i18n="setTheme">Tema</span></h3>
           <div class="skin-picker" id="skinPicker"></div>
         </section>
@@ -312,7 +329,23 @@
             <button class="action-btn" id="exportJsonBtn"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="exportJson">Exportar JSON</span></button>
             <button class="action-btn" id="importJsonBtn"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg><span data-i18n="importJson">Importar JSON</span></button>
             <button class="action-btn" id="shareCollBtn"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><span data-i18n="shareColl">Compartir por enlace</span></button>
+            <button class="action-btn" id="qrBtn"><svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg><span data-i18n="qr">Código QR</span></button>
+            <button class="action-btn" id="posterBtn"><svg class="ic" aria-hidden="true"><use href="#i-poster"/></svg><span data-i18n="poster">Póster</span></button>
             <input type="file" id="importFile" accept="application/json,.json" hidden />
+          </div>
+        </section>
+
+        <section class="set-section">
+          <h3 class="set-h"><svg class="ic" aria-hidden="true"><use href="#i-contrast"/></svg><span data-i18n="setA11y">Accesibilidad</span></h3>
+          <label class="set-toggle"><input type="checkbox" id="contrastChk" /> <span data-i18n="setContrast">Alto contraste</span></label>
+          <div class="set-row">
+            <span class="set-row-label"><svg class="ic" aria-hidden="true"><use href="#i-textsize"/></svg><span data-i18n="setFontSize">Tamaño de texto</span></span>
+            <div class="fontsize-btns" id="fontSizeBtns" role="group" aria-label="Tamaño de texto">
+              <button type="button" data-size="small" data-i18n="fsSmall">Pequeño</button>
+              <button type="button" data-size="normal" data-i18n="fsNormal">Normal</button>
+              <button type="button" data-size="large" data-i18n="fsLarge">Grande</button>
+              <button type="button" data-size="xl" data-i18n="fsXl">Extra</button>
+            </div>
           </div>
         </section>
 
@@ -382,6 +415,62 @@
     </div>
   </div>
 
+  <!-- ===== MODAL REPES PARA CAMBIAR ===== -->
+  <div class="modal-overlay" id="tradeModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="tradeTitle">
+      <button class="modal-close" id="tradeClose" aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <div class="modal-body">
+        <h2 class="modal-name" id="tradeTitle"><svg class="ic" aria-hidden="true"><use href="#i-swap"/></svg><span data-i18n="tradeTitle">Repes para cambiar</span></h2>
+        <p class="set-desc" data-i18n="tradeHint">Tus figuras repetidas y cuántas te sobran para intercambiar.</p>
+        <p class="set-desc" id="tradeProgress"></p>
+        <div class="trade-grid" id="tradeGrid"></div>
+        <button class="action-btn" id="tradeCopy" hidden><svg class="ic" aria-hidden="true"><use href="#i-copies"/></svg><span data-i18n="tradeCopyBtn">Copiar lista</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL LÍNEA DE TIEMPO ===== -->
+  <div class="modal-overlay" id="timelineModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="timelineTitle">
+      <button class="modal-close" id="timelineClose" aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <div class="modal-body">
+        <h2 class="modal-name" id="timelineTitle"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span data-i18n="timelineTitle">Línea de tiempo</span></h2>
+        <div class="timeline-body" id="timelineBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL QR ===== -->
+  <div class="modal-overlay" id="qrModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+      <button class="modal-close" id="qrClose" aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <div class="modal-body qr-body">
+        <h2 class="modal-name" id="qrTitle"><svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg><span data-i18n="qrTitle">Código QR de tu colección</span></h2>
+        <p class="set-desc" data-i18n="qrDesc">Escanéalo para abrir tu colección en otro dispositivo.</p>
+        <div class="qr-frame"><canvas id="qrCanvas" width="256" height="256"></canvas></div>
+        <p class="set-desc qr-note" id="qrNote"></p>
+        <p class="qr-link" id="qrLink"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PRESENTACIÓN (SLIDESHOW) ===== -->
+  <div class="slideshow" id="slideshow" hidden>
+    <button class="slide-close" id="slideClose" aria-label="Salir"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <div class="slide-media" id="slideMedia"></div>
+    <div class="slide-info">
+      <span class="slide-cat" id="slideCat"></span>
+      <h2 class="slide-name" id="slideName"></h2>
+      <p class="slide-desc" id="slideDesc"></p>
+    </div>
+    <div class="slide-controls">
+      <button class="slide-btn" id="slidePrev" aria-label="Anterior"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+      <button class="slide-btn" id="slidePause" aria-label="Pausar"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg></button>
+      <button class="slide-btn" id="slideNext" aria-label="Siguiente"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+      <span class="slide-count" id="slideCount"></span>
+    </div>
+  </div>
+
   <!-- ===== VOLVER ARRIBA ===== -->
   <button class="to-top" id="toTop" aria-label="Volver arriba" hidden><svg class="ic" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
 
@@ -402,6 +491,7 @@
   <canvas id="shareCanvas" width="1080" height="1350" hidden></canvas>
 
   <script src="js/icons.js"></script>
+  <script src="js/qr.js"></script>
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
 </body>

@@ -169,8 +169,104 @@
   let autoColor = true;
   const domColorCache = {};
   const supportsVT = typeof document.startViewTransition === "function";
+  // v7
+  let colorFilter = new Set();     // familias de color activas
+  let slideTimer = null, slideIdx = 0, slidePaused = false;
 
   const catById = Object.fromEntries(CATEGORIAS.map((c) => [c.id, c]));
+
+  /* ================= v7: orden de categorías ================= */
+  const CATORDER_KEY = "fig-catorder";
+  let catOrder = [];
+  try { const a = JSON.parse(localStorage.getItem(CATORDER_KEY) || "[]"); catOrder = Array.isArray(a) ? a : []; } catch (_) { catOrder = []; }
+  function saveCatOrder() { try { localStorage.setItem(CATORDER_KEY, JSON.stringify(catOrder)); } catch (_) {} }
+  // Categorías (sin "todas") en el orden personalizado; las nuevas van al final.
+  function orderedCats() {
+    const real = CATEGORIAS.filter((c) => c.id !== "todas");
+    const rank = Object.fromEntries(catOrder.map((id, i) => [id, i]));
+    return real.slice().sort((a, b) => (rank[a.id] ?? 1e6) - (rank[b.id] ?? 1e6));
+  }
+  // Para los filtros: "todas" primero, luego el orden personalizado.
+  function catsForFilter() { return [CATEGORIAS.find((c) => c.id === "todas"), ...orderedCats()]; }
+
+  /* ================= v7: familias de color ================= */
+  const COLOR_BUCKETS = [
+    { id: "rojo",     label: "Rojo",     sw: "#ff4d4d" },
+    { id: "naranja",  label: "Naranja",  sw: "#ff9838" },
+    { id: "amarillo", label: "Amarillo", sw: "#ffd23f" },
+    { id: "verde",    label: "Verde",    sw: "#5bd46e" },
+    { id: "azul",     label: "Azul",     sw: "#35c4e8" },
+    { id: "morado",   label: "Morado",   sw: "#b15cff" },
+    { id: "rosa",     label: "Rosa",     sw: "#ff7ac0" },
+    { id: "neutro",   label: "Neutro",   sw: "#9aa0a6" },
+  ];
+  function hexToRgb(hex) {
+    const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(String(hex || "").trim());
+    if (!m) return null;
+    return [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)];
+  }
+  function colorBucket(hex) {
+    const rgb = hexToRgb(hex); if (!rgb) return "neutro";
+    const [r, g, b] = rgb.map((v) => v / 255);
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+    const l = (mx + mn) / 2;
+    if (d < 0.12 || l > 0.92 || l < 0.08) return "neutro";
+    let h = 0;
+    if (mx === r) h = ((g - b) / d) % 6;
+    else if (mx === g) h = (b - r) / d + 2;
+    else h = (r - g) / d + 4;
+    h *= 60; if (h < 0) h += 360;
+    if (h < 18 || h >= 330) return "rojo";
+    if (h < 45) return "naranja";
+    if (h < 70) return "amarillo";
+    if (h < 160) return "verde";
+    if (h < 250) return "azul";
+    if (h < 290) return "morado";
+    return "rosa";
+  }
+
+  /* ================= v7: búsqueda con operadores ================= */
+  // Soporta  fav:si  wish:no  dup:si  cat:marvel  tag:regalo  color:rojo  valor>10  valor<5
+  function parseQuery(raw) {
+    const ops = []; const words = [];
+    String(raw || "").trim().split(/\s+/).forEach((tok) => {
+      if (!tok) return;
+      let m;
+      if ((m = /^(fav|wish|dup|foto|nota):(si|sí|no|yes)$/i.exec(tok))) {
+        ops.push({ k: m[1].toLowerCase(), v: /^(si|sí|yes)$/i.test(m[2]) });
+      } else if ((m = /^(cat|tag|color):(.+)$/i.exec(tok))) {
+        ops.push({ k: m[1].toLowerCase(), v: norm(m[2]) });
+      } else if ((m = /^valor([<>]=?|:)(\d+(?:\.\d+)?)$/i.exec(tok))) {
+        ops.push({ k: "valor", op: m[1] === ":" ? ">=" : m[1], v: parseFloat(m[2]) });
+      } else {
+        words.push(tok);
+      }
+    });
+    return { text: norm(words.join(" ")), ops };
+  }
+  function matchOps(f, ops) {
+    return ops.every((o) => {
+      switch (o.k) {
+        case "fav":  return isFav(f.id) === o.v;
+        case "wish": return isWish(f.id) === o.v;
+        case "dup":  return (qtyOf(f.id) > 1) === o.v;
+        case "foto": return (!!f.img) === o.v;
+        case "nota": return (!!notesOf(f.id)) === o.v;
+        case "cat":  return norm(catLabel(f.categoria)).includes(o.v) || norm(f.categoria).includes(o.v);
+        case "tag":  return tagsOf(f.id).some((tg) => norm(tg).includes(o.v));
+        case "color": return colorBucket(f.color) === o.v || COLOR_BUCKETS.some((cb) => cb.id === o.v && colorBucket(f.color) === cb.id);
+        case "valor": {
+          const val = priceOf(f.id) || 0;
+          if (o.op === ">") return val > o.v;
+          if (o.op === "<") return val < o.v;
+          if (o.op === ">=") return val >= o.v;
+          if (o.op === "<=") return val <= o.v;
+          return val === o.v;
+        }
+        default: return true;
+      }
+    });
+  }
 
   /* ================= Idioma (i18n) ================= */
   const LANG_KEY = "fig-lang";
@@ -226,6 +322,7 @@
       compareTray: "Comparar:", compareGo: "Ver comparación", priceLabel: "Valor:", tagsLabel: "Etiquetas",
       tagPh: "Añadir etiqueta + Enter", extra: "Otros:", noPhoto: "Sin foto", withNote: "Con nota", tags: "Etiquetas:",
       setTheme: "Tema", setExtras: "Extras", setAutoColor: "Tematizar por el color de cada foto",
+      setLang: "Idioma", setLangLabel: "Idioma de la interfaz",
       setCursor: "Cursor de ladrillo", shareColl: "Compartir por enlace",
       skinDefault: "Clásico", skinRetro: "Retro", skinPastel: "Pastel", skinNeon: "Neón", skinMono: "Mono",
       specValue: "Valor", specTags: "Etiquetas",
@@ -233,6 +330,21 @@
       tAchUnlocked: "¡Logro desbloqueado!", micUnsupported: "Tu navegador no admite búsqueda por voz",
       cShareImport: "Este enlace contiene una colección. ¿Importarla y reemplazar la tuya?",
       value1: "Valor estimado", emptyArtHint: "",
+      present: "Presentación", trade: "Para cambiar", timeline: "Línea de tiempo",
+      ringsTitle: "Progreso por categoría", ringsHint: "Lo que tienes frente a lo que te falta (tus deseadas).",
+      colorLabel: "Color:", searchHint: "En el buscador puedes usar: fav:si · wish:si · dup:si · cat:marvel · tag:regalo · color:azul · valor>10",
+      color_rojo: "Rojo", color_naranja: "Naranja", color_amarillo: "Amarillo", color_verde: "Verde",
+      color_azul: "Azul", color_morado: "Morado", color_rosa: "Rosa", color_neutro: "Neutro",
+      specAdded: "Añadida el",
+      tradeTitle: "Repes para cambiar", tradeEmpty: "No tienes repetidas todavía. Marca cantidades mayores que 1.",
+      tradeHint: "Tus figuras repetidas y cuántas te sobran para intercambiar.", tradeCopyBtn: "Copiar lista", tTradeCopy: "Lista copiada",
+      timelineTitle: "Línea de tiempo", timelineEmpty: "Añade tus propias figuras para verlas aquí por fecha.",
+      setA11y: "Accesibilidad", setContrast: "Alto contraste", setFontSize: "Tamaño de texto",
+      fsSmall: "Pequeño", fsNormal: "Normal", fsLarge: "Grande", fsXl: "Extra",
+      setExport: "Exportar e imprimir", poster: "Póster", setPosterDesc: "Crea una imagen con todas las figuras visibles.",
+      qr: "Código QR", qrTitle: "Código QR de tu colección", qrDesc: "Escanéalo para abrir tu colección en otro dispositivo.",
+      qrTooLong: "El enlace de datos era muy largo; se muestra el QR del sitio.", qrError: "No se pudo generar el QR.",
+      tPoster: "Póster generado", tPosterWait: "Generando póster...",
       achList: {
         firstFav: ["", "Primer paso", "Marca tu primera favorita"],
         tenFav: ["", "Fan de verdad", "Ten 10 favoritas"],
@@ -296,6 +408,7 @@
       compareTray: "Compare:", compareGo: "See comparison", priceLabel: "Value:", tagsLabel: "Tags",
       tagPh: "Add tag + Enter", extra: "Other:", noPhoto: "No photo", withNote: "With note", tags: "Tags:",
       setTheme: "Theme", setExtras: "Extras", setAutoColor: "Theme by each photo's color",
+      setLang: "Language", setLangLabel: "Interface language",
       setCursor: "Brick cursor", shareColl: "Share via link",
       skinDefault: "Classic", skinRetro: "Retro", skinPastel: "Pastel", skinNeon: "Neon", skinMono: "Mono",
       specValue: "Value", specTags: "Tags",
@@ -303,6 +416,21 @@
       tAchUnlocked: "Achievement unlocked!", micUnsupported: "Your browser doesn't support voice search",
       cShareImport: "This link contains a collection. Import it and replace yours?",
       value1: "Estimated value", emptyArtHint: "",
+      present: "Slideshow", trade: "To trade", timeline: "Timeline",
+      ringsTitle: "Progress by category", ringsHint: "What you have vs what you're missing (your wishlist).",
+      colorLabel: "Color:", searchHint: "In the search box you can use: fav:yes · wish:yes · dup:yes · cat:marvel · tag:gift · color:blue · valor>10",
+      color_rojo: "Red", color_naranja: "Orange", color_amarillo: "Yellow", color_verde: "Green",
+      color_azul: "Blue", color_morado: "Purple", color_rosa: "Pink", color_neutro: "Neutral",
+      specAdded: "Added on",
+      tradeTitle: "Spares to trade", tradeEmpty: "You have no duplicates yet. Set quantities above 1.",
+      tradeHint: "Your duplicate figures and how many spares you have to trade.", tradeCopyBtn: "Copy list", tTradeCopy: "List copied",
+      timelineTitle: "Timeline", timelineEmpty: "Add your own figures to see them here by date.",
+      setA11y: "Accessibility", setContrast: "High contrast", setFontSize: "Text size",
+      fsSmall: "Small", fsNormal: "Normal", fsLarge: "Large", fsXl: "Extra",
+      setExport: "Export & print", poster: "Poster", setPosterDesc: "Create an image with all visible figures.",
+      qr: "QR code", qrTitle: "QR code of your collection", qrDesc: "Scan it to open your collection on another device.",
+      qrTooLong: "The data link was too long; showing the site QR instead.", qrError: "Could not generate the QR.",
+      tPoster: "Poster generated", tPosterWait: "Generating poster...",
       achList: {
         firstFav: ["", "First step", "Mark your first favorite"],
         tenFav: ["", "True fan", "Have 10 favorites"],
@@ -573,14 +701,28 @@
 
   /* ================= Filtros ================= */
   function renderFilters() {
-    filtersBox.innerHTML = CATEGORIAS.map((c) => {
+    filtersBox.innerHTML = catsForFilter().map((c) => {
       const selected = c.id === "todas" ? activeCats.size === 0 : activeCats.has(c.id);
       const count = c.id === "todas" ? ALL.length : ALL.filter((f) => f.categoria === c.id).length;
-      return `<button class="filter-btn" role="tab" data-cat="${c.id}" aria-selected="${selected}"
+      const drag = c.id === "todas" ? "" : ' draggable="true"';
+      return `<button class="filter-btn" role="tab" data-cat="${c.id}" aria-selected="${selected}"${drag}
                 style="background:${selected ? c.color : "var(--surface)"}">
                 ${catEmoji(c.id)} ${c.nombre} <span style="opacity:.6">(${count})</span>
               </button>`;
     }).join("");
+  }
+  function buildColorChips() {
+    const g = $("colorGroup"); if (!g) return;
+    const present = new Set(ALL.map((f) => colorBucket(f.color)));
+    g.querySelectorAll(".color-chip").forEach((n) => n.remove());
+    COLOR_BUCKETS.filter((cb) => present.has(cb.id)).forEach((cb) => {
+      const b = document.createElement("button");
+      b.className = "adv-chip color-chip";
+      b.dataset.color = cb.id;
+      b.setAttribute("aria-pressed", String(colorFilter.has(cb.id)));
+      b.innerHTML = `<span class="color-dot" style="background:${cb.sw}"></span>${t("color_" + cb.id)}`;
+      g.appendChild(b);
+    });
   }
   function updateCatLabel() {
     if (!catBtnLabel) return;
@@ -610,7 +752,8 @@
     return FIGURITAS.indexOf(f); // 0..n-1 para las de serie
   }
   function computeList() {
-    const q = norm(query.trim());
+    const parsed = parseQuery(query);
+    const q = parsed.text;
     let list = ALL.filter((f) => {
       const okCat = activeCats.size === 0 || activeCats.has(f.categoria);
       const okFav = !favOnly || isFav(f.id);
@@ -620,15 +763,17 @@
       const okOri = !originFilter || f.origen === originFilter;
       const okNoPhoto = !flagNoPhoto || !f.img;
       const okNoted = !flagNoted || !!notesOf(f.id);
+      const okColor = colorFilter.size === 0 || colorFilter.has(colorBucket(f.color));
       const ft = tagsOf(f.id);
       const okTags = tagFilter.size === 0 || [...tagFilter].every((tg) => ft.includes(tg));
+      const okOps = parsed.ops.length === 0 || matchOps(f, parsed.ops);
       const okQ = !q ||
         norm(f.nombre).includes(q) ||
         norm(catLabel(f.categoria)).includes(q) ||
         norm(f.origen || "").includes(q) ||
         norm(f.desc || "").includes(q) ||
         tagsOf(f.id).some((tg) => norm(tg).includes(q));
-      return okCat && okFav && okWish && okDup && okRar && okOri && okNoPhoto && okNoted && okTags && okQ;
+      return okCat && okFav && okWish && okDup && okRar && okOri && okNoPhoto && okNoted && okColor && okTags && okOps && okQ;
     });
     if (sortMode === "az") list.sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
     else if (sortMode === "za") list.sort((a, b) => b.nombre.localeCompare(a.nombre, "es"));
@@ -693,7 +838,7 @@
 
     if (groupView) {
       grid.hidden = true; grouped.hidden = false; grid.innerHTML = "";
-      const cats = CATEGORIAS.filter((c) => c.id !== "todas" && currentList.some((f) => f.categoria === c.id));
+      const cats = orderedCats().filter((c) => currentList.some((f) => f.categoria === c.id));
       grouped.innerHTML = cats.map((c) => {
         const items = currentList.filter((f) => f.categoria === c.id);
         return `<section class="group-section">
@@ -741,7 +886,7 @@
   function renderStats() {
     const total = ALL.length;
     const favs = ALL.filter((f) => isFav(f.id)).length;
-    const used = CATEGORIAS.filter((c) => c.id !== "todas" && ALL.some((f) => f.categoria === c.id));
+    const used = orderedCats().filter((c) => ALL.some((f) => f.categoria === c.id));
     const counts = used.map((c) => ({ c, n: ALL.filter((f) => f.categoria === c.id).length }));
     const max = Math.max(1, ...counts.map((x) => x.n));
     const totalValue = ALL.reduce((s, f) => s + priceOf(f.id) * qtyOf(f.id), 0);
@@ -760,6 +905,30 @@
           <span class="bar-val">${n}</span>
         </div>`).join("");
     requestAnimationFrame(() => statsBars.querySelectorAll(".bar-fill").forEach((f) => { f.style.width = f.dataset.w + "%"; }));
+    renderRings(used);
+  }
+  // Anillos: lo que tienes vs lo que te falta (deseadas) por categoría.
+  function renderRings(used) {
+    const statsRings = $("statsRings");
+    if (!statsRings) return;
+    const C = 2 * Math.PI * 20; // circunferencia (r=20)
+    statsRings.innerHTML = used.map((c) => {
+      const owned = ALL.filter((f) => f.categoria === c.id).length;
+      const wished = ALL.filter((f) => f.categoria === c.id && isWish(f.id)).length;
+      const totalCat = owned + wished;
+      const pct = totalCat ? owned / totalCat : 1;
+      const dash = (C * pct).toFixed(1);
+      return `<div class="ring-cell" title="${escapeAttr(c.nombre)}">
+        <svg class="ring" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="20" fill="none" stroke="var(--border-soft,#0001)" stroke-width="6"/>
+          <circle cx="24" cy="24" r="20" fill="none" stroke="${c.color}" stroke-width="6" stroke-linecap="round"
+            stroke-dasharray="${dash} ${(C - dash).toFixed(1)}" transform="rotate(-90 24 24)" class="ring-arc"/>
+        </svg>
+        <span class="ring-ico">${ic(catIcon(c.id))}</span>
+        <span class="ring-n">${owned}${wished ? `<i>+${wished}</i>` : ""}</span>
+        <span class="ring-label">${escapeAttr(c.nombre)}</span>
+      </div>`;
+    }).join("");
   }
 
   /* ================= Hero ================= */
@@ -808,6 +977,7 @@
     if (priceOf(fig.id)) specs.push([t("specValue"), priceOf(fig.id).toLocaleString(lang) + (priceOf(fig.id) ? " × " + q : "")]);
     if (tagsOf(fig.id).length) specs.push([t("specTags"), tagsOf(fig.id).join(", ")]);
     if (fig.custom) specs.push([t("specTipo"), t("tipoMia")]);
+    if (fig.added) specs.push([t("specAdded"), new Date(fig.added).toLocaleDateString(lang, { year: "numeric", month: "long", day: "numeric" })]);
     modalSpecs.innerHTML = specs.map(([k, v]) => `<dt>${escapeAttr(k)}</dt><dd>${escapeAttr(v)}</dd>`).join("");
     // Color automático por foto + view transition name
     const mimg = modalMedia.querySelector("img");
@@ -941,7 +1111,7 @@
     ctx.fillText(name, W / 2, box.y + box.h + 130);
     // categoría
     ctx.font = "700 46px 'Space Grotesk', system-ui, sans-serif";
-    ctx.fillText(`${catEmoji(fig.categoria)} ${catLabel(fig.categoria).toUpperCase()}`, W / 2, box.y + box.h + 200);
+    ctx.fillText(catLabel(fig.categoria).toUpperCase(), W / 2, box.y + box.h + 200);
     // firma
     ctx.font = "700 36px 'Space Grotesk', system-ui, sans-serif"; ctx.globalAlpha = .6;
     ctx.fillText("MISFIGURITAS", W / 2, H - pad - 34); ctx.globalAlpha = 1;
@@ -963,7 +1133,7 @@
   /* ================= Añadir / editar ================= */
   function fillCategorySelect() {
     const sel = $("fCategoria");
-    sel.innerHTML = CATEGORIAS.filter((c) => c.id !== "todas")
+    sel.innerHTML = orderedCats()
       .map((c) => `<option value="${c.id}">${c.nombre}</option>`).join("");
   }
   function setPreview(src) {
@@ -1013,10 +1183,11 @@
       if (f) Object.assign(f, data);
     } else {
       data.id = "custom-" + Date.now();
+      data.added = Date.now();
       customFigs.push(data);
     }
     saveCustom();
-    renderFilters(); renderOrigins(); updateCollectionStats(); if (!statsPanel.hidden) renderStats();
+    renderFilters(); renderOrigins(); buildColorChips(); updateCollectionStats(); if (!statsPanel.hidden) renderStats();
     render();
     toast(wasEditing ? t("tEdit") : t("tAdd"));
     // meta alcanzada al añadir
@@ -1032,7 +1203,7 @@
     delete metaMap[id]; saveMeta();
     saveCustom();
     closeModal();
-    renderFilters(); renderOrigins(); updateCollectionStats(); if (!statsPanel.hidden) renderStats();
+    renderFilters(); renderOrigins(); buildColorChips(); updateCollectionStats(); if (!statsPanel.hidden) renderStats();
     render();
   }
 
@@ -1102,7 +1273,7 @@
       masonry = (s.view === "masonry"); viewToggle.setAttribute("aria-pressed", String(masonry));
       applyAccent(accent); applySkin(skin); if (s.autocolor != null) applyAutoColor(s.autocolor); if (s.cursor != null) applyCursor(s.cursor);
       applyLang(); buildAccentSwatches(); buildSkinPicker(); goalInput.value = goal;
-      renderFilters(); renderOrigins(); updateCollectionStats(true); renderHero(dayFeatured()); render();
+      renderFilters(); renderOrigins(); buildColorChips(); updateCollectionStats(true); renderHero(dayFeatured()); render();
       toast(t("tImport"));
     };
     reader.readAsText(file);
@@ -1221,6 +1392,44 @@
       tChip.setAttribute("aria-pressed", String(tagFilter.has(tg)));
       render(); return;
     }
+    const cChip = e.target.closest(".color-chip");
+    if (cChip) {
+      const col = cChip.dataset.color;
+      colorFilter.has(col) ? colorFilter.delete(col) : colorFilter.add(col);
+      cChip.setAttribute("aria-pressed", String(colorFilter.has(col)));
+      render(); return;
+    }
+  });
+
+  /* ================= v7: reordenar categorías (drag) ================= */
+  let dragCat = null;
+  filtersBox.addEventListener("dragstart", (e) => {
+    const b = e.target.closest(".filter-btn[draggable='true']");
+    if (!b) return;
+    dragCat = b.dataset.cat; b.classList.add("dragging");
+    try { e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", dragCat); } catch (_) {}
+  });
+  filtersBox.addEventListener("dragover", (e) => {
+    if (!dragCat) return;
+    const over = e.target.closest(".filter-btn[draggable='true']");
+    if (!over || over.dataset.cat === dragCat) return;
+    e.preventDefault();
+  });
+  filtersBox.addEventListener("drop", (e) => {
+    if (!dragCat) return;
+    const over = e.target.closest(".filter-btn[draggable='true']");
+    if (!over || over.dataset.cat === dragCat) return;
+    e.preventDefault();
+    const ids = orderedCats().map((c) => c.id);
+    const from = ids.indexOf(dragCat), to = ids.indexOf(over.dataset.cat);
+    if (from < 0 || to < 0) return;
+    ids.splice(to, 0, ids.splice(from, 1)[0]);
+    catOrder = ids; saveCatOrder();
+    renderFilters(); renderOrigins(); fillCategorySelect(); if (!statsPanel.hidden) renderStats();
+  });
+  filtersBox.addEventListener("dragend", () => {
+    dragCat = null;
+    filtersBox.querySelectorAll(".dragging").forEach((n) => n.classList.remove("dragging"));
   });
   originSelect.addEventListener("change", () => { originFilter = originSelect.value; render(); });
 
@@ -1374,7 +1583,7 @@
   langToggle.addEventListener("click", () => {
     lang = lang === "es" ? "en" : "es";
     try { localStorage.setItem(LANG_KEY, lang); } catch (_) {}
-    applyLang(); renderFilters(); renderOrigins(); buildSkinPicker();
+    applyLang(); renderFilters(); renderOrigins(); buildColorChips(); buildSkinPicker();
     updateCollectionStats(); if (!statsPanel.hidden) renderStats();
     renderHero(dayFeatured()); render();
   });
@@ -1420,8 +1629,19 @@
   /* ================= Teclado global ================= */
   document.addEventListener("keydown", (e) => {
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement && document.activeElement.tagName);
+    const slideOpen = $("slideshow") && !$("slideshow").hidden;
+    if (slideOpen) {
+      if (e.key === "Escape") return stopSlideshow();
+      if (e.key === "ArrowLeft") { showSlide(slideIdx - 1); scheduleSlide(); return; }
+      if (e.key === "ArrowRight") { showSlide(slideIdx + 1); scheduleSlide(); return; }
+      if (e.key === " ") { e.preventDefault(); setSlidePause(!slidePaused); return; }
+      return;
+    }
     if (e.key === "Escape") {
       if (anyDropdownOpen()) { closeDropdowns(); return; }
+      if ($("qrModal") && !$("qrModal").hidden) return closeQR();
+      if ($("tradeModal") && !$("tradeModal").hidden) return closeTrade();
+      if ($("timelineModal") && !$("timelineModal").hidden) return closeTimeline();
       if (!compareModal.hidden) { compareModal.hidden = true; document.body.style.overflow = ""; return; }
       if (!modal.hidden) return closeModal();
       if (!addModal.hidden) return closeAdd();
@@ -1824,6 +2044,197 @@
   cursorChk.addEventListener("change", () => applyCursor(cursorChk.checked));
   shareCollBtn.addEventListener("click", shareCollection);
 
+  /* ================= v7: Modo presentación (slideshow) ================= */
+  function slideList() { return (currentList && currentList.length) ? currentList : ALL; }
+  function showSlide(i) {
+    const list = slideList(); if (!list.length) return;
+    slideIdx = (i % list.length + list.length) % list.length;
+    const f = list[slideIdx];
+    const sm = $("slideMedia");
+    sm.innerHTML = mediaHTML(f); wireImages(sm);
+    $("slideName").textContent = f.nombre;
+    const sc = $("slideCat");
+    sc.innerHTML = `${catEmoji(f.categoria)} ${escapeAttr(catLabel(f.categoria))}`;
+    sc.style.background = catColor(f.categoria);
+    $("slideDesc").textContent = f.desc || "";
+    $("slideCount").textContent = `${slideIdx + 1} / ${list.length}`;
+    $("slideshow").style.setProperty("--theme", catColor(f.categoria));
+  }
+  function scheduleSlide() { clearTimeout(slideTimer); slideTimer = setTimeout(() => { if (!slidePaused) showSlide(slideIdx + 1); scheduleSlide(); }, 3800); }
+  function setSlidePause(p) {
+    slidePaused = p;
+    const b = $("slidePause");
+    if (b) { b.innerHTML = ic(p ? "play" : "pause"); b.setAttribute("aria-label", p ? "Reanudar" : "Pausar"); }
+  }
+  function startSlideshow() {
+    if (!slideList().length) return;
+    slideIdx = 0; showSlide(0); setSlidePause(false);
+    $("slideshow").hidden = false; document.body.style.overflow = "hidden";
+    scheduleSlide();
+    try { const el = $("slideshow"); if (el.requestFullscreen) el.requestFullscreen().catch(() => {}); } catch (_) {}
+  }
+  function stopSlideshow() {
+    clearTimeout(slideTimer); slideTimer = null;
+    $("slideshow").hidden = true; document.body.style.overflow = "";
+    try { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (_) {}
+  }
+  if ($("slideshowBtn")) $("slideshowBtn").addEventListener("click", startSlideshow);
+  if ($("slidePrev")) $("slidePrev").addEventListener("click", () => { showSlide(slideIdx - 1); scheduleSlide(); });
+  if ($("slideNext")) $("slideNext").addEventListener("click", () => { showSlide(slideIdx + 1); scheduleSlide(); });
+  if ($("slidePause")) $("slidePause").addEventListener("click", () => setSlidePause(!slidePaused));
+  if ($("slideClose")) $("slideClose").addEventListener("click", stopSlideshow);
+
+  /* ================= v7: Póster / collage ================= */
+  async function exportPoster() {
+    const list = slideList().slice();
+    if (!list.length) { toast(t("empty")); return; }
+    toast(t("tPosterWait"));
+    const n = list.length;
+    const cols = n <= 4 ? 2 : n <= 9 ? 3 : n <= 16 ? 4 : n <= 36 ? 6 : 7;
+    const rows = Math.ceil(n / cols);
+    const cell = 260, gap = 18, pad = 60, headH = 160;
+    const W = pad * 2 + cols * cell + (cols - 1) * gap;
+    const H = pad + headH + rows * cell + (rows - 1) * gap + pad;
+    const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    const ctx = cv.getContext("2d");
+    ctx.fillStyle = "#ffde59"; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#0a0a0a"; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    ctx.font = "900 78px 'Archivo Black', system-ui, sans-serif"; ctx.fillText("MIS FIGURITAS", pad, pad + 74);
+    ctx.font = "700 36px 'Space Grotesk', system-ui, sans-serif"; ctx.fillText(`${n} ${unit(n)}`, pad, pad + 122);
+    for (let i = 0; i < n; i++) {
+      const f = list[i], r = Math.floor(i / cols), c = i % cols;
+      const x = pad + c * (cell + gap), y = pad + headH + r * (cell + gap);
+      ctx.fillStyle = catColor(f.categoria); roundRect(ctx, x, y, cell, cell, 22); ctx.fill();
+      ctx.lineWidth = 6; ctx.strokeStyle = "#0a0a0a"; ctx.stroke();
+      if (f.img) {
+        try {
+          const im = await loadImg(f.img);
+          const inner = cell - 24, ar = im.width / im.height;
+          let dw = inner, dh = inner;
+          if (ar > 1) dh = inner / ar; else dw = inner * ar;
+          ctx.save(); roundRect(ctx, x + 12, y + 12, inner, inner, 14); ctx.clip();
+          ctx.drawImage(im, x + 12 + (inner - dw) / 2, y + 12 + (inner - dh) / 2, dw, dh); ctx.restore();
+        } catch (_) {}
+      } else {
+        ctx.fillStyle = "#0a0a0a"; ctx.textAlign = "center";
+        ctx.font = "900 92px 'Archivo Black', system-ui, sans-serif";
+        ctx.fillText((f.nombre || "?").slice(0, 1).toUpperCase(), x + cell / 2, y + cell / 2 + 30);
+        ctx.textAlign = "left";
+      }
+    }
+    cv.toBlob((blob) => {
+      if (!blob) return;
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = "misfiguritas-poster.png";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      toast(t("tPoster"));
+    }, "image/png");
+  }
+  if ($("posterBtn")) $("posterBtn").addEventListener("click", exportPoster);
+
+  /* ================= v7: Repes para cambiar ================= */
+  function tradeItems() { return ALL.filter((f) => qtyOf(f.id) > 1).map((f) => ({ f, spare: qtyOf(f.id) - 1 })); }
+  function renderTrade() {
+    const items = tradeItems();
+    const totalSpare = items.reduce((s, x) => s + x.spare, 0);
+    $("tradeProgress").textContent = items.length
+      ? (lang === "es" ? `${items.length} figuras · ${totalSpare} para cambiar` : `${items.length} figures · ${totalSpare} to trade`)
+      : t("tradeEmpty");
+    $("tradeGrid").innerHTML = items.map(({ f, spare }) =>
+      `<button class="trade-row" data-id="${escapeAttr(f.id)}">
+        <span class="trade-thumb" style="background:${catColor(f.categoria)}">${f.img ? `<img src="${escapeAttr(f.img)}" alt="" loading="lazy">` : ic(catIcon(f.categoria))}</span>
+        <span class="trade-name">${escapeAttr(f.nombre)}</span>
+        <span class="trade-spare">×${spare}</span>
+      </button>`).join("");
+    $("tradeCopy").hidden = items.length === 0;
+  }
+  function openTrade() { renderTrade(); $("tradeModal").hidden = false; document.body.style.overflow = "hidden"; $("tradeClose").focus(); }
+  function closeTrade() { $("tradeModal").hidden = true; document.body.style.overflow = ""; }
+  async function copyTrade() {
+    const items = tradeItems(); if (!items.length) return;
+    const text = (lang === "es" ? "Repes para cambiar:\n" : "Spares to trade:\n") +
+      items.map(({ f, spare }) => `- ${f.nombre} x${spare}`).join("\n");
+    try { await navigator.clipboard.writeText(text); toast(t("tTradeCopy")); } catch (_) {}
+  }
+  if ($("tradeBtn")) $("tradeBtn").addEventListener("click", openTrade);
+  if ($("tradeClose")) $("tradeClose").addEventListener("click", closeTrade);
+  if ($("tradeModal")) $("tradeModal").addEventListener("click", (e) => {
+    if (e.target === $("tradeModal")) return closeTrade();
+    const row = e.target.closest(".trade-row");
+    if (row) { closeTrade(); const f = byId(row.dataset.id); if (f) openModal(f); }
+  });
+  if ($("tradeCopy")) $("tradeCopy").addEventListener("click", copyTrade);
+
+  /* ================= v7: Línea de tiempo ================= */
+  function renderTimeline() {
+    const dated = ALL.filter((f) => f.added).sort((a, b) => b.added - a.added);
+    const body = $("timelineBody");
+    if (!dated.length) { body.innerHTML = `<p class="set-desc">${escapeAttr(t("timelineEmpty"))}</p>`; return; }
+    const groups = {};
+    dated.forEach((f) => {
+      const key = new Date(f.added).toLocaleDateString(lang, { year: "numeric", month: "long" });
+      (groups[key] = groups[key] || []).push(f);
+    });
+    body.innerHTML = Object.entries(groups).map(([k, figs]) => `
+      <div class="tl-group">
+        <h4 class="tl-month">${escapeAttr(k)}</h4>
+        ${figs.map((f) => `<button class="tl-item" data-id="${escapeAttr(f.id)}">
+          <span class="tl-dot" style="background:${catColor(f.categoria)}"></span>
+          <span class="tl-thumb">${f.img ? `<img src="${escapeAttr(f.img)}" alt="" loading="lazy">` : ic(catIcon(f.categoria))}</span>
+          <span class="tl-name">${escapeAttr(f.nombre)}</span>
+          <span class="tl-date">${new Date(f.added).toLocaleDateString(lang, { day: "numeric", month: "short" })}</span>
+        </button>`).join("")}
+      </div>`).join("");
+  }
+  function openTimeline() { renderTimeline(); $("timelineModal").hidden = false; document.body.style.overflow = "hidden"; $("timelineClose").focus(); }
+  function closeTimeline() { $("timelineModal").hidden = true; document.body.style.overflow = ""; }
+  if ($("timelineBtn")) $("timelineBtn").addEventListener("click", openTimeline);
+  if ($("timelineClose")) $("timelineClose").addEventListener("click", closeTimeline);
+  if ($("timelineModal")) $("timelineModal").addEventListener("click", (e) => {
+    if (e.target === $("timelineModal")) return closeTimeline();
+    const it = e.target.closest(".tl-item");
+    if (it) { closeTimeline(); const f = byId(it.dataset.id); if (f) openModal(f); }
+  });
+
+  /* ================= v7: Accesibilidad ================= */
+  const CONTRAST_KEY = "fig-contrast", FONT_KEY = "fig-fontsize";
+  let highContrast = false, fontSize = "normal";
+  try { highContrast = localStorage.getItem(CONTRAST_KEY) === "1"; } catch (_) {}
+  try { fontSize = localStorage.getItem(FONT_KEY) || "normal"; } catch (_) {}
+  function applyContrast(on) {
+    highContrast = !!on;
+    if (highContrast) document.documentElement.setAttribute("data-contrast", "high");
+    else document.documentElement.removeAttribute("data-contrast");
+    const chk = $("contrastChk"); if (chk) chk.checked = highContrast;
+    try { localStorage.setItem(CONTRAST_KEY, highContrast ? "1" : "0"); } catch (_) {}
+  }
+  const FONT_SIZES = ["small", "normal", "large", "xl"];
+  function applyFontSize(sz) {
+    fontSize = FONT_SIZES.includes(sz) ? sz : "normal";
+    document.documentElement.setAttribute("data-fontsize", fontSize);
+    try { localStorage.setItem(FONT_KEY, fontSize); } catch (_) {}
+    const box = $("fontSizeBtns");
+    if (box) box.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.size === fontSize)));
+  }
+  if ($("contrastChk")) $("contrastChk").addEventListener("change", (e) => applyContrast(e.target.checked));
+  if ($("fontSizeBtns")) $("fontSizeBtns").addEventListener("click", (e) => { const b = e.target.closest("button[data-size]"); if (b) applyFontSize(b.dataset.size); });
+
+  /* ================= v7: QR del enlace ================= */
+  function openQR() {
+    const cv = $("qrCanvas");
+    let link = buildShareLink(), note = "";
+    let ok = (typeof window.qrToCanvas === "function") && window.qrToCanvas(link, cv, 7);
+    if (!ok) { link = location.origin + location.pathname; ok = (typeof window.qrToCanvas === "function") && window.qrToCanvas(link, cv, 7); note = t("qrTooLong"); }
+    $("qrNote").textContent = ok ? note : t("qrError");
+    $("qrLink").textContent = link.length > 64 ? link.slice(0, 62) + "…" : link;
+    $("qrModal").hidden = false; document.body.style.overflow = "hidden"; $("qrClose").focus();
+  }
+  function closeQR() { $("qrModal").hidden = true; document.body.style.overflow = ""; }
+  if ($("qrBtn")) $("qrBtn").addEventListener("click", openQR);
+  if ($("qrClose")) $("qrClose").addEventListener("click", closeQR);
+  if ($("qrModal")) $("qrModal").addEventListener("click", (e) => { if (e.target === $("qrModal")) closeQR(); });
+
   /* ================= Init ================= */
   let savedTheme = "light";
   try { savedTheme = localStorage.getItem("fig-theme") || "light"; } catch (_) {}
@@ -1842,6 +2253,8 @@
   applySkin(skin);
   applyAutoColor(autoColor);
   applyCursor(brickCursor);
+  applyContrast(highContrast);
+  applyFontSize(fontSize);
   buildSkinPicker();
   buildParallax();
   checkAch(true);                // sella los logros ya cumplidos sin avisar
@@ -1850,6 +2263,7 @@
   fillCategorySelect();
   renderFilters();
   renderOrigins();
+  buildColorChips();
   updateCollectionStats(true);
   renderHero(dayFeatured());
   render();

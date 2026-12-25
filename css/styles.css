@@ -1813,3 +1813,73 @@ body.no-grid-anim .card { animation: none; }
 @media (hover: none) {
   .card-shine { display: none; }
 }
+
+/* ============================================================
+   v13: PULIDO PREMIUM DE TARJETAS
+   Profundidad en la foto, divisor de acento por categoría,
+   nombre más presente y CTA con chevron que se desliza.
+   ============================================================ */
+
+/* Degradado inferior sutil sobre la foto: da profundidad y hace
+   legible la pastilla de categoría sobre cualquier imagen. */
+.card-media::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 42%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(0,0,0,.38), rgba(0,0,0,0) 85%);
+}
+/* Las superposiciones deben quedar por encima del degradado. */
+.card-tag,
+.card-wish-badge,
+.card-dup-badge { z-index: 2; }
+
+/* Línea de acento en el color de la categoría entre foto e info. */
+.card-media {
+  border-bottom: 3px solid var(--cat);
+  background: var(--lego-stud);
+}
+
+/* La pastilla de categoría: tipografía un punto más contenida y
+   un leve halo oscuro que la asienta sobre la foto. */
+.card-tag {
+  font-size: .62rem;
+  text-shadow: 0 1px 0 rgba(0,0,0,.18);
+}
+
+/* Nombre con algo más de presencia. */
+.card-name {
+  font-size: 1.16rem;
+  letter-spacing: -.4px;
+}
+
+/* CTA con chevron que avanza al pasar el cursor. */
+.card-cta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+}
+.card-cta::after {
+  content: "\203A"; /* › */
+  font-weight: 900;
+  font-size: 1.15em;
+  line-height: 1;
+  transform: translateX(0);
+  transition: transform .18s var(--bounce, cubic-bezier(.34,1.56,.64,1));
+}
+.card:hover .card-cta::after { transform: translateX(5px); }
+
+/* La estrella de favorita gana un fondo definido para destacar
+   sobre fotos claras. */
+.card-fav {
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card:hover .card-cta::after { transform: none; }
+}

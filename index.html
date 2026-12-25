@@ -46,7 +46,8 @@
         </span>
         <h1 class="logo-text">MIS<br />FIGURITAS</h1>
       </div>
-      <p class="tagline">Mi colección personal de minifiguras — cada una con su historia.</p>
+      <p class="tagline" data-i18n="tagline">Mi colección personal de minifiguras — cada una con su historia.</p>
+      <button class="lang-toggle" id="langToggle" title="Español / English" aria-label="Cambiar idioma">ES</button>
       <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
         <svg class="icon-moon" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"
              fill="var(--accent)" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round">
@@ -62,6 +63,10 @@
         </svg>
       </button>
       <div class="collection-stats" id="collectionStats" aria-label="Resumen de la colección"></div>
+      <div class="goal-wrap" id="goalWrap" aria-label="Progreso de la colección">
+        <div class="goal-track"><div class="goal-fill" id="goalFill"></div></div>
+        <span class="goal-label" id="goalLabel"></span>
+      </div>
     </div>
   </header>
 
@@ -70,13 +75,13 @@
     <div class="hero-inner">
       <div class="hero-media" id="heroMedia"></div>
       <div class="hero-text">
-        <span class="hero-kicker">✨ Figurita del día</span>
+        <span class="hero-kicker" data-i18n="heroKicker">✨ Figurita del día</span>
         <h2 class="hero-name" id="heroName"></h2>
         <span class="hero-cat" id="heroCat"></span>
         <p class="hero-desc" id="heroDesc"></p>
         <div class="hero-actions">
-          <button class="hero-btn" id="heroView">Ver detalle</button>
-          <button class="hero-btn ghost" id="heroShuffle">🔀 Otra</button>
+          <button class="hero-btn" id="heroView" data-i18n="heroView">Ver detalle</button>
+          <button class="hero-btn ghost" id="heroShuffle" data-i18n="heroShuffle">🔀 Otra</button>
         </div>
       </div>
     </div>
@@ -87,36 +92,57 @@
     <div class="controls-inner">
       <div class="search-box">
         <span class="search-icon">🔍</span>
-        <input type="search" id="searchInput" placeholder="Buscar figurita..." aria-label="Buscar figurita" />
+        <input type="search" id="searchInput" placeholder="Buscar figurita..." data-i18n-ph="search" aria-label="Buscar figurita" />
         <button class="search-clear" id="searchClear" aria-label="Limpiar búsqueda" hidden>✕</button>
       </div>
       <label class="sort-box">
-        <span class="sort-label">Ordenar:</span>
+        <span class="sort-label" data-i18n="sort">Ordenar:</span>
         <select id="sortSelect" aria-label="Ordenar figuritas">
-          <option value="default">Por defecto</option>
+          <option value="default" data-i18n="sortDefault">Por defecto</option>
+          <option value="recent" data-i18n="sortRecent">Recién añadidas</option>
           <option value="az">Nombre A → Z</option>
           <option value="za">Nombre Z → A</option>
-          <option value="cat">Categoría</option>
+          <option value="cat" data-i18n="sortCat">Categoría</option>
         </select>
       </label>
     </div>
 
     <div class="actions" role="toolbar" aria-label="Acciones">
       <span class="stat-pill" id="countPill">0 figuritas</span>
-      <button class="action-btn fav-filter" id="favFilter" aria-pressed="false" title="Ver solo favoritas">⭐ Favoritas <span id="favCount">(0)</span></button>
-      <button class="action-btn" id="randomBtn" title="Abrir una figurita al azar">🎲 Sorpréndeme</button>
-      <button class="action-btn" id="groupToggle" aria-pressed="false" title="Agrupar por categoría">🗂️ Agrupar</button>
-      <button class="action-btn" id="statsToggle" aria-pressed="false" title="Ver estadísticas">📊 Estadísticas</button>
-      <button class="action-btn" id="addBtn" title="Añadir figurita">➕ Añadir</button>
-      <button class="action-btn" id="exportBtn" title="Exportar la colección">💾 Exportar</button>
-      <button class="action-btn" id="printBtn" title="Imprimir / guardar PDF">🖨️ Imprimir</button>
-      <button class="action-btn" id="densityBtn" title="Cambiar densidad de la cuadrícula">🔲 Densidad</button>
-      <button class="action-btn" id="helpBtn" title="Atajos de teclado">❓ Ayuda</button>
+      <button class="action-btn fav-filter" id="favFilter" aria-pressed="false" title="Ver solo favoritas"><span data-i18n="favs">⭐ Favoritas</span> <span id="favCount">(0)</span></button>
+      <button class="action-btn" id="wishFilter" aria-pressed="false" title="Ver solo deseadas"><span data-i18n="wish">💜 Deseadas</span> <span id="wishCount">(0)</span></button>
+      <button class="action-btn" id="dupFilter" aria-pressed="false" title="Ver solo repetidas" data-i18n="dups">📑 Repetidas</button>
+      <button class="action-btn" id="advBtn" aria-pressed="false" title="Filtros avanzados" data-i18n="advFilters">🎛️ Filtros</button>
+      <button class="action-btn" id="randomBtn" title="Abrir una figurita al azar" data-i18n="random">🎲 Sorpréndeme</button>
+      <button class="action-btn" id="groupToggle" aria-pressed="false" title="Agrupar por categoría" data-i18n="group">🗂️ Agrupar</button>
+      <button class="action-btn" id="viewToggle" aria-pressed="false" title="Vista mosaico" data-i18n="masonry">🧩 Mosaico</button>
+      <button class="action-btn" id="statsToggle" aria-pressed="false" title="Ver estadísticas" data-i18n="stats">📊 Estadísticas</button>
+      <button class="action-btn" id="addBtn" title="Añadir figurita" data-i18n="add">➕ Añadir</button>
+      <button class="action-btn" id="exportBtn" title="Exportar lista (TXT)" data-i18n="export">💾 Exportar</button>
+      <button class="action-btn" id="printBtn" title="Imprimir / guardar PDF" data-i18n="print">🖨️ Imprimir</button>
+      <button class="action-btn" id="densityBtn" title="Cambiar densidad de la cuadrícula" data-i18n="density">🔲 Densidad</button>
+      <button class="action-btn" id="settingsBtn" title="Ajustes, copia de seguridad e instalar" data-i18n="settings">⚙️ Ajustes</button>
+      <button class="action-btn" id="helpBtn" title="Atajos de teclado" data-i18n="help">❓ Ayuda</button>
+    </div>
+
+    <!-- Panel de filtros avanzados -->
+    <div class="adv-panel" id="advPanel" hidden>
+      <div class="adv-group">
+        <span class="adv-label" data-i18n="rarity">Rareza:</span>
+        <button class="adv-chip" data-rarity="comun" aria-pressed="false" data-i18n="rComun">Común</button>
+        <button class="adv-chip" data-rarity="rara" aria-pressed="false" data-i18n="rRara">Rara</button>
+        <button class="adv-chip" data-rarity="epica" aria-pressed="false" data-i18n="rEpica">Épica</button>
+      </div>
+      <label class="adv-group">
+        <span class="adv-label" data-i18n="origin">Origen:</span>
+        <select id="originSelect"></select>
+      </label>
+      <p class="adv-hint" data-i18n="multiCatHint">Consejo: puedes seleccionar varias categorías a la vez.</p>
     </div>
 
     <!-- Panel de estadísticas / leyenda -->
     <div class="stats-panel" id="statsPanel" hidden>
-      <h2 class="panel-title">📊 Estadísticas de la colección</h2>
+      <h2 class="panel-title" data-i18n="statsTitle">📊 Estadísticas de la colección</h2>
       <div class="stats-summary" id="statsSummary"></div>
       <div class="stats-bars" id="statsBars"></div>
     </div>
@@ -130,7 +156,7 @@
     <div class="grouped" id="grouped" hidden></div>
     <p class="empty-msg" id="emptyMsg" hidden>
       <span class="empty-emoji">😶‍🌫️</span>
-      <span>No hay figuritas que coincidan</span>
+      <span data-i18n="empty">No hay figuritas que coincidan</span>
     </p>
   </main>
 
@@ -141,17 +167,35 @@
       <div class="modal-media" id="modalMedia">
         <button class="modal-nav prev" id="modalPrev" aria-label="Figurita anterior">‹</button>
         <button class="modal-nav next" id="modalNext" aria-label="Figurita siguiente">›</button>
+        <button class="modal-wish" id="modalWish" aria-pressed="false" aria-label="Añadir a la lista de deseos">🤍</button>
         <button class="modal-fav" id="modalFav" aria-pressed="false" aria-label="Marcar como favorita">☆</button>
       </div>
       <div class="modal-body">
         <span class="modal-cat" id="modalCat"></span>
         <h2 class="modal-name" id="modalName"></h2>
         <p class="modal-desc" id="modalDesc"></p>
+
+        <div class="qty-row">
+          <span class="qty-label" data-i18n="qtyLabel">Cantidad que tengo:</span>
+          <div class="qty-stepper">
+            <button class="qty-btn" id="qtyMinus" aria-label="Menos">−</button>
+            <b class="qty-val" id="qtyVal">1</b>
+            <button class="qty-btn" id="qtyPlus" aria-label="Más">+</button>
+          </div>
+          <span class="qty-dup" id="qtyDup" hidden data-i18n="dupBadge">📑 Repetida</span>
+        </div>
+
+        <label class="notes-wrap">
+          <span class="notes-label" data-i18n="notesLabel">📝 Mis notas</span>
+          <textarea id="modalNotes" rows="2" maxlength="300" placeholder="Dónde la conseguí, estado, anécdota..." data-i18n-ph="notesPh"></textarea>
+        </label>
+
         <dl class="modal-specs" id="modalSpecs"></dl>
         <div class="modal-actions">
           <button class="modal-share" id="modalShare">🔗 Copiar enlace</button>
-          <button class="modal-edit" id="modalEdit" hidden>✏️ Editar</button>
-          <button class="modal-delete" id="modalDelete" hidden>🗑️ Eliminar</button>
+          <button class="action-btn" id="modalImage" title="Compartir como imagen" data-i18n="shareImg">🖼️ Imagen</button>
+          <button class="modal-edit action-btn" id="modalEdit" hidden data-i18n="edit">✏️ Editar</button>
+          <button class="modal-delete action-btn" id="modalDelete" hidden data-i18n="delete">🗑️ Eliminar</button>
         </div>
         <p class="modal-pos" id="modalPos"></p>
       </div>
@@ -165,19 +209,68 @@
       <div class="modal-body">
         <h2 class="modal-name" id="addTitle">➕ Añadir figurita</h2>
         <form id="addForm" class="add-form">
-          <label>Nombre <input type="text" id="fNombre" required maxlength="40" /></label>
-          <label>Categoría
+          <label><span data-i18n="fName">Nombre</span> <input type="text" id="fNombre" required maxlength="40" /></label>
+          <label><span data-i18n="fCat">Categoría</span>
             <select id="fCategoria" required></select>
           </label>
-          <label>Emoji <input type="text" id="fEmoji" maxlength="4" placeholder="📦" /></label>
-          <label>Color <input type="color" id="fColor" value="#ffde59" /></label>
-          <label>Imagen (URL opcional) <input type="url" id="fImg" placeholder="https://..." /></label>
-          <label>Descripción <textarea id="fDesc" rows="3" maxlength="200"></textarea></label>
+          <label><span data-i18n="fEmoji">Emoji</span> <input type="text" id="fEmoji" maxlength="4" placeholder="📦" /></label>
+          <label><span data-i18n="fColor">Color</span> <input type="color" id="fColor" value="#ffde59" /></label>
+          <label><span data-i18n="fPhoto">Foto desde tu dispositivo</span>
+            <input type="file" id="fFile" accept="image/*" />
+          </label>
+          <div class="img-preview" id="imgPreview" hidden></div>
+          <label><span data-i18n="fImg">Imagen (URL opcional)</span> <input type="url" id="fImg" placeholder="https://..." /></label>
+          <label><span data-i18n="fDesc">Descripción</span> <textarea id="fDesc" rows="3" maxlength="200"></textarea></label>
           <div class="form-actions">
-            <button type="submit" class="form-save">Guardar</button>
-            <button type="button" class="form-cancel" id="addCancel">Cancelar</button>
+            <button type="submit" class="form-save" data-i18n="save">Guardar</button>
+            <button type="button" class="form-cancel" id="addCancel" data-i18n="cancel">Cancelar</button>
           </div>
         </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL AJUSTES ===== -->
+  <div class="modal-overlay" id="settingsModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <button class="modal-close" id="settingsClose" aria-label="Cerrar">✕</button>
+      <div class="modal-body">
+        <h2 class="modal-name" id="settingsTitle" data-i18n="settingsTitle">⚙️ Ajustes</h2>
+
+        <section class="set-section">
+          <h3 class="set-h" data-i18n="setAccent">🎨 Color de acento</h3>
+          <div class="accent-swatches" id="accentSwatches"></div>
+        </section>
+
+        <section class="set-section">
+          <h3 class="set-h" data-i18n="setGoal">🎯 Meta de colección</h3>
+          <label class="set-row">
+            <span data-i18n="setGoalLabel">Quiero llegar a</span>
+            <input type="number" id="goalInput" min="1" max="9999" step="1" />
+            <span data-i18n="pieces">piezas</span>
+          </label>
+        </section>
+
+        <section class="set-section">
+          <h3 class="set-h" data-i18n="setBackup">💾 Copia de seguridad</h3>
+          <p class="set-desc" data-i18n="setBackupDesc">Guarda o restaura toda tu colección (figuras, favoritas, deseadas, notas y cantidades).</p>
+          <div class="set-btns">
+            <button class="action-btn" id="exportJsonBtn" data-i18n="exportJson">⬇️ Exportar JSON</button>
+            <button class="action-btn" id="importJsonBtn" data-i18n="importJson">⬆️ Importar JSON</button>
+            <input type="file" id="importFile" accept="application/json,.json" hidden />
+          </div>
+        </section>
+
+        <section class="set-section" id="installSection" hidden>
+          <h3 class="set-h" data-i18n="setInstall">📲 Instalar app</h3>
+          <p class="set-desc" data-i18n="setInstallDesc">Instala MisFiguritas en tu dispositivo para abrirla como una app y usarla sin conexión.</p>
+          <button class="action-btn" id="installBtn" data-i18n="install">📲 Instalar</button>
+        </section>
+
+        <section class="set-section">
+          <h3 class="set-h" data-i18n="setDanger">⚠️ Restablecer</h3>
+          <button class="action-btn" id="resetBtn" data-i18n="reset">♻️ Borrar mis datos</button>
+        </section>
       </div>
     </div>
   </div>
@@ -187,15 +280,17 @@
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
       <button class="modal-close" id="helpClose" aria-label="Cerrar">✕</button>
       <div class="modal-body">
-        <h2 class="modal-name" id="helpTitle">⌨️ Atajos de teclado</h2>
+        <h2 class="modal-name" id="helpTitle" data-i18n="helpTitle">⌨️ Atajos de teclado</h2>
         <ul class="help-list">
-          <li><kbd>/</kbd> Enfocar el buscador</li>
-          <li><kbd>F</kbd> Ver solo favoritas</li>
-          <li><kbd>G</kbd> Agrupar por categoría</li>
-          <li><kbd>R</kbd> Figurita al azar</li>
-          <li><kbd>←</kbd> <kbd>→</kbd> Navegar en el detalle</li>
-          <li><kbd>Esc</kbd> Cerrar ventanas</li>
-          <li><kbd>?</kbd> Mostrar esta ayuda</li>
+          <li><kbd>/</kbd> <span data-i18n="kbSearch">Enfocar el buscador</span></li>
+          <li><kbd>F</kbd> <span data-i18n="kbFav">Ver solo favoritas</span></li>
+          <li><kbd>W</kbd> <span data-i18n="kbWish">Ver solo deseadas</span></li>
+          <li><kbd>G</kbd> <span data-i18n="kbGroup">Agrupar por categoría</span></li>
+          <li><kbd>M</kbd> <span data-i18n="kbMasonry">Vista mosaico</span></li>
+          <li><kbd>R</kbd> <span data-i18n="kbRandom">Figurita al azar</span></li>
+          <li><kbd>←</kbd> <kbd>→</kbd> <span data-i18n="kbNav">Navegar en el detalle</span></li>
+          <li><kbd>Esc</kbd> <span data-i18n="kbEsc">Cerrar ventanas</span></li>
+          <li><kbd>?</kbd> <span data-i18n="kbHelp">Mostrar esta ayuda</span></li>
         </ul>
       </div>
     </div>
@@ -214,8 +309,11 @@
         <circle cx="16.5" cy="31.5" r="6.3" fill="#ffffff" fill-opacity=".3" stroke="#0a0a0a" stroke-width="3.5"/>
         <circle cx="31.5" cy="31.5" r="6.3" fill="#ffffff" fill-opacity=".3" stroke="#0a0a0a" stroke-width="3.5"/>
       </svg>
-      Mi colección de figuritas, pieza por pieza — <span id="year"></span></p>
+      <span data-i18n="footer">Mi colección de figuritas, pieza por pieza</span> — <span id="year"></span></p>
   </footer>
+
+  <!-- Lienzo oculto para compartir figuras como imagen -->
+  <canvas id="shareCanvas" width="1080" height="1350" hidden></canvas>
 
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
